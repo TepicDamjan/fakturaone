@@ -666,6 +666,9 @@ export type Database = {
                     status: Database["public"]["Enums"]["faktura_status"] | null;
                     placeno_iznos: number | null;
                     iznos: number | null;
+                    osnovica: number | null;
+                    pdv_iznos: number | null;
+                    popust: number | null;
                 };
                 Relationships: [];
             };
