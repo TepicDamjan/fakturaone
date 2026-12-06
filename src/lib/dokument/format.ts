@@ -40,7 +40,14 @@ export type StavkaZaIznos = {
   kolicina: number;
   cena: number;
   pdvProcenat?: number | null;
+  /** Isto kao pdvProcenat — za redove direktno iz baze (stavke_fakture). */
+  pdv_procenat?: number | null;
 };
+
+function stopaStavke(s: StavkaZaIznos, defaultPdv: number): number {
+  const v = s.pdvProcenat ?? s.pdv_procenat;
+  return v != null && Number.isFinite(Number(v)) ? Number(v) : Number(defaultPdv) || 0;
+}
 
 export type IznosiDokumenta = {
   osnovica: number;
@@ -64,10 +71,7 @@ export function izracunajIznoseDokumenta(
   let pdvIznos = 0;
   for (const s of stavke) {
     const line = Number(s.kolicina) * Number(s.cena);
-    const stopa =
-      s.pdvProcenat != null && Number.isFinite(Number(s.pdvProcenat))
-        ? Number(s.pdvProcenat)
-        : Number(defaultPdv) || 0;
+    const stopa = stopaStavke(s, defaultPdv);
     osnovica += line;
     pdvIznos += line * (stopa / 100);
   }
@@ -85,10 +89,7 @@ export function pdvPoStopama(
   const map = new Map<number, { osnovica: number; pdvIznos: number }>();
   for (const s of stavke) {
     const line = Number(s.kolicina) * Number(s.cena);
-    const stopa =
-      s.pdvProcenat != null && Number.isFinite(Number(s.pdvProcenat))
-        ? Number(s.pdvProcenat)
-        : Number(defaultPdv) || 0;
+    const stopa = stopaStavke(s, defaultPdv);
     const cur = map.get(stopa) ?? { osnovica: 0, pdvIznos: 0 };
     cur.osnovica += line;
     cur.pdvIznos += line * (stopa / 100);

@@ -696,6 +696,28 @@ export type Database = {
                 };
                 Returns: string;
             };
+            evidentiraj_uplatu: {
+                Args: {
+                    p_faktura_id: string;
+                    p_iznos: number;
+                    p_datum?: string;
+                    p_nacin?: string;
+                    p_napomena?: string | null;
+                };
+                Returns: {
+                    placeno_iznos: number;
+                    preostalo: number;
+                    status: Database["public"]["Enums"]["faktura_status"];
+                }[];
+            };
+            obrisi_uplatu: {
+                Args: { p_uplata_id: string };
+                Returns: {
+                    placeno_iznos: number;
+                    preostalo: number;
+                    status: Database["public"]["Enums"]["faktura_status"];
+                }[];
+            };
             user_id_by_email: {
                 Args: { p_email: string };
                 Returns: string | null;

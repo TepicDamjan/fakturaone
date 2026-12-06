@@ -616,6 +616,31 @@ export async function promeniStatusFakture(
   if (status === "placeno") {
     const { fetchFakturaSaStavkama } = await import("@/lib/fakture.server");
     const src = await fetchFakturaSaStavkama(supabase, fakturaId);
+    if (src && src.faktura.tip_dokumenta === "faktura" && src.faktura.status !== "nacrt") {
+      // Ostatak duga ide u knjigu uplata, da zbir uplata i placeno_iznos ostanu usklađeni.
+      const ukupno = izracunajUkupanIznos(
+        src.stavke,
+        Number(src.faktura.pdv_procenat),
+        Number(src.faktura.popust)
+      );
+      const preostalo = zaokruziNovac(ukupno - Number(src.faktura.placeno_iznos ?? 0));
+      if (preostalo > 0) {
+        const { error: rpcErr } = await supabase.rpc("evidentiraj_uplatu", {
+          p_faktura_id: fakturaId,
+          p_iznos: preostalo,
+          p_datum: danasISO(),
+          p_nacin: "ostalo",
+          p_napomena: "Označeno kao plaćeno",
+        });
+        if (rpcErr) {
+          return { ok: false, error: rpcErr.message };
+        }
+        revalidatePath("/dashboard/fakture");
+        revalidatePath("/dashboard");
+        revalidatePath(`/dashboard/fakture/${fakturaId}/pregled`);
+        return { ok: true };
+      }
+    }
     if (src) {
       updatePayload.placeno_iznos = izracunajUkupanIznos(
         src.stavke,
@@ -663,92 +688,48 @@ export async function evidentirajPlacanje(
   }
 
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    return { ok: false, error: "Morate biti ulogovani." };
-  }
-
-  let firmaId: string;
-  try {
-    firmaId = await requireAktivnaFirmaId();
-  } catch {
-    return { ok: false, error: "Nije izabrano preduzeće." };
-  }
-
-  const { fetchFakturaSaStavkama } = await import("@/lib/fakture.server");
-  const src = await fetchFakturaSaStavkama(supabase, fakturaId);
-  if (!src) {
-    return { ok: false, error: "Dokument nije pronađen." };
-  }
-
-  if (src.faktura.tip_dokumenta !== "faktura") {
-    return { ok: false, error: "Uplata se može evidentirati samo na fakturi." };
-  }
-
-  if (src.faktura.status === "nacrt") {
-    return { ok: false, error: "Ne možete evidentirati uplatu na nacrtu." };
-  }
-
-  const ukupno = izracunajUkupanIznos(
-    src.stavke,
-    Number(src.faktura.pdv_procenat),
-    Number(src.faktura.popust)
-  );
-  const trenutno = zaokruziNovac(Number(src.faktura.placeno_iznos ?? 0));
-  const uplata = zaokruziNovac(iznos);
-  const preostaloPrije = zaokruziNovac(Math.max(0, ukupno - trenutno));
-
-  if (preostaloPrije <= 0) {
-    return { ok: false, error: "Faktura je već u potpunosti plaćena." };
-  }
-
-  if (uplata > preostaloPrije + 0.001) {
-    return {
-      ok: false,
-      error: `Iznos uplate ne smije biti veći od preostalog duga (${preostaloPrije.toFixed(2)}).`,
-    };
-  }
-
-  const novoPlaceno = zaokruziNovac(trenutno + uplata);
-  const preostalo = zaokruziNovac(Math.max(0, ukupno - novoPlaceno));
-  const noviStatus: Database["public"]["Enums"]["faktura_status"] =
-    preostalo <= 0.001 ? "placeno" : src.faktura.status === "kasni" ? "kasni" : "na_cekanju";
-
-  const { error } = await supabase
-    .from("fakture")
-    .update({
-      placeno_iznos: novoPlaceno,
-      status: noviStatus,
-    })
-    .eq("id", fakturaId)
-    .eq("firma_id", firmaId);
-
-  if (error) {
-    return { ok: false, error: error.message };
-  }
-
-  await supabase.from("uplate").insert({
-    user_id: user.id,
-    firma_id: firmaId,
-    faktura_id: fakturaId,
-    iznos: uplata,
-    datum: detalji?.datum?.trim() || danasISO(),
-    nacin: detalji?.nacin?.trim() || "ostalo",
-    napomena: emptyToNull(detalji?.napomena ?? ""),
+  const { data, error } = await supabase.rpc("evidentiraj_uplatu", {
+    p_faktura_id: fakturaId,
+    p_iznos: iznos,
+    p_datum: detalji?.datum?.trim() || danasISO(),
+    p_nacin: detalji?.nacin?.trim() || "ostalo",
+    p_napomena: emptyToNull(detalji?.napomena ?? ""),
   });
+
+  const red = data?.[0];
+  if (error || !red) {
+    return { ok: false, error: error?.message ?? "Uplata nije sačuvana." };
+  }
 
   revalidatePath("/dashboard/fakture");
   revalidatePath("/dashboard");
   revalidatePath(`/dashboard/fakture/${fakturaId}/pregled`);
   return {
     ok: true,
-    placenoIznos: novoPlaceno,
-    preostalo,
-    status: noviStatus,
+    placenoIznos: Number(red.placeno_iznos),
+    preostalo: Number(red.preostalo),
+    status: red.status,
   };
+}
+
+/** Briše (stornira) pogrešno unesenu uplatu i vraća dug na fakturu. */
+export async function obrisiUplatu(
+  uplataId: string,
+  fakturaId: string
+): Promise<{ ok: true; preostalo: number } | { ok: false; error: string }> {
+  if (!idSchema.safeParse(uplataId).success || !idSchema.safeParse(fakturaId).success) {
+    return { ok: false, error: NEISPRAVNI_PODACI_GRESKA };
+  }
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("obrisi_uplatu", { p_uplata_id: uplataId });
+  const red = data?.[0];
+  if (error || !red) {
+    return { ok: false, error: error?.message ?? "Uplata nije obrisana." };
+  }
+  revalidatePath("/dashboard/fakture");
+  revalidatePath("/dashboard");
+  revalidatePath(`/dashboard/fakture/${fakturaId}/pregled`);
+  return { ok: true, preostalo: Number(red.preostalo) };
 }
 
 export async function ucitajUplateFakture(

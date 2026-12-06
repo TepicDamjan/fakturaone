@@ -671,8 +671,8 @@ export default function FakturaAkcijeMeni({
         brojDokumenta={broj}
         ukupno={iznos}
         placenoIznos={placenoIznos}
-        onConfirm={async (uplata) => {
-          const res = await evidentirajPlacanje(fakturaId, uplata);
+        onConfirm={async (uplata, detalji) => {
+          const res = await evidentirajPlacanje(fakturaId, uplata, detalji);
           if (!res.ok) return res;
           prikaziToast({
             tip: "uspeh",
