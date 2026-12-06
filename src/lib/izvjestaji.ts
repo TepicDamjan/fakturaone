@@ -290,7 +290,10 @@ export function izracunajPdvOdUkupnog(
 
 export type FakturaZaPdv = {
   iznos: number;
-  pdvProcenat: number;
+  /** Osnovica i PDV obračunati po stopi svake stavke. */
+  osnovica: number;
+  pdvIznos: number;
+  poStopama: { stopa: number; osnovica: number; pdvIznos: number }[];
   popust: number;
   tipDokumenta: string;
   status: FakturaStatus;
@@ -313,9 +316,8 @@ export function izracunajPdvPregled(
     if (f.status === "nacrt") continue;
     if (!uPeriodu(f.datumIzdavanja, range)) continue;
 
-    const p = izracunajPdvOdUkupnog(f.iznos, f.pdvProcenat, f.popust);
-    osnovica += p.osnovica;
-    pdvIznos += p.pdvIznos;
+    osnovica += f.osnovica;
+    pdvIznos += f.pdvIznos;
     popust += Number(f.popust) || 0;
     ukupno += f.iznos;
   }
@@ -445,24 +447,30 @@ export function buildIzvjestajSnapshot(
   const pdvSource =
     pdvUlaz.length > 0
       ? pdvUlaz
-      : uPerioduF.map((f) => ({
+      : uPerioduF.map((f) => {
+          const p = izracunajPdvOdUkupnog(f.iznos, 17, 0);
+          return {
           iznos: f.iznos,
-          pdvProcenat: 17,
+          osnovica: p.osnovica,
+          pdvIznos: p.pdvIznos,
+          poStopama: [{ stopa: 17, osnovica: p.osnovica, pdvIznos: p.pdvIznos }],
           popust: 0,
           tipDokumenta: f.tipDokumenta,
           status: f.status,
           datumIzdavanja: f.datumIzdavanja,
-        }));
+          };
+        });
 
   const pdvPoStopiMap = new Map<number, { osnovica: number; pdvIznos: number }>();
   for (const f of pdvSource) {
     if (f.status === "nacrt") continue;
     if (!uPeriodu(f.datumIzdavanja, range)) continue;
-    const p = izracunajPdvOdUkupnog(f.iznos, f.pdvProcenat, f.popust);
-    const cur = pdvPoStopiMap.get(f.pdvProcenat) ?? { osnovica: 0, pdvIznos: 0 };
-    cur.osnovica += p.osnovica;
-    cur.pdvIznos += p.pdvIznos;
-    pdvPoStopiMap.set(f.pdvProcenat, cur);
+    for (const p of f.poStopama) {
+      const cur = pdvPoStopiMap.get(p.stopa) ?? { osnovica: 0, pdvIznos: 0 };
+      cur.osnovica += p.osnovica;
+      cur.pdvIznos += p.pdvIznos;
+      pdvPoStopiMap.set(p.stopa, cur);
+    }
   }
 
   return {

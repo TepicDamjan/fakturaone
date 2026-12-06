@@ -20,6 +20,8 @@ import {
   FakturaLogoZaglavlje,
 } from "@/app/components/FakturaFirmaNaFakturi";
 import EvidentirajPlacanjeModal from "@/app/components/EvidentirajPlacanjeModal";
+import UplateFakture from "@/app/components/UplateFakture";
+import JavniLinkKartica from "@/app/components/JavniLinkKartica";
 import { formatKlijentAdresa } from "@/lib/klijenti";
 import { usePodesavanjaFirme } from "@/lib/usePodesavanjaFirme";
 import { metaZaTip, parseTipDokumenta } from "@/lib/tipDokumenta";
@@ -61,6 +63,7 @@ export default function PregledDokumentaClient({
   const { prikaziToast } = useToast();
   const [isPending, startTransition] = useTransition();
   const [placanjeModal, setPlacanjeModal] = useState(false);
+  const [uplateVerzija, setUplateVerzija] = useState(0);
 
   const [payload, setPayload] = useState<FakturaSaStavkama>(initial);
   const { izdavac, bankovniRacun, valuta } = usePodesavanjaFirme();
@@ -295,8 +298,8 @@ export default function PregledDokumentaClient({
         brojDokumenta={brojFakture}
         ukupno={ukupno}
         placenoIznos={placenoIznos}
-        onConfirm={async (uplata) => {
-          const res = await evidentirajPlacanje(id, uplata);
+        onConfirm={async (uplata, detalji) => {
+          const res = await evidentirajPlacanje(id, uplata, detalji);
           if (!res.ok) return res;
           prikaziToast({
             tip: "uspeh",
@@ -306,6 +309,7 @@ export default function PregledDokumentaClient({
                 : `Uplata evidentirana. Preostalo: ${res.preostalo.toFixed(2)}.`,
           });
           reload();
+          setUplateVerzija((v) => v + 1);
           return { ok: true as const };
         }}
       />
@@ -552,6 +556,15 @@ export default function PregledDokumentaClient({
             Generisano pomoću {izdavac.naziv}
           </p>
         </article>
+        {f && f.status !== "nacrt" ? <JavniLinkKartica fakturaId={id} /> : null}
+        {tipDokumenta === "faktura" && f?.status !== "nacrt" ? (
+          <UplateFakture
+            fakturaId={id}
+            valuta={valuta}
+            osvjezi={uplateVerzija}
+            onPromjena={reload}
+          />
+        ) : null}
       </main>
     </div>
   );

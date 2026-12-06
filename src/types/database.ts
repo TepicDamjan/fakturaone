@@ -124,6 +124,10 @@ export type Database = {
                     posljednji_podsjetnik_vrsta: string | null;
                     created_at: string;
                     updated_at: string;
+                    javni_token: string | null;
+                    pregledano_at: string | null;
+                    pregledano_posljednji_at: string | null;
+                    pregledano_puta: number;
                 };
                 Insert: {
                     id?: string;
@@ -150,6 +154,10 @@ export type Database = {
                     posljednji_podsjetnik_vrsta?: string | null;
                     created_at?: string;
                     updated_at?: string;
+                    javni_token?: string | null;
+                    pregledano_at?: string | null;
+                    pregledano_posljednji_at?: string | null;
+                    pregledano_puta?: number;
                 };
                 Update: {
                     id?: string;
@@ -176,6 +184,10 @@ export type Database = {
                     posljednji_podsjetnik_vrsta?: string | null;
                     created_at?: string;
                     updated_at?: string;
+                    javni_token?: string | null;
+                    pregledano_at?: string | null;
+                    pregledano_posljednji_at?: string | null;
+                    pregledano_puta?: number;
                 };
                 Relationships: [
                     {
@@ -666,6 +678,9 @@ export type Database = {
                     status: Database["public"]["Enums"]["faktura_status"] | null;
                     placeno_iznos: number | null;
                     iznos: number | null;
+                    osnovica: number | null;
+                    pdv_iznos: number | null;
+                    popust: number | null;
                 };
                 Relationships: [];
             };
@@ -692,6 +707,32 @@ export type Database = {
                     p_tip: "faktura" | "predracun" | "otpremnica" | "kreditna_nota" | "avansna";
                 };
                 Returns: string;
+            };
+            evidentiraj_uplatu: {
+                Args: {
+                    p_faktura_id: string;
+                    p_iznos: number;
+                    p_datum?: string;
+                    p_nacin?: string;
+                    p_napomena?: string | null;
+                };
+                Returns: {
+                    placeno_iznos: number;
+                    preostalo: number;
+                    status: Database["public"]["Enums"]["faktura_status"];
+                }[];
+            };
+            obrisi_uplatu: {
+                Args: { p_uplata_id: string };
+                Returns: {
+                    placeno_iznos: number;
+                    preostalo: number;
+                    status: Database["public"]["Enums"]["faktura_status"];
+                }[];
+            };
+            zabiljezi_pregled_javnog_linka: {
+                Args: { p_token: string };
+                Returns: undefined;
             };
             user_id_by_email: {
                 Args: { p_email: string };

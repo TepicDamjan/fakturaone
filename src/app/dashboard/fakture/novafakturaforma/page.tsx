@@ -28,7 +28,7 @@ import {
   type TipDokumenta,
 } from "@/lib/tipDokumenta";
 import type { FakturaStatus } from "@/lib/fakture";
-import { formatIznos } from "@/lib/dokument/format";
+import { formatIznos, izracunajIznoseDokumenta } from "@/lib/dokument/format";
 
 const NACINI_TRANSPORTA = [
   "Kamion (Sopstveno vozilo)",
@@ -243,9 +243,9 @@ function NovaFakturaForma() {
     };
   }, [editId, sablonId]);
 
-  const osnovica = useMemo(
-    () => stavke.reduce((sum, s) => sum + s.kolicina * s.cena, 0),
-    [stavke]
+  const { osnovica, pdvIznos } = useMemo(
+    () => izracunajIznoseDokumenta(stavke, pdvProcenat, 0),
+    [stavke, pdvProcenat]
   );
 
   const handleAddStavka = () => {
@@ -633,6 +633,7 @@ function NovaFakturaForma() {
             ) : (
               <PredracunSumaSidebar
                 osnovica={osnovica}
+                pdvIznos={pdvIznos}
                 pdvProcenat={pdvProcenat}
                 onPdvProcenatChange={setPdvProcenat}
                 popust={popust}

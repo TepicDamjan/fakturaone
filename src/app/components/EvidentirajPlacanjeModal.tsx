@@ -3,6 +3,27 @@
 import { useEffect, useId, useState } from "react";
 import { formatIznos } from "@/lib/dokument/format";
 
+export type DetaljiUplate = { datum: string; nacin: string; napomena: string };
+
+export const NACINI_PLACANJA: { value: string; label: string }[] = [
+  { value: "racun", label: "Uplata na račun" },
+  { value: "gotovina", label: "Gotovina" },
+  { value: "kartica", label: "Kartica" },
+  { value: "kompenzacija", label: "Kompenzacija" },
+  { value: "ostalo", label: "Ostalo" },
+];
+
+export function nazivNacinaPlacanja(value: string): string {
+  return NACINI_PLACANJA.find((n) => n.value === value)?.label ?? value;
+}
+
+function danas(): string {
+  const d = new Date();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${mm}-${dd}`;
+}
+
 type Props = {
   open: boolean;
   onClose: () => void;
@@ -10,7 +31,8 @@ type Props = {
   ukupno: number;
   placenoIznos: number;
   onConfirm: (
-    iznos: number
+    iznos: number,
+    detalji: DetaljiUplate
   ) => Promise<{ ok: true } | { ok: false; error: string }>;
 };
 
@@ -25,12 +47,18 @@ export default function EvidentirajPlacanjeModal({
   const titleId = useId();
   const preostalo = Math.max(0, Math.round((ukupno - placenoIznos) * 100) / 100);
   const [iznos, setIznos] = useState("");
+  const [datum, setDatum] = useState("");
+  const [nacin, setNacin] = useState("racun");
+  const [napomena, setNapomena] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!open) return;
     setIznos(preostalo > 0 ? preostalo.toFixed(2) : "");
+    setDatum(danas());
+    setNacin("racun");
+    setNapomena("");
     setError(null);
     setBusy(false);
   }, [open, preostalo]);
@@ -46,7 +74,7 @@ export default function EvidentirajPlacanjeModal({
     }
     setBusy(true);
     setError(null);
-    const res = await onConfirm(n);
+    const res = await onConfirm(n, { datum, nacin, napomena });
     setBusy(false);
     if (!res.ok) {
       setError(res.error);
@@ -106,6 +134,49 @@ export default function EvidentirajPlacanjeModal({
             disabled={busy || preostalo <= 0}
             className="mt-1.5 w-full rounded-lg border border-ftsiva px-3 py-2.5 text-fcrna focus:outline-none focus:ring-2 focus:ring-fplava/30"
             autoFocus
+          />
+        </label>
+
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          <label className="block text-sm font-medium text-fcrna">
+            Datum uplate
+            <input
+              type="date"
+              value={datum}
+              max={danas()}
+              onChange={(e) => setDatum(e.target.value)}
+              disabled={busy}
+              required
+              className="mt-1.5 w-full rounded-lg border border-ftsiva px-3 py-2.5 text-fcrna focus:outline-none focus:ring-2 focus:ring-fplava/30"
+            />
+          </label>
+          <label className="block text-sm font-medium text-fcrna">
+            Način plaćanja
+            <select
+              value={nacin}
+              onChange={(e) => setNacin(e.target.value)}
+              disabled={busy}
+              className="mt-1.5 w-full rounded-lg border border-ftsiva px-3 py-2.5 text-fcrna focus:outline-none focus:ring-2 focus:ring-fplava/30 bg-white"
+            >
+              {NACINI_PLACANJA.map((n) => (
+                <option key={n.value} value={n.value}>
+                  {n.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <label className="mt-3 block text-sm font-medium text-fcrna">
+          Napomena <span className="font-normal text-[#94A3B8]">(opciono)</span>
+          <input
+            type="text"
+            maxLength={500}
+            value={napomena}
+            onChange={(e) => setNapomena(e.target.value)}
+            disabled={busy}
+            placeholder="npr. broj izvoda"
+            className="mt-1.5 w-full rounded-lg border border-ftsiva px-3 py-2.5 text-fcrna focus:outline-none focus:ring-2 focus:ring-fplava/30"
           />
         </label>
 

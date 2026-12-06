@@ -6,6 +6,8 @@ import { formatIznos } from "@/lib/dokument/format";
 
 type IznosSidebarProps = {
   osnovica: number;
+  /** PDV iznos izračunat po stopi svake stavke. */
+  pdvIznos: number;
   pdvProcenat: number;
   onPdvProcenatChange: (value: number) => void;
   popust: number;
@@ -26,6 +28,7 @@ const STATUS_PORUKA: Record<"faktura" | "predracun" | "avansna", string> = {
 
 export default function PredracunSumaSidebar({
   osnovica,
+  pdvIznos,
   pdvProcenat,
   onPdvProcenatChange,
   popust,
@@ -34,7 +37,6 @@ export default function PredracunSumaSidebar({
   valuta = "BAM",
 }: IznosSidebarProps) {
   const [popustEdit, setPopustEdit] = useState(false);
-  const pdvIznos = osnovica * (pdvProcenat / 100);
   const ukupno = osnovica + pdvIznos - popust;
   const tipMeta = metaZaTip(tipDokumenta);
 

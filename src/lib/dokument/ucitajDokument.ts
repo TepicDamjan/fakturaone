@@ -38,7 +38,8 @@ export async function ucitajDokumentModel(
 
   let podesavanja;
   try {
-    podesavanja = await fetchPodesavanjaFirme(supabase);
+    // Podaci firme kojoj dokument pripada (ne nužno trenutno aktivne).
+    podesavanja = await fetchPodesavanjaFirme(supabase, payload.faktura.firma_id);
   } catch {
     return {
       ok: false,

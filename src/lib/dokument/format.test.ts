@@ -63,3 +63,17 @@ describe("novčana matematika", () => {
     assert.equal(ukupno, -107);
   });
 });
+
+describe("redovi iz baze", () => {
+  it("poštuje pdv_procenat (snake_case) po stavci", () => {
+    const ukupno = izracunajUkupanIznos(
+      [
+        { kolicina: 1, cena: 100, pdv_procenat: 17 },
+        { kolicina: 1, cena: 100, pdv_procenat: 0 },
+      ],
+      17,
+      0
+    );
+    assert.equal(ukupno, 217);
+  });
+});
