@@ -124,6 +124,10 @@ export type Database = {
                     posljednji_podsjetnik_vrsta: string | null;
                     created_at: string;
                     updated_at: string;
+                    javni_token: string | null;
+                    pregledano_at: string | null;
+                    pregledano_posljednji_at: string | null;
+                    pregledano_puta: number;
                 };
                 Insert: {
                     id?: string;
@@ -150,6 +154,10 @@ export type Database = {
                     posljednji_podsjetnik_vrsta?: string | null;
                     created_at?: string;
                     updated_at?: string;
+                    javni_token?: string | null;
+                    pregledano_at?: string | null;
+                    pregledano_posljednji_at?: string | null;
+                    pregledano_puta?: number;
                 };
                 Update: {
                     id?: string;
@@ -176,6 +184,10 @@ export type Database = {
                     posljednji_podsjetnik_vrsta?: string | null;
                     created_at?: string;
                     updated_at?: string;
+                    javni_token?: string | null;
+                    pregledano_at?: string | null;
+                    pregledano_posljednji_at?: string | null;
+                    pregledano_puta?: number;
                 };
                 Relationships: [
                     {
@@ -717,6 +729,10 @@ export type Database = {
                     preostalo: number;
                     status: Database["public"]["Enums"]["faktura_status"];
                 }[];
+            };
+            zabiljezi_pregled_javnog_linka: {
+                Args: { p_token: string };
+                Returns: undefined;
             };
             user_id_by_email: {
                 Args: { p_email: string };

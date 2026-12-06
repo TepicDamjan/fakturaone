@@ -17,7 +17,11 @@ function escapeHtml(text: string): string {
     .replace(/"/g, "&quot;");
 }
 
-function buildEmailHtml(model: DokumentModel, poruka: string | null): string {
+function buildEmailHtml(
+  model: DokumentModel,
+  poruka: string | null,
+  javniLink: string | null
+): string {
   const tipMeta = metaZaTip(model.tipDokumenta);
   const { ukupno } = izracunajDokumentIznose(model);
   const primalac = model.primalac?.naziv ?? "poštovani klijent";
@@ -38,6 +42,11 @@ function buildEmailHtml(model: DokumentModel, poruka: string | null): string {
       <tr><td style="padding:6px 0;color:#64748b">Iznos</td><td style="padding:6px 0;text-align:right;font-weight:700;color:#137fec">${formatIznos(ukupno)} ${escapeHtml(model.valuta)}</td></tr>
       <tr><td style="padding:6px 0;color:#64748b">${escapeHtml(tipMeta.rokLabel)}</td><td style="padding:6px 0;text-align:right">${escapeHtml(formatDokumentDatum(model.datumPlacanja))}</td></tr>
     </table>
+    ${
+      javniLink
+        ? `<p style="margin:0 0 20px"><a href="${escapeHtml(javniLink)}" style="display:inline-block;background:#137fec;color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:8px">Pogledaj dokument online</a></p>`
+        : ""
+    }
     <p style="margin:0;font-size:13px;color:#64748b">Srdačan pozdrav,<br><strong>${escapeHtml(model.izdavac.naziv)}</strong></p>
   </div>
 </body>
@@ -46,7 +55,9 @@ function buildEmailHtml(model: DokumentModel, poruka: string | null): string {
 
 export async function posaljiDokumentEmail(
   model: DokumentModel,
-  opcionaPoruka?: string | null
+  opcionaPoruka?: string | null,
+  /** Javni link dokumenta (/f/<token>) — dodaje dugme u email. */
+  javniLink?: string | null
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const emailTo = model.primalac?.email?.trim();
   if (!emailTo) {
@@ -78,7 +89,7 @@ export async function posaljiDokumentEmail(
     to: [emailTo],
     replyTo,
     subject,
-    html: buildEmailHtml(model, opcionaPoruka ?? null),
+    html: buildEmailHtml(model, opcionaPoruka ?? null, javniLink ?? null),
     attachments: [
       {
         filename: dokumentPdfFilename(model),

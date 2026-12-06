@@ -21,6 +21,7 @@ import {
 } from "@/app/components/FakturaFirmaNaFakturi";
 import EvidentirajPlacanjeModal from "@/app/components/EvidentirajPlacanjeModal";
 import UplateFakture from "@/app/components/UplateFakture";
+import JavniLinkKartica from "@/app/components/JavniLinkKartica";
 import { formatKlijentAdresa } from "@/lib/klijenti";
 import { usePodesavanjaFirme } from "@/lib/usePodesavanjaFirme";
 import { metaZaTip, parseTipDokumenta } from "@/lib/tipDokumenta";
@@ -555,6 +556,7 @@ export default function PregledDokumentaClient({
             Generisano pomoću {izdavac.naziv}
           </p>
         </article>
+        {f && f.status !== "nacrt" ? <JavniLinkKartica fakturaId={id} /> : null}
         {tipDokumenta === "faktura" && f?.status !== "nacrt" ? (
           <UplateFakture
             fakturaId={id}

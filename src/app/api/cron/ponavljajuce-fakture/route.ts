@@ -179,7 +179,15 @@ export async function GET(request: Request) {
             firma: firma ?? null,
             racuni: racuni ?? [],
           });
-          const sent = await posaljiDokumentEmail(model);
+          const { javniLinkUrl, osigurajJavniToken } = await import(
+            "@/lib/javniLink/javniLink"
+          );
+          const token = await osigurajJavniToken(supabase, faktura.id).catch(() => null);
+          const sent = await posaljiDokumentEmail(
+            model,
+            null,
+            token ? javniLinkUrl(token) : null
+          );
           if (sent.ok) poslato += 1;
         }
       } catch (e) {

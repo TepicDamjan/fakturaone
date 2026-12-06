@@ -10,7 +10,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/dashboard/", "/izbor-firme", "/login", "/registracija"],
+      disallow: ["/dashboard/", "/izbor-firme", "/login", "/registracija", "/f/"],
     },
     sitemap: `${base}/sitemap.xml`,
   };

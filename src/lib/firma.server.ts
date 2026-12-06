@@ -4,9 +4,11 @@ import { getAktivnaFirmaId, requireAktivnaFirmaId } from "@/lib/aktivnaFirma.ser
 import type { BankovniRacunRow, FirmaRow, PodesavanjaFirme } from "@/lib/firma";
 
 export async function fetchPodesavanjaFirme(
-  supabase: SupabaseClient<Database>
+  supabase: SupabaseClient<Database>,
+  /** Firma čiji se podaci traže; podrazumijevano aktivna firma iz cookie-ja. */
+  zaFirmaId?: string | null
 ): Promise<PodesavanjaFirme> {
-  const aktivnaFirmaId = await getAktivnaFirmaId();
+  const aktivnaFirmaId = zaFirmaId || (await getAktivnaFirmaId());
 
   let firmaQuery = supabase.from("firma").select("*");
   if (aktivnaFirmaId) {
