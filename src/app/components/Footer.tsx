@@ -4,10 +4,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import AnimateIn from '@/app/components/landing/AnimateIn';
 
-const AUTH_PATHS = ["/login", "/registracija"];
+const AUTH_PATHS = ["/login", "/registracija", "/zaboravljena-lozinka", "/nova-lozinka"];
 
 function hideFooter(pathname: string): boolean {
   if (AUTH_PATHS.includes(pathname)) return true;
+  // Početna ima svoj footer (LandingFooter).
+  if (pathname === "/") return true;
   if (pathname.startsWith("/dashboard")) return true;
   if (pathname === "/izbor-firme") return true;
   return false;

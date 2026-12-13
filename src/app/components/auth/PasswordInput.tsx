@@ -51,11 +51,12 @@ export default function PasswordInput({
         <div className={`flex flex-col gap-2 ${revealClassName}`}>
             <div className="relative">
                 {showLockIcon ? (
-                    <span className="auth-input-icon pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 transition-colors duration-300">
+                    <span className="auth-input-icon pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-subtle transition-colors duration-300">
                         <LockIcon />
                     </span>
                 ) : null}
                 <input
+                    id={name}
                     name={name}
                     type={visible ? "text" : "password"}
                     value={value}
@@ -69,7 +70,7 @@ export default function PasswordInput({
                 <button
                     type="button"
                     onClick={() => setVisible((v) => !v)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 transition-all duration-300 hover:scale-110 hover:text-[#00E5FF]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-subtle transition-colors duration-300 hover:text-ink"
                     aria-label={visible ? "Sakrij lozinku" : "Prikaži lozinku"}
                 >
                     {visible ? (
@@ -101,12 +102,12 @@ export default function PasswordInput({
                             <div
                                 key={segment}
                                 className={`h-1 flex-1 rounded-full transition-colors duration-300 ${
-                                    strength.score >= segment ? "bg-[#00E5FF]" : "bg-white/10"
+                                    strength.score >= segment ? "bg-brand" : "bg-line"
                                 }`}
                             />
                         ))}
                     </div>
-                    <span className="shrink-0 text-xs font-medium text-slate-500">{strength.label}</span>
+                    <span className="shrink-0 text-xs font-medium text-ink-muted">{strength.label}</span>
                 </div>
             )}
         </div>

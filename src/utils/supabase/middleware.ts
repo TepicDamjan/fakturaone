@@ -101,9 +101,18 @@ export async function updateSession(request: NextRequest) {
         }
     }
 
+    // Stranica za novu lozinku traži sesiju iz linka za reset.
+    if (request.nextUrl.pathname.startsWith('/nova-lozinka') && !user) {
+        const url = request.nextUrl.clone()
+        url.pathname = '/zaboravljena-lozinka'
+        url.search = '?greska=link'
+        return NextResponse.redirect(url)
+    }
+
     const authGuestOnly =
         request.nextUrl.pathname.startsWith('/login') ||
-        request.nextUrl.pathname.startsWith('/registracija')
+        request.nextUrl.pathname.startsWith('/registracija') ||
+        request.nextUrl.pathname.startsWith('/zaboravljena-lozinka')
 
     if (authGuestOnly && user) {
         const url = request.nextUrl.clone()

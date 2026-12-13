@@ -10,7 +10,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test src/lib/dokument/format.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/dokument/format.test.ts src/lib/authRedirect.test.ts"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.5.1",

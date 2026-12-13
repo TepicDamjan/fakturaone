@@ -12,6 +12,24 @@
   --color-fcrna:#0F172A;
   --color-fsiva:#F8FAFC;
   --color-ftsiva:#E2E8F0;
+
+  /* FakturaOne brend (redizajn 2027) — iste vrijednosti kao Figma varijable "FakturaOne Brand" */
+  --font-display: var(--font-bricolage), var(--font-geist-sans), system-ui, sans-serif;
+  --color-ink: #0E1726;
+  --color-ink-muted: #5B6474;
+  --color-ink-subtle: #8A919E;
+  --color-paper: #F6F5F1;
+  --color-line: #E4E2DA;
+  --color-brand: #2F5BFF;
+  --color-brand-strong: #1E40D6;
+  --color-brand-soft: #E7ECFF;
+  --color-paid: #0E9F6E;
+  --color-paid-soft: #DCF5EA;
+  --color-pending: #B7791F;
+  --color-pending-soft: #FDF0D5;
+  --color-late: #D93F45;
+  --color-late-soft: #FCE4E4;
+  --color-accent: #C8F169;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -144,6 +162,45 @@ body {
   border-color: rgba(0, 229, 255, 0.55);
   box-shadow: 0 0 36px rgba(0, 229, 255, 0.14);
   background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Hero: obavještenja iskoče pri učitavanju, pa povremeno odskoče (naizmjenično). */
+@keyframes hero-toast-ulaz {
+  0% { opacity: 0; transform: translateY(18px) scale(0.92); }
+  60% { opacity: 1; transform: translateY(-6px) scale(1.03); }
+  80% { transform: translateY(2px) scale(0.99); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes hero-toast-skok {
+  0%, 34%, 100% { transform: translateY(0); animation-timing-function: ease-out; }
+  12% { transform: translateY(-12px); animation-timing-function: ease-in; }
+  24% { transform: translateY(0); animation-timing-function: ease-out; }
+  29% { transform: translateY(-4px); animation-timing-function: ease-in; }
+}
+
+.hero-toast-1,
+.hero-toast-2 {
+  will-change: transform;
+}
+
+.hero-toast-1 {
+  animation:
+    hero-toast-ulaz 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both,
+    hero-toast-skok 3.2s linear 1.6s infinite;
+}
+
+.hero-toast-2 {
+  animation:
+    hero-toast-ulaz 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.1s both,
+    hero-toast-skok 3.2s linear 3.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-toast-1,
+  .hero-toast-2 {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -303,12 +360,12 @@ body {
 }
 
 .auth-field-group:focus-within .auth-label-focusable {
-  color: #00e5ff;
+  color: #2f5bff;
   transition: color 0.3s ease;
 }
 
 .auth-field-group:focus-within .auth-input-icon {
-  color: #00e5ff;
+  color: #2f5bff;
   transition: color 0.3s ease;
 }
 

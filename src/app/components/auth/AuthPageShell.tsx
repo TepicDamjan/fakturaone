@@ -1,54 +1,54 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import BrandLogo from '@/app/components/landing/BrandLogo';
+import AuthMarketingPanel from './AuthMarketingPanel';
 
 interface AuthPageShellProps {
     children: ReactNode;
-    showBackLink?: boolean;
+    /** Link u gornjem desnom uglu, npr. ka registraciji sa stranice za prijavu. */
+    topLink?: { pitanje: string; label: string; href: string };
+    panel: 'prijava' | 'registracija' | 'lozinka';
 }
 
-export default function AuthPageShell({ children, showBackLink = false }: AuthPageShellProps) {
+export default function AuthPageShell({ children, topLink, panel }: AuthPageShellProps) {
     const year = new Date().getFullYear();
 
     return (
-        <section className="relative flex min-h-[calc(100dvh-2.5rem)] flex-col items-center justify-center bg-[#05070A] px-4 py-8 sm:py-12">
-            <div
-                className="auth-glow-orb pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_40%,rgba(0,229,255,0.08),transparent)]"
-                aria-hidden
-            />
-            <div
-                className="auth-glow-orb pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(0,229,255,0.12),transparent)] md:hidden"
-                style={{ animationDelay: '0.5s' }}
-                aria-hidden
-            />
-            <div
-                className="auth-glow-orb pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[radial-gradient(ellipse_80%_60%_at_50%_100%,rgba(0,229,255,0.08),transparent)] md:hidden"
-                style={{ animationDelay: '1s' }}
-                aria-hidden
-            />
+        <section className="grid min-h-dvh bg-paper font-sans text-ink lg:grid-cols-[1fr_minmax(0,1fr)]">
+            <div className="flex flex-col px-5 py-5 sm:px-10 lg:px-16 lg:py-8">
+                <header className="flex items-center justify-between gap-4">
+                    <BrandLogo />
+                    {topLink ? (
+                        <p className="hidden text-sm text-ink-muted sm:block">
+                            {topLink.pitanje}{' '}
+                            <Link href={topLink.href} className="font-medium text-ink hover:text-brand">
+                                {topLink.label}
+                            </Link>
+                        </p>
+                    ) : null}
+                </header>
 
-            {showBackLink ? (
-                <Link
-                    href="/"
-                    className="auth-reveal auth-reveal-delay-1 relative z-10 mb-4 hidden items-center gap-1.5 text-sm font-medium text-slate-400 transition-colors hover:text-[#00E5FF] md:mb-6 md:inline-flex md:w-full md:max-w-md"
-                >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-                        <path
-                            d="M19 12H5M12 19l-7-7 7-7"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </svg>
-                    Nazad na početnu
-                </Link>
-            ) : null}
+                <div className="flex flex-1 items-center justify-center py-10 lg:py-12">
+                    <div className="w-full max-w-[420px]">{children}</div>
+                </div>
 
-            <div className="auth-float relative z-10 w-full max-w-[400px] sm:max-w-md">{children}</div>
+                <footer className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-ink-subtle">
+                    <p>&copy; {year} FakturaOne</p>
+                    <nav className="flex gap-4">
+                        <Link href="/uslovi-koriscenja" className="hover:text-ink">
+                            Uslovi
+                        </Link>
+                        <Link href="/politika-privatnosti" className="hover:text-ink">
+                            Privatnost
+                        </Link>
+                        <Link href="/pomoc" className="hover:text-ink">
+                            Pomoć
+                        </Link>
+                    </nav>
+                </footer>
+            </div>
 
-            <p className="auth-reveal auth-reveal-delay-7 relative z-10 mt-8 text-center text-xs text-slate-500">
-                &copy; {year} FakturaOne. Sva prava zadržana.
-            </p>
+            <AuthMarketingPanel varijanta={panel} />
         </section>
     );
 }

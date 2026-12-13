@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import Footer from "@/app/components/Footer";
@@ -9,7 +9,13 @@ import { DEFAULT_DESCRIPTION, getSiteUrl, SITE_NAME } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
+});
+
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin", "latin-ext"],
+  weight: ["600", "700"],
 });
 
 const geistMono = Geist_Mono({
@@ -63,7 +69,7 @@ export const metadata: Metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#137FEC",
+  themeColor: "#2F5BFF",
 };
 
 export default function RootLayout({
@@ -77,7 +83,7 @@ export default function RootLayout({
     <html lang="bs" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} bg-[#F8FAFC] antialiased${showWipBanner ? " pt-10" : ""}`}
+        className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} bg-[#F8FAFC] antialiased${showWipBanner ? " pt-10" : ""}`}
       >
         {showWipBanner ? <SajtUIzradiBaner /> : null}
         {children}
