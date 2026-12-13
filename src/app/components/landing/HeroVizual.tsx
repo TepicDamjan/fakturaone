@@ -78,7 +78,7 @@ export default async function HeroVizual() {
         </div>
       </div>
 
-      <div className={`absolute right-2 top-1 flex items-center gap-3 rounded-2xl bg-white py-2.5 pl-3 pr-4 lg:right-4 lg:top-5 lg:py-3 lg:pl-3.5 lg:pr-[18px] ${SJENA}`}>
+      <div className={`hero-toast-1 absolute right-2 top-1 flex items-center gap-3 rounded-2xl bg-white py-2.5 pl-3 pr-4 lg:right-4 lg:top-5 lg:py-3 lg:pl-3.5 lg:pr-[18px] ${SJENA}`}>
         <span className="flex size-9 items-center justify-center rounded-[10px] bg-brand-soft text-brand">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
             <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
@@ -91,7 +91,7 @@ export default async function HeroVizual() {
         </span>
       </div>
 
-      <div className={`absolute bottom-2 right-6 flex items-center gap-3 rounded-2xl bg-ink py-3 pl-3 pr-4 lg:bottom-6 lg:right-14 lg:py-3.5 lg:pl-3.5 lg:pr-5 ${SJENA}`}>
+      <div className={`hero-toast-2 absolute bottom-2 right-6 flex items-center gap-3 rounded-2xl bg-ink py-3 pl-3 pr-4 lg:bottom-6 lg:right-14 lg:py-3.5 lg:pl-3.5 lg:pr-5 ${SJENA}`}>
         <span className="flex size-9 items-center justify-center rounded-[10px] bg-accent text-ink">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
             <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
