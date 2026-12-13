@@ -213,8 +213,8 @@ export default function KomandnaTablaPrikaz({ fakture, valuta, ime, uplate, preg
           </div>
         </section>
 
-        <section className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-6">
-          <div className="rounded-3xl border border-line bg-white">
+        <section className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-6">
+          <div className="min-w-0 rounded-3xl border border-line bg-white">
             <div className="flex items-center justify-between px-5 pb-3 pt-5 lg:px-7 lg:pt-6">
               <h2 className="font-display text-[22px] font-semibold tracking-[-0.3px] text-ink">Nedavni dokumenti</h2>
               <Link href="/dashboard/fakture" className="text-sm font-medium text-brand hover:text-brand-strong">
@@ -276,7 +276,7 @@ export default function KomandnaTablaPrikaz({ fakture, valuta, ime, uplate, preg
                 <ul className="divide-y divide-line border-t border-line lg:hidden">
                   {nedavne.slice(0, 5).map((f) => (
                     <li key={f.id}>
-                      <Link href={`/dashboard/fakture/${f.id}/pregled`} className="flex items-center justify-between gap-3 px-5 py-3.5">
+                      <Link href={`/dashboard/fakture/${f.id}/pregled`} className="flex min-w-0 items-center justify-between gap-3 px-5 py-3.5">
                         <span className="min-w-0">
                           <span className="block truncate text-[15px] font-medium text-ink">{f.klijentNaziv || "—"}</span>
                           <span className="block truncate text-[13px] text-ink-subtle">
@@ -295,7 +295,7 @@ export default function KomandnaTablaPrikaz({ fakture, valuta, ime, uplate, preg
             )}
           </div>
 
-          <div className="flex flex-col gap-5">
+          <div className="flex min-w-0 flex-col gap-5">
             <div className="rounded-3xl border border-line bg-white p-5 lg:p-6">
               <h2 className="font-display text-[22px] font-semibold tracking-[-0.3px] text-ink">Treba pažnju</h2>
               {paznja.length === 0 ? (

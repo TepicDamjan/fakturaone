@@ -335,8 +335,9 @@ export default function FaktureLista({
                     iznos={f.iznos}
                     placenoIznos={f.placenoIznos}
                     status={f.status}
-                    menuOpen={openMenuId === f.id}
-                    onToggleMenu={() => setOpenMenuId((cur) => (cur === f.id ? null : f.id))}
+                    menuKljuc={`m:${f.id}`}
+                    menuOpen={openMenuId === `m:${f.id}`}
+                    onToggleMenu={() => setOpenMenuId((cur) => (cur === `m:${f.id}` ? null : `m:${f.id}`))}
                     onCloseMenu={() => setOpenMenuId(null)}
                     routerRefresh={() => router.refresh()}
                   />

@@ -34,6 +34,8 @@ export type FakturaAkcijeMeniProps = {
   onToggleMenu: () => void;
   onCloseMenu: () => void;
   routerRefresh: () => void;
+  /** Ključ za data atribute kada je ista faktura prikazana više puta (npr. mobilni prikaz). */
+  menuKljuc?: string;
   /** Tailwind klase za dugme (kebab) */
   triggerClassName?: string;
 };
@@ -54,6 +56,7 @@ export default function FakturaAkcijeMeni({
   onCloseMenu,
   routerRefresh,
   triggerClassName = DEFAULT_TRIGGER,
+  menuKljuc,
 }: FakturaAkcijeMeniProps) {
   const tipDokumenta = parseTipDokumenta(tipRaw);
   const tipMeta = metaZaTip(tipDokumenta);
@@ -248,7 +251,7 @@ export default function FakturaAkcijeMeni({
     menuOpen ? (
       <div
         ref={menuRef}
-        data-faktura-dropdown={fakturaId}
+        data-faktura-dropdown={menuKljuc ?? fakturaId}
         role="menu"
         className="fixed z-[10050] min-w-[220px] overflow-y-auto overscroll-contain rounded-2xl bg-white py-1.5 shadow-xl ring-1 ring-line text-left"
         style={
@@ -685,7 +688,7 @@ export default function FakturaAkcijeMeni({
           return { ok: true as const };
         }}
       />
-      <div className="inline-flex justify-end" data-faktura-actions={fakturaId}>
+      <div className="inline-flex justify-end" data-faktura-actions={menuKljuc ?? fakturaId}>
         <button
           ref={triggerRef}
           type="button"
