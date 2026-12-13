@@ -321,12 +321,12 @@ body {
 }
 
 .auth-field-group:focus-within .auth-label-focusable {
-  color: #00e5ff;
+  color: #2f5bff;
   transition: color 0.3s ease;
 }
 
 .auth-field-group:focus-within .auth-input-icon {
-  color: #00e5ff;
+  color: #2f5bff;
   transition: color 0.3s ease;
 }
 

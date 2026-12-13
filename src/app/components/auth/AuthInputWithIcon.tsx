@@ -22,7 +22,7 @@ export default function AuthInputWithIcon({
                 {label}
             </label>
             <div className="relative">
-                <span className="auth-input-icon pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 transition-colors duration-300">
+                <span className="auth-input-icon pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-subtle transition-colors duration-300">
                     {icon}
                 </span>
                 <input

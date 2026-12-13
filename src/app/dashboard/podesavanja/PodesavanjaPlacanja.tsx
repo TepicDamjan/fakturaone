@@ -32,7 +32,9 @@ export default function PodesavanjaPlacanja({ email, pretplata }: Props) {
   const planDef = PLAN_DEFS[pretplata.tier];
   const status = statusLabel(pretplata);
   const cenaTekst =
-    planDef.cenaMesecno != null ? `€${planDef.cenaMesecno.toFixed(2)} / mesečno` : "Po dogovoru";
+    planDef.cenaMesecno != null
+      ? `${planDef.cenaTekst} / mesečno (${planDef.cenaMesecno} € na kartici)`
+      : "Po dogovoru";
 
   const sledecaNaplata = pretplata.isTrial
     ? pretplata.trialEndsAt

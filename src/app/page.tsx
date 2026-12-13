@@ -6,7 +6,7 @@ import LandingButton from "@/app/components/landing/LandingButton";
 import HeroVizual from "@/app/components/landing/HeroVizual";
 import StatusPill, { type StatusPillVrsta } from "@/app/components/landing/StatusPill";
 import AnimateIn from "@/app/components/landing/AnimateIn";
-import { PLAN_DEFS, PLANS_ORDER, PRO_TRIAL_DAYS, type PlanTier } from "@/lib/plans";
+import { NAPOMENA_NAPLATA, PLAN_DEFS, PLANS_ORDER, PRO_TRIAL_DAYS, type PlanTier } from "@/lib/plans";
 import { DEFAULT_DESCRIPTION, getSiteUrl, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -88,11 +88,6 @@ const NAPLATA_PRIMJER: { klijent: string; iznos: string; status: StatusPillVrsta
 ];
 
 const PITANJA = [
-    {
-        pitanje: "Da li fakture zadovoljavaju propise u BiH?",
-        odgovor:
-            "Faktura sadrži sve obavezne podatke: JIB/PIB izdavaoca i kupca, PDV po stopama, rok plaćanja i podatke za uplatu. Za obveznike fiskalizacije u RS integracija sa fiskalnim sistemom je u pripremi.",
-    },
     {
         pitanje: "Mogu li prenijeti klijente i proizvode iz Excela?",
         odgovor: "Da. Uvezite CSV fajl i za par minuta imate cijeli katalog i spisak klijenata.",
@@ -367,6 +362,7 @@ export default function LandingPage() {
                         <Link href="mailto:podrska@fakturaone.app" className="text-center text-[15px] font-medium text-brand md:hidden">
                             Enterprise i agencije: kontaktirajte nas →
                         </Link>
+                        <p className="mx-auto max-w-[640px] text-center text-[13px] text-ink-subtle">{NAPOMENA_NAPLATA}</p>
                     </div>
                 </section>
 

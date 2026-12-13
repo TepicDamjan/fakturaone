@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { PretplataPregled } from "@/lib/pretplata.types";
-import { PLAN_DEFS, PLANS_ORDER } from "@/lib/plans";
+import { NAPOMENA_NAPLATA, PLAN_DEFS, PLANS_ORDER } from "@/lib/plans";
 import NadogradiCheckoutDugme from "@/app/dashboard/nadogradi/NadogradiCheckoutDugme";
 
 type Props = {
@@ -21,6 +21,7 @@ function CheckIcon() {
 
 export default function NadogradiPlanovi({ trenutniPlan, placanjeAktivno }: Props) {
   return (
+    <>
     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
       {PLANS_ORDER.map((tier) => {
         const plan = PLAN_DEFS[tier];
@@ -105,5 +106,7 @@ export default function NadogradiPlanovi({ trenutniPlan, placanjeAktivno }: Prop
         );
       })}
     </div>
+    <p className="mt-4 text-xs text-[#64748B]">{NAPOMENA_NAPLATA}</p>
+    </>
   );
 }

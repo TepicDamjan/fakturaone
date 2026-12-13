@@ -1,82 +1,66 @@
-import Image from "next/image";
-import Link from "next/link";
+import StatusPill, { type StatusPillVrsta } from '@/app/components/landing/StatusPill';
+import { PRO_TRIAL_DAYS } from '@/lib/plans';
 
-export default function AuthMarketingPanel() {
-  return (
-    <div className="relative hidden lg:flex lg:w-[48%] xl:w-[52%] flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0B1220] via-[#0F172A] to-[#1e3a5f] p-10 xl:p-14 text-white">
-      <div className="absolute inset-0 opacity-30 pointer-events-none">
-        <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-fplava/40 blur-3xl" />
-        <div className="absolute bottom-0 left-0 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl" />
-      </div>
+const PRIMJER: { klijent: string; broj: string; iznos: string; status: StatusPillVrsta }[] = [
+    { klijent: 'Studio Neretva d.o.o.', broj: 'FAK-2027-0142', iznos: '1.156,40 KM', status: 'videno' },
+    { klijent: 'Pekara Kod Mire', broj: 'FAK-2027-0141', iznos: '340,00 KM', status: 'placeno' },
+    { klijent: 'Hotel Vrbas', broj: 'FAK-2027-0139', iznos: '5.400,00 KM', status: 'ceka' },
+];
 
-      <div className="relative z-10">
-        <Link href="/" className="inline-flex items-center gap-2 text-white">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-fplava shadow-lg">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
-              <path
-                d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"
-                stroke="white"
-                strokeWidth="2"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M14 2v6h6M16 13H8M16 17H8M10 9H8"
-                stroke="white"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
-          </span>
-          <span className="text-xl font-bold tracking-tight">
-            Faktura<span className="text-blue-300">One</span>
-          </span>
-        </Link>
-      </div>
+const TEKST = {
+    prijava: {
+        oznaka: 'DOBRO DOŠLI NAZAD',
+        naslov: 'Vaše fakture vas čekaju.',
+        opis: 'Pogledajte ko je otvorio fakturu, ko je platio i kome treba poslati podsjetnik.',
+    },
+    registracija: {
+        oznaka: `${PRO_TRIAL_DAYS} DANA PRO BESPLATNO`,
+        naslov: 'Prva faktura za manje od minute.',
+        opis: 'KM, PDV po stopama, JIB i QR uplatnica, spremno od prvog dana.',
+    },
+} as const;
 
-      <div className="relative z-10 flex flex-1 flex-col justify-center py-10">
-        <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-2xl backdrop-blur-sm">
-          <Image
-            src="/HeroImg.png"
-            alt="Pregled faktura u FakturaOne aplikaciji"
-            width={800}
-            height={480}
-            className="h-auto w-full object-cover"
-            priority
-          />
-        </div>
+/** Desni brend panel na stranicama za prijavu i registraciju (vidljiv od lg). */
+export default function AuthMarketingPanel({ varijanta }: { varijanta: 'prijava' | 'registracija' }) {
+    const t = TEKST[varijanta];
+    return (
+        <aside className="hidden p-3 lg:block" aria-hidden>
+            <div className="relative flex h-full min-h-[640px] flex-col justify-between overflow-hidden rounded-[28px] bg-ink p-12 xl:p-16">
+                <div className="pointer-events-none absolute -right-24 -top-24 size-[360px] rounded-full bg-brand/40 blur-3xl" />
+                <div className="pointer-events-none absolute -bottom-20 -left-10 size-[220px] rounded-[48px] bg-accent/20 blur-2xl" />
 
-        <h2 className="mt-10 text-3xl xl:text-4xl font-bold leading-tight tracking-tight">
-          Pojednostavite fakturisanje već danas.
-        </h2>
-        <p className="mt-4 max-w-lg text-base text-slate-300 leading-relaxed">
-          Registrujte se i dobijate{" "}
-          <span className="font-semibold text-white">14 dana besplatnog Professional plana</span>{" "}
-          — pun pristup bez kartice.
-        </p>
-      </div>
+                <div className="relative flex flex-col gap-4">
+                    <p className="text-xs font-semibold tracking-[0.6px] text-accent">{t.oznaka}</p>
+                    <h2 className="max-w-[480px] font-display text-[44px] font-bold leading-[1.05] tracking-[-1.4px] text-white xl:text-[52px]">
+                        {t.naslov}
+                    </h2>
+                    <p className="max-w-[440px] text-lg leading-relaxed text-ink-subtle">{t.opis}</p>
+                </div>
 
-      <div className="relative z-10 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md">
-        <div className="mb-3 flex gap-1 text-amber-400" aria-hidden>
-          {[1, 2, 3, 4, 5].map((i) => (
-            <svg key={i} width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-            </svg>
-          ))}
-        </div>
-        <p className="text-sm leading-relaxed text-slate-200 italic">
-          &ldquo;FakturaOne je promenio način na koji šaljemo račune klijentima.
-          Interfejs je čist, a sve radi za par minuta.&rdquo;
-        </p>
-        <div className="mt-4 flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-fplava text-sm font-bold">
-            MJ
-          </span>
-          <div>
-            <p className="text-sm font-semibold">Marko Jovanović</p>
-            <p className="text-xs text-slate-400">Vlasnik, Studio M</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+                <div className="relative mt-10 flex flex-col gap-2.5">
+                    {PRIMJER.map((r) => (
+                        <div
+                            key={r.broj}
+                            className="flex items-center justify-between gap-4 rounded-2xl bg-white/[0.06] px-5 py-4 ring-1 ring-white/10"
+                        >
+                            <div className="min-w-0">
+                                <p className="truncate text-[15px] font-medium text-white">{r.klijent}</p>
+                                <p className="text-[13px] text-ink-subtle">{r.broj}</p>
+                            </div>
+                            <div className="flex items-center gap-4">
+                                <span className="text-[15px] font-medium tabular-nums text-white">{r.iznos}</span>
+                                <StatusPill vrsta={r.status} />
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+                <ul className="relative mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-subtle">
+                    <li>✓ Bez kartice</li>
+                    <li>✓ Otkažite bilo kad</li>
+                    <li>✓ Napravljeno u BiH</li>
+                </ul>
+            </div>
+        </aside>
+    );
 }

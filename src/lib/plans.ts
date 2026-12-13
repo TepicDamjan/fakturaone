@@ -34,12 +34,19 @@ export const PRO_TRIAL_DAYS = 14;
 
 export const PRO_TRIAL_LABEL = `${PRO_TRIAL_DAYS} dana besplatno`;
 
+/**
+ * Cijene se prikazuju u KM (zaokruženo po fiksnom kursu 1 € = 1,95583 KM),
+ * a Freemius kartice tereti u eurima (`cenaMesecno`).
+ */
+export const NAPOMENA_NAPLATA =
+  "Cijene su u KM po fiksnom kursu (1\u00a0€ = 1,95583\u00a0KM), zaokružene. Kartica se tereti u eurima: Professional 15\u00a0€, Business 29\u00a0€ mjesečno.";
+
 export const PLAN_DEFS: Record<PlanTier, PlanDef> = {
   starter: {
     id: "starter",
     naziv: "Starter",
     cenaMesecno: 0,
-    cenaTekst: "0€",
+    cenaTekst: "0 KM",
     opis: "Besplatan plan za upoznavanje sa aplikacijom.",
     features: [
       "1 preduzeće",
@@ -61,7 +68,7 @@ export const PLAN_DEFS: Record<PlanTier, PlanDef> = {
     id: "professional",
     naziv: "Professional",
     cenaMesecno: 15,
-    cenaTekst: "15€",
+    cenaTekst: "29 KM",
     opis: "Za freelancere i mala preduzeća sa punim pristupom.",
     istaknuto: true,
     features: [
@@ -86,7 +93,7 @@ export const PLAN_DEFS: Record<PlanTier, PlanDef> = {
     id: "business",
     naziv: "Business",
     cenaMesecno: 29,
-    cenaTekst: "29€",
+    cenaTekst: "57 KM",
     opis: "Za više preduzeća i rastuće timove.",
     features: [
       "Do 5 preduzeća",
