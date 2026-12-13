@@ -25,7 +25,7 @@ export default function IzvjestajiKpi({ kpi, valuta }: Props) {
         title={formatIzvjestajIznos(kpi.fakturisano, valuta)}
         description="Fakturisano u periodu"
         icon={
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-[#137FEC] text-lg font-bold">
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand text-lg font-bold">
             Σ
           </span>
         }

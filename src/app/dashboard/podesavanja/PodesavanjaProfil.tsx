@@ -139,7 +139,7 @@ export default function PodesavanjaProfil({
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-6">
         <div>
           <h1 className="text-2xl font-bold text-fcrna">Podešavanja profila</h1>
-          <p className="text-sm text-[#64748B] mt-1">
+          <p className="text-sm text-ink-muted mt-1">
             Upravljajte svojim ličnim informacijama i bezbednosnim postavkama.
           </p>
         </div>
@@ -147,7 +147,7 @@ export default function PodesavanjaProfil({
           type="submit"
           form="profil-forma"
           disabled={isPending}
-          className="bg-fplava hover:bg-blue-600 text-white text-sm font-semibold py-2.5 px-5 rounded-lg shadow-sm transition-colors disabled:opacity-60"
+          className="bg-fplava hover:bg-brand-strong text-white text-sm font-semibold py-2.5 px-5 rounded-full shadow-sm transition-colors disabled:opacity-60"
         >
           {isPending ? "Čuvanje…" : "Sačuvaj izmene"}
         </button>
@@ -171,7 +171,7 @@ export default function PodesavanjaProfil({
         onSubmit={handleSubmit}
         className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-6"
       >
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+        <section className="bg-white rounded-3xl border border-line p-6">
           <div className="flex flex-col items-center text-center">
             <div className="relative">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -187,7 +187,7 @@ export default function PodesavanjaProfil({
                 onClick={() => avatarInputRef.current?.click()}
                 disabled={avatarPending}
                 aria-label="Promeni profilnu sliku"
-                className="absolute bottom-1 right-1 w-9 h-9 rounded-full bg-fplava border border-white shadow-md flex items-center justify-center text-white hover:bg-blue-600 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                className="absolute bottom-1 right-1 w-9 h-9 rounded-full bg-fplava border border-white shadow-md flex items-center justify-center text-white hover:bg-brand-strong transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {avatarPending ? (
                   <svg
@@ -223,7 +223,7 @@ export default function PodesavanjaProfil({
               />
             </div>
             <p className="mt-4 font-bold text-fcrna">{forma.ime || inicijal}</p>
-            <p className="text-xs text-[#64748B]">{forma.email}</p>
+            <p className="text-xs text-ink-muted">{forma.email}</p>
 
             {avatarUrl ? (
               <button
@@ -235,7 +235,7 @@ export default function PodesavanjaProfil({
                 Ukloni profilnu sliku
               </button>
             ) : (
-              <p className="mt-2 text-xs text-[#94A3B8]">
+              <p className="mt-2 text-xs text-ink-subtle">
                 JPG, PNG, GIF ili WEBP. Maksimalno 2 MB.
               </p>
             )}
@@ -247,7 +247,7 @@ export default function PodesavanjaProfil({
             ) : null}
 
             <div className="w-full text-left mt-6">
-              <p className="text-[11px] font-bold text-[#94A3B8] uppercase tracking-wider">
+              <p className="text-[11px] font-bold text-ink-subtle uppercase tracking-wider">
                 Status naloga
               </p>
               <span className="inline-flex items-center gap-2 mt-2 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-sm font-semibold">
@@ -259,7 +259,7 @@ export default function PodesavanjaProfil({
         </section>
 
         <div className="space-y-6">
-          <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <section className="bg-white rounded-3xl border border-line p-6">
             <h2 className="text-lg font-bold text-fcrna flex items-center gap-2">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
                 <path
@@ -303,7 +303,7 @@ export default function PodesavanjaProfil({
             </div>
           </section>
 
-          <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <section className="bg-white rounded-3xl border border-line p-6">
             <h2 className="text-lg font-bold text-fcrna flex items-center gap-2">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
                 <path
@@ -400,13 +400,13 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="block text-xs font-semibold text-[#64748B] mb-1.5">{label}</span>
+      <span className="block text-xs font-semibold text-ink-muted mb-1.5">{label}</span>
       <input
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full bg-fsiva border border-ftsiva rounded-lg text-sm text-fcrna placeholder:text-[#94A3B8] outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 py-2.5 px-3"
+        className="w-full bg-fsiva border border-ftsiva rounded-lg text-sm text-fcrna placeholder:text-ink-subtle outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 py-2.5 px-3"
       />
     </label>
   );
@@ -426,18 +426,18 @@ function SecurityRow({
   onAction: () => void;
 }) {
   return (
-    <div className="flex items-center gap-4 rounded-lg border border-gray-100 bg-fsiva/40 px-4 py-3">
-      <div className="w-10 h-10 rounded-lg bg-white border border-gray-100 flex items-center justify-center text-fcrna">
+    <div className="flex items-center gap-4 rounded-lg border border-line bg-fsiva/40 px-4 py-3">
+      <div className="w-10 h-10 rounded-lg bg-white border border-line flex items-center justify-center text-fcrna">
         {icon}
       </div>
       <div className="flex-1 min-w-0">
         <p className="font-semibold text-fcrna">{title}</p>
-        <p className="text-xs text-[#64748B] mt-0.5">{subtitle}</p>
+        <p className="text-xs text-ink-muted mt-0.5">{subtitle}</p>
       </div>
       <button
         type="button"
         onClick={onAction}
-        className="shrink-0 text-sm font-semibold text-fplava hover:text-blue-700 transition-colors"
+        className="shrink-0 text-sm font-semibold text-fplava hover:text-brand-strong transition-colors"
       >
         {actionLabel}
       </button>
@@ -481,7 +481,7 @@ function PromeniLozinkuModal({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={onClose}
-              className="bg-fplava hover:bg-blue-600 text-white text-sm font-semibold py-2 px-4 rounded-lg"
+              className="bg-fplava hover:bg-brand-strong text-white text-sm font-semibold py-2 px-4 rounded-full"
             >
               Zatvori
             </button>
@@ -490,7 +490,7 @@ function PromeniLozinkuModal({ onClose }: { onClose: () => void }) {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           <label className="block">
-            <span className="block text-xs font-semibold text-[#64748B] mb-1.5">Nova lozinka</span>
+            <span className="block text-xs font-semibold text-ink-muted mb-1.5">Nova lozinka</span>
             <div className="relative">
               <input
                 type={vidi ? "text" : "password"}
@@ -505,7 +505,7 @@ function PromeniLozinkuModal({ onClose }: { onClose: () => void }) {
                 type="button"
                 onClick={() => setVidi((v) => !v)}
                 aria-label={vidi ? "Sakrij" : "Prikaži"}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-fcrna"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-subtle hover:text-fcrna"
               >
                 {vidi ? (
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -531,13 +531,13 @@ function PromeniLozinkuModal({ onClose }: { onClose: () => void }) {
                     />
                   ))}
                 </div>
-                <span className="text-xs font-medium text-[#64748B]">{strength.label}</span>
+                <span className="text-xs font-medium text-ink-muted">{strength.label}</span>
               </div>
             ) : null}
           </label>
 
           <label className="block">
-            <span className="block text-xs font-semibold text-[#64748B] mb-1.5">
+            <span className="block text-xs font-semibold text-ink-muted mb-1.5">
               Potvrdi novu lozinku
             </span>
             <input
@@ -562,14 +562,14 @@ function PromeniLozinkuModal({ onClose }: { onClose: () => void }) {
               type="button"
               onClick={onClose}
               disabled={isPending}
-              className="text-sm font-medium text-[#64748B] hover:text-fcrna px-4 py-2"
+              className="text-sm font-medium text-ink-muted hover:text-fcrna px-4 py-2"
             >
               Otkaži
             </button>
             <button
               type="submit"
               disabled={isPending}
-              className="bg-fplava hover:bg-blue-600 text-white text-sm font-semibold py-2 px-4 rounded-lg disabled:opacity-60"
+              className="bg-fplava hover:bg-brand-strong text-white text-sm font-semibold py-2 px-4 rounded-full disabled:opacity-60"
             >
               {isPending ? "Čuvanje…" : "Sačuvaj lozinku"}
             </button>
@@ -591,12 +591,12 @@ function InfoModal({
 }) {
   return (
     <ModalShell onClose={onClose} title={title}>
-      <p className="text-sm text-[#64748B]">{opis}</p>
+      <p className="text-sm text-ink-muted">{opis}</p>
       <div className="flex justify-end mt-5">
         <button
           type="button"
           onClick={onClose}
-          className="bg-fplava hover:bg-blue-600 text-white text-sm font-semibold py-2 px-4 rounded-lg"
+          className="bg-fplava hover:bg-brand-strong text-white text-sm font-semibold py-2 px-4 rounded-full"
         >
           U redu
         </button>
@@ -631,7 +631,7 @@ function ModalShell({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#64748B] hover:bg-gray-100 hover:text-fcrna"
+            className="p-1.5 rounded-lg text-ink-muted hover:bg-paper hover:text-fcrna"
             aria-label="Zatvori"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>

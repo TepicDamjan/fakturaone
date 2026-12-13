@@ -39,7 +39,7 @@ export default async function NadogradiPage({ searchParams }: PageProps) {
         subtitle="Izaberite paket koji odgovara vašem poslovanju"
       />
 
-      <main className="flex-1 p-6 sm:p-8 overflow-y-auto w-full max-w-6xl mx-auto">
+      <main className="flex-1 px-5 pb-12 pt-6 sm:px-8 lg:px-10 lg:pt-8 overflow-y-auto w-full max-w-6xl mx-auto">
         {sp.uspesno === "1" ? (
           <div className="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-4">
             <p className="text-sm text-emerald-800 font-medium">
@@ -57,8 +57,8 @@ export default async function NadogradiPage({ searchParams }: PageProps) {
         ) : null}
 
         {pretplata.isTrial ? (
-          <div className="mb-6 rounded-xl border border-blue-200 bg-blue-50 px-5 py-4">
-            <p className="text-sm text-[#1E3A8A]">
+          <div className="mb-6 rounded-xl border border-brand/30 bg-brand-soft px-5 py-4">
+            <p className="text-sm text-brand-strong">
               Trenutno ste u{" "}
               <span className="font-semibold">probnom periodu ({pretplata.tierLabel})</span>.
               {pretplata.trialDaysLeft != null ? (
@@ -82,11 +82,11 @@ export default async function NadogradiPage({ searchParams }: PageProps) {
           placanjeAktivno={placanjeAktivno}
         />
 
-        <p className="mt-8 text-center text-sm text-[#64748B]">
+        <p className="mt-8 text-center text-sm text-ink-muted">
           Plaćanje se obrađuje preko{" "}
           <span className="font-semibold text-fcrna">Freemius</span> (kartica, PayPal). Za
           Enterprise plan{" "}
-          <Link href="/#kontakt" className="font-semibold text-fplava hover:text-blue-700">
+          <Link href="/#kontakt" className="font-semibold text-fplava hover:text-brand-strong">
             kontaktirajte nas
           </Link>
           .

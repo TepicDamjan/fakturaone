@@ -24,7 +24,7 @@ export default async function IzmenaSablonaPage({ params }: Props) {
   return (
     <>
       <DashboardHeader title="Izmjena šablona" subtitle={sablon.naziv} />
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+      <main className="flex-1 px-5 pb-12 pt-6 sm:px-8 lg:px-10 lg:pt-8 overflow-y-auto">
         <SablonForma initial={sablon} klijenti={klijenti} />
       </main>
     </>

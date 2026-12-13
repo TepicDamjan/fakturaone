@@ -26,7 +26,7 @@ export default function IzborFirmeSadrzaj({ firme }: IzborFirmeSadrzajProps) {
   }, [firme, search]);
 
   return (
-    <div className="min-h-[calc(100dvh-2.5rem)] bg-[#F8FAFC] flex flex-col">
+    <div className="min-h-[calc(100dvh-2.5rem)] bg-paper flex flex-col">
       <IzborFirmeHeader
         search={search}
         onSearchChange={setSearch}
@@ -35,8 +35,8 @@ export default function IzborFirmeSadrzaj({ firme }: IzborFirmeSadrzajProps) {
 
       <main className="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         <div className="mb-8">
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#111827]">Dobrodošli nazad</h1>
-          <p className="mt-2 text-[#64748B] text-sm sm:text-base">
+          <h1 className="text-2xl sm:text-3xl font-bold text-ink">Dobrodošli nazad</h1>
+          <p className="mt-2 text-ink-muted text-sm sm:text-base">
             Odaberite preduzeće sa kojim želite da radite ili kreirajte novo.
           </p>
         </div>
@@ -49,9 +49,9 @@ export default function IzborFirmeSadrzaj({ firme }: IzborFirmeSadrzajProps) {
           <button
             type="button"
             onClick={() => setModalOtvoren(true)}
-            className="text-left rounded-2xl border-2 border-dashed border-gray-200 bg-[#F1F5F9]/60 p-5 sm:p-6 flex flex-col items-center justify-center min-h-[200px] gap-3 hover:border-[#137FEC]/40 hover:bg-[#EFF6FF]/40 transition-all"
+            className="text-left rounded-2xl border-2 border-dashed border-line bg-paper/60 p-5 sm:p-6 flex flex-col items-center justify-center min-h-[200px] gap-3 hover:border-brand/40 hover:bg-brand-soft/40 transition-all"
           >
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-sm text-[#137FEC]">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-sm text-brand">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
                 <path
                   d="M12 5v14M5 12h14"
@@ -62,8 +62,8 @@ export default function IzborFirmeSadrzaj({ firme }: IzborFirmeSadrzajProps) {
               </svg>
             </span>
             <div className="text-center">
-              <p className="font-bold text-[#111827]">Dodaj novo preduzeće</p>
-              <p className="mt-1 text-sm text-[#64748B] max-w-[220px]">
+              <p className="font-bold text-ink">Dodaj novo preduzeće</p>
+              <p className="mt-1 text-sm text-ink-muted max-w-[220px]">
                 Započnite sa radom za novog klijenta ili organizaciju.
               </p>
             </div>

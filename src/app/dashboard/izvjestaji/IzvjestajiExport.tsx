@@ -15,13 +15,13 @@ export default function IzvjestajiExport({ period, od, doo }: Props) {
     <div className="flex flex-wrap gap-2">
       <a
         href={`/api/izvjestaji/izvoz?${qs}&format=csv`}
-        className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-[#64748B] hover:text-fcrna"
+        className="rounded-full border border-line bg-white px-3 py-2 text-sm font-medium text-ink-muted hover:text-fcrna"
       >
         Excel / CSV
       </a>
       <a
         href={`/api/izvjestaji/izvoz?${qs}&format=pdf`}
-        className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-[#64748B] hover:text-fcrna"
+        className="rounded-full border border-line bg-white px-3 py-2 text-sm font-medium text-ink-muted hover:text-fcrna"
       >
         PDF izvještaj
       </a>

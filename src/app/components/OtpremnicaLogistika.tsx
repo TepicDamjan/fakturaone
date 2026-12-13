@@ -19,14 +19,14 @@ export default function OtpremnicaLogistika({
 }: OtpremnicaLogistikaProps) {
   return (
     <div className="space-y-4">
-      <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+      <section className="bg-white rounded-3xl border border-line p-5">
         <h3 className="text-base font-bold text-fcrna mb-4">
           Logističke Informacije
         </h3>
 
         <div className="space-y-4">
           <div>
-            <label className="block text-[11px] font-bold text-[#94A3B8] uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] font-bold text-ink-subtle uppercase tracking-wider mb-1.5">
               Status Skladišta
             </label>
             <div className="inline-flex items-center gap-2 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-100 px-3 py-2 text-sm font-medium w-full">
@@ -36,7 +36,7 @@ export default function OtpremnicaLogistika({
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-[#94A3B8] uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] font-bold text-ink-subtle uppercase tracking-wider mb-1.5">
               Registracija Vozila
             </label>
             <input
@@ -44,12 +44,12 @@ export default function OtpremnicaLogistika({
               value={registracijaVozila}
               onChange={(e) => onRegistracijaChange(e.target.value)}
               placeholder="npr. SA-123-AB"
-              className="w-full rounded-lg border border-ftsiva bg-fsiva text-sm text-fcrna placeholder:text-[#94A3B8] outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 px-3 py-2.5"
+              className="w-full rounded-lg border border-ftsiva bg-fsiva text-sm text-fcrna placeholder:text-ink-subtle outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 px-3 py-2.5"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-[#94A3B8] uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] font-bold text-ink-subtle uppercase tracking-wider mb-1.5">
               Vozač / Odgovorno lice
             </label>
             <input
@@ -57,27 +57,27 @@ export default function OtpremnicaLogistika({
               value={vozac}
               onChange={(e) => onVozacChange(e.target.value)}
               placeholder="Ime i prezime"
-              className="w-full rounded-lg border border-ftsiva bg-fsiva text-sm text-fcrna placeholder:text-[#94A3B8] outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 px-3 py-2.5"
+              className="w-full rounded-lg border border-ftsiva bg-fsiva text-sm text-fcrna placeholder:text-ink-subtle outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 px-3 py-2.5"
             />
           </div>
         </div>
       </section>
 
-      <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+      <section className="bg-white rounded-3xl border border-line p-5">
         <h3 className="text-base font-bold text-fcrna mb-4">Napomene</h3>
         <textarea
           value={napomene}
           onChange={(e) => onNapomeneChange(e.target.value)}
           rows={4}
           placeholder="Interne napomene za vozača ili magacionera..."
-          className="w-full rounded-lg border border-ftsiva bg-fsiva text-sm text-fcrna placeholder:text-[#94A3B8] outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 px-3 py-2.5 resize-y min-h-[100px]"
+          className="w-full rounded-lg border border-ftsiva bg-fsiva text-sm text-fcrna placeholder:text-ink-subtle outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 px-3 py-2.5 resize-y min-h-[100px]"
         />
-        <p className="mt-2 text-xs text-[#94A3B8] leading-snug">
+        <p className="mt-2 text-xs text-ink-subtle leading-snug">
           Ova napomena neće biti vidljiva klijentu na štampanom dokumentu.
         </p>
       </section>
 
-      <section className="rounded-xl bg-gradient-to-br from-fplava to-blue-600 text-white shadow-sm p-5">
+      <section className="rounded-xl bg-gradient-to-br from-fplava to-brand text-white shadow-sm p-5">
         <div className="flex items-center gap-3 mb-3">
           <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/20">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>

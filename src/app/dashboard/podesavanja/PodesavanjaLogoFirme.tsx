@@ -68,14 +68,14 @@ export default function PodesavanjaLogoFirme({ initialLogoUrl }: Props) {
   };
 
   return (
-    <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+    <section className="bg-white rounded-3xl border border-line p-6">
       <h2 className="text-lg font-bold text-fcrna">Logo firme</h2>
-      <p className="text-sm text-[#64748B] mt-1">
+      <p className="text-sm text-ink-muted mt-1">
         Ovaj logo će se pojaviti u zaglavlju vaših faktura.
       </p>
 
-      <div className="mt-5 border-t border-gray-100 pt-5 flex flex-col sm:flex-row sm:items-start gap-5">
-        <div className="w-20 h-20 rounded-xl border border-gray-200 bg-fsiva flex items-center justify-center overflow-hidden shrink-0">
+      <div className="mt-5 border-t border-line pt-5 flex flex-col sm:flex-row sm:items-start gap-5">
+        <div className="w-20 h-20 rounded-xl border border-line bg-fsiva flex items-center justify-center overflow-hidden shrink-0">
           {logoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -90,7 +90,7 @@ export default function PodesavanjaLogoFirme({ initialLogoUrl }: Props) {
               viewBox="0 0 24 24"
               fill="none"
               aria-hidden
-              className="text-[#475569]"
+              className="text-ink-muted"
             >
               <path
                 d="M3 21V7a2 2 0 012-2h6v16M3 21h18M11 21h10V11h-4M7 9h.01M7 13h.01M7 17h.01"
@@ -109,7 +109,7 @@ export default function PodesavanjaLogoFirme({ initialLogoUrl }: Props) {
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={isPending}
-              className="inline-flex items-center justify-center rounded-lg border border-ftsiva bg-white px-4 py-2 text-sm font-semibold text-fcrna shadow-sm hover:bg-fsiva transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              className="inline-flex items-center justify-center rounded-full border border-ftsiva bg-white px-4 py-2 text-sm font-semibold text-fcrna shadow-sm hover:bg-fsiva transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isPending ? "Otpremanje…" : logoUrl ? "Promeni" : "Otpremi logo"}
             </button>
@@ -125,7 +125,7 @@ export default function PodesavanjaLogoFirme({ initialLogoUrl }: Props) {
             ) : null}
           </div>
 
-          <p className="text-xs text-[#94A3B8] mt-2">
+          <p className="text-xs text-ink-subtle mt-2">
             JPG, GIF ili PNG. Maksimalno 1MB.
           </p>
 

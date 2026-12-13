@@ -156,7 +156,7 @@ export default function SablonForma({ initial, klijenti }: Props) {
           {stavke.map((s, i) => (
             <div
               key={i}
-              className="grid grid-cols-12 gap-2 items-start rounded-lg border border-gray-100 p-3"
+              className="grid grid-cols-12 gap-2 items-start rounded-lg border border-line p-3"
             >
               <input
                 className="col-span-12 sm:col-span-5 rounded-lg border border-ftsiva px-2 py-2 text-sm"
@@ -210,7 +210,7 @@ export default function SablonForma({ initial, klijenti }: Props) {
             </div>
           ))}
         </div>
-        <p className="mt-2 text-sm text-[#64748B]">
+        <p className="mt-2 text-sm text-ink-muted">
           Osnovica: {osnovica.toFixed(2)}
         </p>
       </div>
@@ -236,7 +236,7 @@ export default function SablonForma({ initial, klijenti }: Props) {
           type="button"
           disabled={isPending || !naziv.trim()}
           onClick={sacuvaj}
-          className="rounded-lg bg-fplava px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+          className="rounded-full bg-fplava px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
         >
           {isPending ? "Čuvanje…" : "Sačuvaj šablon"}
         </button>

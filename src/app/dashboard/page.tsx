@@ -1,148 +1,80 @@
-import Link from "next/link";
-import DashboardHeader from "@/app/components/DashboardHeader";
-import DashboardStatKartice from "@/app/components/DashboardStatKartice";
-import type { DashboardFakturaRow } from "@/app/components/DashboardFaktureModal";
-import KreirajDokumentDugme from "@/app/components/KreirajDokumentDugme";
-import Table, { type Invoice } from "@/app/components/Table";
-import {
-  initialsFromName,
-  type FakturaListItem,
-  type FakturaStatus,
-} from "@/lib/fakture";
-import { formatDatumKratki, formatIznosValuta } from "@/lib/dokument/format";
+import type { FakturaListItem } from "@/lib/fakture";
 import { fetchFaktureLista } from "@/lib/fakture.server";
-import { fetchKlijentiList } from "@/lib/klijenti.server";
 import { fetchPodesavanjaFirme } from "@/lib/firma.server";
+import { getAktivnaFirmaId } from "@/lib/aktivnaFirma.server";
+import { prethodniMjesec } from "@/lib/komandnaTabla";
+import { sadaUBiH } from "@/lib/vrijemeBiH";
 import { createClient } from "@/utils/supabase/server";
+import KomandnaTablaPrikaz, { type Ponavljajuca, type Pregled } from "./KomandnaTablaPrikaz";
 
-const STATUS_LABEL: Record<FakturaStatus, Invoice["status"]> = {
-  placeno: "Plaćeno",
-  na_cekanju: "Na čekanju",
-  kasni: "Kasni",
-  nacrt: "Nacrt",
-};
-
-function fakturaToInvoice(f: FakturaListItem, valuta: string): Invoice {
-  const djelimicno =
-    f.tipDokumenta === "faktura" &&
-    f.placenoIznos > 0 &&
-    f.status !== "placeno";
-  return {
-    id: f.id,
-    displayBroj: `#${f.broj}`,
-    broj: f.broj,
-    tipDokumenta: f.tipDokumenta,
-    clientEmail: f.klijentEmail,
-    clientInitials: initialsFromName(f.klijentNaziv || "?"),
-    clientName: f.klijentNaziv || "—",
-    date: formatDatumKratki(f.datumIzdavanja),
-    amount: formatIznosValuta(f.iznos, valuta, true),
-    status: djelimicno ? "Djelimično" : STATUS_LABEL[f.status],
-    iznos: f.iznos,
-    placenoIznos: f.placenoIznos,
-    statusKod: f.status,
-  };
+function imeIzMeta(meta: Record<string, unknown> | undefined, email?: string): string {
+  const puno = [meta?.full_name, meta?.name].find((v) => typeof v === "string" && v.trim()) as string | undefined;
+  if (puno) return puno.trim().split(/\s+/)[0];
+  return email?.split("@")[0] ?? "";
 }
 
 export default async function Dashboard() {
   const supabase = await createClient();
+  const sada = new Date();
+  const { danas, datum } = sadaUBiH(sada);
+  const proslogMjeseca = prethodniMjesec(danas);
 
-  let fakture: FakturaListItem[] = [];
-  let klijentCount = 0;
-  let valuta = "BAM";
-  try {
-    fakture = await fetchFaktureLista(supabase);
-  } catch {
-    fakture = [];
-  }
-  try {
-    const { firma } = await fetchPodesavanjaFirme(supabase);
-    valuta = firma?.valuta?.trim() || "BAM";
-  } catch {
-    valuta = "BAM";
-  }
-  try {
-    const klijenti = await fetchKlijentiList(supabase);
-    klijentCount = klijenti.length;
-  } catch {
-    klijentCount = 0;
-  }
+  const firmaId = await getAktivnaFirmaId();
+  const pocetakProslog = `${proslogMjeseca}-01`;
+  const prijeSedmicu = new Date(sada.getTime() - 7 * 86_400_000).toISOString();
+  const zaTriDana = new Date(datum.getTime() + 3 * 86_400_000);
+  const doDatuma = `${zaTriDana.getFullYear()}-${String(zaTriDana.getMonth() + 1).padStart(2, "0")}-${String(zaTriDana.getDate()).padStart(2, "0")}`;
 
-  const ukupnoFakturisano = fakture.reduce((s, f) => s + f.iznos, 0);
-  const brojPlacenih = fakture.filter((f) => f.status === "placeno").length;
-  const brojKasnih = fakture.filter((f) => f.status === "kasni").length;
-  const brojFaktura = fakture.length;
+  const [faktureRez, firmaRez, korisnikRez, uplateRez, preglediRez, ponavljajuceRez] = await Promise.allSettled([
+    fetchFaktureLista(supabase),
+    fetchPodesavanjaFirme(supabase),
+    supabase.auth.getUser(),
+    firmaId
+      ? supabase.from("uplate").select("iznos, datum").eq("firma_id", firmaId).gte("datum", pocetakProslog)
+      : Promise.resolve({ data: [] }),
+    firmaId
+      ? supabase
+          .from("fakture")
+          .select("id, pregledano_posljednji_at")
+          .eq("firma_id", firmaId)
+          .gte("pregledano_posljednji_at", prijeSedmicu)
+          .order("pregledano_posljednji_at", { ascending: false })
+          .limit(5)
+      : Promise.resolve({ data: [] }),
+    firmaId
+      ? supabase
+          .from("ponavljajuce_fakture")
+          .select("id, naziv, sljedeci_datum")
+          .eq("firma_id", firmaId)
+          .eq("aktivan", true)
+          .gte("sljedeci_datum", danas)
+          .lte("sljedeci_datum", doDatuma)
+          .order("sljedeci_datum")
+          .limit(2)
+      : Promise.resolve({ data: [] }),
+  ]);
 
-  const nedavne = fakture.slice(0, 5).map((f) => fakturaToInvoice(f, valuta));
-  const footerSummary =
-    brojFaktura === 0
-      ? "Nema faktura za prikaz."
-      : `Lista prikazuje ${nedavne.length} od ukupno ${brojFaktura} faktura.`;
-
-  const ukupnoTekst = formatIznosValuta(ukupnoFakturisano, valuta, true);
-
-  const faktureZaModal: DashboardFakturaRow[] = fakture.map((f) => ({
-    id: f.id,
-    broj: f.broj,
-    klijentNaziv: f.klijentNaziv,
-    klijentEmail: f.klijentEmail,
-    datumIzdavanja: f.datumIzdavanja,
-    datumPlacanja: f.datumPlacanja,
-    iznos: f.iznos,
-    status: f.status,
-  }));
+  const fakture: FakturaListItem[] = faktureRez.status === "fulfilled" ? faktureRez.value : [];
+  const valuta =
+    (firmaRez.status === "fulfilled" ? firmaRez.value.firma?.valuta?.trim() : "") || "BAM";
+  const korisnik = korisnikRez.status === "fulfilled" ? korisnikRez.value.data.user : null;
+  const ime = imeIzMeta(korisnik?.user_metadata, korisnik?.email);
+  const uplate = (uplateRez.status === "fulfilled" ? uplateRez.value.data : null) ?? [];
+  const pregledi: Pregled[] = ((preglediRez.status === "fulfilled" ? preglediRez.value.data : null) ?? [])
+    .filter((p) => p.pregledano_posljednji_at)
+    .map((p) => ({ id: p.id, kada: p.pregledano_posljednji_at as string }));
+  const ponavljajuce: Ponavljajuca[] =
+    (ponavljajuceRez.status === "fulfilled" ? ponavljajuceRez.value.data : null) ?? [];
 
   return (
-    <>
-      <DashboardHeader
-        title="Komandna tabla"
-        subtitle="Pregled vašeg poslovanja i najnovijih aktivnosti"
-        rightContent={
-          <div className="flex items-center gap-3">
-            <Link
-              href="/dashboard/klijenti/novi"
-              className="text-sm font-medium text-[#64748B] hover:text-fcrna px-3 py-2 transition-colors hidden sm:inline-flex"
-            >
-              Novi klijent
-            </Link>
-            <KreirajDokumentDugme />
-          </div>
-        }
-      />
-
-      <main className="flex-1 p-6 sm:p-8 overflow-y-auto w-full max-w-[1600px] mx-auto">
-        <p className="text-sm text-[#64748B] mb-6">
-          Broj faktura:{" "}
-          <span className="font-semibold text-fcrna">{brojFaktura}</span>
-          <span className="mx-2 text-ftsiva">·</span>
-          Broj klijenata:{" "}
-          <span className="font-semibold text-fcrna">{klijentCount}</span>
-        </p>
-
-        <DashboardStatKartice
-          ukupnoTekst={ukupnoTekst}
-          brojPlacenih={brojPlacenih}
-          brojKasnih={brojKasnih}
-          fakture={faktureZaModal}
-          valuta={valuta}
-        />
-
-        <div className="flex flex-col mt-8 w-full">
-          <div className="flex flex-row flex-wrap justify-between items-center gap-4 mb-6">
-            <h2 className="text-xl sm:text-2xl font-semibold text-fcrna">
-              Nedavne fakture
-            </h2>
-            <Link
-              href="/dashboard/fakture"
-              className="text-sm font-semibold text-fplava hover:text-blue-700 transition-colors"
-            >
-              Pogledaj sve
-            </Link>
-          </div>
-
-          <Table invoices={nedavne} footerSummary={footerSummary} />
-        </div>
-      </main>
-    </>
+    <KomandnaTablaPrikaz
+      fakture={fakture}
+      valuta={valuta}
+      ime={ime}
+      uplate={uplate}
+      pregledi={pregledi}
+      ponavljajuce={ponavljajuce}
+      sada={sada}
+    />
   );
 }

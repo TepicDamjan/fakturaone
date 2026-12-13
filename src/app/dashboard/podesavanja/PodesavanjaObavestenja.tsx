@@ -39,7 +39,7 @@ export default function PodesavanjaObavestenja({
 
   if (!initialFirma) {
     return (
-      <p className="text-sm text-[#64748B]">
+      <p className="text-sm text-ink-muted">
         Prvo sačuvajte podatke firme da biste podesili obavještenja.
       </p>
     );
@@ -49,7 +49,7 @@ export default function PodesavanjaObavestenja({
     <div className="max-w-xl space-y-6">
       <div>
         <h2 className="text-lg font-bold text-fcrna">Podsjetnici za plaćanje</h2>
-        <p className="mt-1 text-sm text-[#64748B]">
+        <p className="mt-1 text-sm text-ink-muted">
           Automatski email klijentima prije dospijeća i za dospjele fakture.
           {!emailDostupan
             ? " Dostupno na Professional planu i višim."
@@ -75,7 +75,7 @@ export default function PodesavanjaObavestenja({
           <span className="block text-sm font-semibold text-fcrna">
             Uključi automatske podsjetnike
           </span>
-          <span className="block text-sm text-[#64748B] mt-0.5">
+          <span className="block text-sm text-ink-muted mt-0.5">
             Klijenti sa email adresom dobijaju podsjetnik za neplaćene fakture.
           </span>
         </span>
@@ -92,7 +92,7 @@ export default function PodesavanjaObavestenja({
           onChange={(e) => setDanaPrije(Number(e.target.value) || 0)}
           className="mt-1.5 w-full max-w-[120px] rounded-lg border border-ftsiva px-3 py-2.5 text-fcrna disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-fplava/30"
         />
-        <span className="mt-1 block text-xs font-normal text-[#64748B]">
+        <span className="mt-1 block text-xs font-normal text-ink-muted">
           0 = samo podsjetnici za već dospjele fakture. Preporučeno: 3.
         </span>
       </label>
@@ -101,7 +101,7 @@ export default function PodesavanjaObavestenja({
         type="button"
         disabled={isPending}
         onClick={handleSave}
-        className="rounded-lg bg-fplava px-4 py-2.5 text-sm font-semibold text-white hover:opacity-95 disabled:opacity-50"
+        className="rounded-full bg-fplava px-4 py-2.5 text-sm font-semibold text-white hover:opacity-95 disabled:opacity-50"
       >
         {isPending ? "Čuvanje…" : "Sačuvaj"}
       </button>

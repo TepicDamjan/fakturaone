@@ -100,23 +100,23 @@ export default function EvidentirajPlacanjeModal({
         <h2 id={titleId} className="text-lg font-bold text-fcrna">
           Evidentiraj uplatu
         </h2>
-        <p className="mt-1 text-sm text-[#64748B]">
+        <p className="mt-1 text-sm text-ink-muted">
           Faktura #{brojDokumenta}
         </p>
 
         <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
-          <div className="rounded-lg bg-slate-50 px-3 py-2">
-            <dt className="text-[#94A3B8] text-xs font-medium">Ukupno</dt>
+          <div className="rounded-lg bg-paper px-3 py-2">
+            <dt className="text-ink-subtle text-xs font-medium">Ukupno</dt>
             <dd className="font-semibold text-fcrna">{formatIznos(ukupno)}</dd>
           </div>
-          <div className="rounded-lg bg-slate-50 px-3 py-2">
-            <dt className="text-[#94A3B8] text-xs font-medium">Već plaćeno</dt>
+          <div className="rounded-lg bg-paper px-3 py-2">
+            <dt className="text-ink-subtle text-xs font-medium">Već plaćeno</dt>
             <dd className="font-semibold text-fcrna">
               {formatIznos(placenoIznos)}
             </dd>
           </div>
           <div className="rounded-lg bg-sky-50 px-3 py-2 col-span-2">
-            <dt className="text-[#64748B] text-xs font-medium">Preostalo</dt>
+            <dt className="text-ink-muted text-xs font-medium">Preostalo</dt>
             <dd className="font-semibold text-fplava">{formatIznos(preostalo)}</dd>
           </div>
         </dl>
@@ -168,7 +168,7 @@ export default function EvidentirajPlacanjeModal({
         </div>
 
         <label className="mt-3 block text-sm font-medium text-fcrna">
-          Napomena <span className="font-normal text-[#94A3B8]">(opciono)</span>
+          Napomena <span className="font-normal text-ink-subtle">(opciono)</span>
           <input
             type="text"
             maxLength={500}
@@ -191,14 +191,14 @@ export default function EvidentirajPlacanjeModal({
             type="button"
             disabled={busy}
             onClick={onClose}
-            className="rounded-lg border border-ftsiva bg-white px-4 py-2.5 text-sm font-medium text-fcrna hover:bg-fsiva disabled:opacity-50"
+            className="rounded-full border border-ftsiva bg-white px-4 py-2.5 text-sm font-medium text-fcrna hover:bg-fsiva disabled:opacity-50"
           >
             Otkaži
           </button>
           <button
             type="submit"
             disabled={busy || preostalo <= 0}
-            className="rounded-lg bg-fplava px-4 py-2.5 text-sm font-semibold text-white hover:opacity-95 disabled:opacity-50"
+            className="rounded-full bg-fplava px-4 py-2.5 text-sm font-semibold text-white hover:opacity-95 disabled:opacity-50"
           >
             {busy ? "Čuvanje…" : "Sačuvaj uplatu"}
           </button>

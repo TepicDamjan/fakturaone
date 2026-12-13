@@ -39,7 +39,7 @@ export type FakturaAkcijeMeniProps = {
 };
 
 const DEFAULT_TRIGGER =
-  "p-2 rounded-lg border-2 border-[#137FEC]/25 bg-sky-50/60 text-[#137FEC] hover:bg-sky-100/80 hover:border-[#137FEC]/40 transition-colors disabled:opacity-50";
+  "rounded-full p-2 text-ink-muted transition-colors hover:bg-paper hover:text-ink disabled:opacity-50";
 
 export default function FakturaAkcijeMeni({
   fakturaId,
@@ -250,7 +250,7 @@ export default function FakturaAkcijeMeni({
         ref={menuRef}
         data-faktura-dropdown={fakturaId}
         role="menu"
-        className="fixed z-[10050] min-w-[220px] overflow-y-auto overscroll-contain rounded-xl bg-white py-1 shadow-xl ring-1 ring-black/[0.08] text-left"
+        className="fixed z-[10050] min-w-[220px] overflow-y-auto overscroll-contain rounded-2xl bg-white py-1.5 shadow-xl ring-1 ring-line text-left"
         style={
           menuPos
             ? {
@@ -269,7 +269,7 @@ export default function FakturaAkcijeMeni({
           className="flex w-full items-center gap-3 px-3.5 py-2.5 text-sm font-medium text-fcrna hover:bg-fsiva transition-colors"
         >
           <svg
-            className="shrink-0 text-[#64748B]"
+            className="shrink-0 text-ink-muted"
             width="18"
             height="18"
             viewBox="0 0 24 24"
@@ -295,7 +295,7 @@ export default function FakturaAkcijeMeni({
           className="flex w-full items-center gap-3 px-3.5 py-2.5 text-sm font-medium text-fcrna hover:bg-fsiva transition-colors"
         >
           <svg
-            className="shrink-0 text-[#64748B]"
+            className="shrink-0 text-ink-muted"
             width="18"
             height="18"
             viewBox="0 0 24 24"
@@ -328,7 +328,7 @@ export default function FakturaAkcijeMeni({
           className="flex w-full items-center gap-3 px-3.5 py-2.5 text-sm font-medium text-fcrna hover:bg-fsiva transition-colors disabled:opacity-50"
         >
           <svg
-            className="shrink-0 text-[#64748B]"
+            className="shrink-0 text-ink-muted"
             width="18"
             height="18"
             viewBox="0 0 24 24"
@@ -355,7 +355,7 @@ export default function FakturaAkcijeMeni({
           className="flex w-full items-center gap-3 px-3.5 py-2.5 text-sm font-medium text-fcrna hover:bg-fsiva transition-colors disabled:opacity-50"
         >
           <svg
-            className="shrink-0 text-[#64748B]"
+            className="shrink-0 text-ink-muted"
             width="18"
             height="18"
             viewBox="0 0 24 24"
@@ -384,7 +384,7 @@ export default function FakturaAkcijeMeni({
           className="flex w-full items-center gap-3 px-3.5 py-2.5 text-sm font-medium text-fcrna hover:bg-fsiva transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <svg
-            className="shrink-0 text-[#64748B]"
+            className="shrink-0 text-ink-muted"
             width="18"
             height="18"
             viewBox="0 0 24 24"
@@ -404,7 +404,7 @@ export default function FakturaAkcijeMeni({
 
         {jeAvansna ? (
           <>
-            <div className="my-1 h-px bg-gray-100" role="separator" />
+            <div className="my-1 h-px bg-paper" role="separator" />
             <button
               type="button"
               role="menuitem"
@@ -419,7 +419,7 @@ export default function FakturaAkcijeMeni({
 
         {jePredracun ? (
           <>
-            <div className="my-1 h-px bg-gray-100" role="separator" />
+            <div className="my-1 h-px bg-paper" role="separator" />
             <button
               type="button"
               role="menuitem"
@@ -457,7 +457,7 @@ export default function FakturaAkcijeMeni({
 
         {mozeUplata ? (
           <>
-            <div className="my-1 h-px bg-gray-100" role="separator" />
+            <div className="my-1 h-px bg-paper" role="separator" />
             <button
               type="button"
               role="menuitem"
@@ -491,7 +491,7 @@ export default function FakturaAkcijeMeni({
 
         {mozeStorno ? (
           <>
-            <div className="my-1 h-px bg-gray-100" role="separator" />
+            <div className="my-1 h-px bg-paper" role="separator" />
             <button
               type="button"
               role="menuitem"
@@ -520,7 +520,7 @@ export default function FakturaAkcijeMeni({
           </>
         ) : null}
 
-        <div className="my-1 h-px bg-gray-100" role="separator" />
+        <div className="my-1 h-px bg-paper" role="separator" />
 
         <button
           type="button"
@@ -610,7 +610,7 @@ export default function FakturaAkcijeMeni({
           Kasni
         </button>
 
-        <div className="my-1 h-px bg-gray-100" role="separator" />
+        <div className="my-1 h-px bg-paper" role="separator" />
 
         <button
           type="button"

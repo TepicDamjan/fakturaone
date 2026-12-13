@@ -17,9 +17,9 @@ export default function IzborFirmeHeader({
   const { avatarUrl, loading } = useAuthUser();
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-gray-100">
+    <header className="sticky top-0 z-40 bg-white border-b border-line">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-4">
-        <Link href="/izbor-firme" className="shrink-0 font-bold text-xl text-[#137FEC]">
+        <Link href="/izbor-firme" className="shrink-0 font-bold text-xl text-brand">
           FakturaOne
         </Link>
 
@@ -27,7 +27,7 @@ export default function IzborFirmeHeader({
           <label className="relative block">
             <span className="sr-only">Pretraži preduzeća</span>
             <svg
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8]"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-subtle"
               width="18"
               height="18"
               viewBox="0 0 24 24"
@@ -42,7 +42,7 @@ export default function IzborFirmeHeader({
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Pretraži..."
-              className="w-full rounded-lg border border-gray-200 bg-[#F8FAFC] py-2 pl-10 pr-3 text-sm text-fcrna placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#137FEC]/20 focus:border-[#137FEC]"
+              className="w-full rounded-lg border border-line bg-paper py-2 pl-10 pr-3 text-sm text-fcrna placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand"
             />
           </label>
         </div>
@@ -51,7 +51,7 @@ export default function IzborFirmeHeader({
           <button
             type="button"
             aria-label="Obaveštenja"
-            className="hidden sm:inline-flex p-2 rounded-lg text-[#64748B] hover:bg-gray-50 hover:text-fcrna transition-colors"
+            className="hidden sm:inline-flex p-2 rounded-lg text-ink-muted hover:bg-paper hover:text-fcrna transition-colors"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
               <path
@@ -66,7 +66,7 @@ export default function IzborFirmeHeader({
           <Link
             href="/dashboard/podesavanja"
             aria-label="Podešavanja"
-            className="hidden sm:inline-flex p-2 rounded-lg text-[#64748B] hover:bg-gray-50 hover:text-fcrna transition-colors"
+            className="hidden sm:inline-flex p-2 rounded-lg text-ink-muted hover:bg-paper hover:text-fcrna transition-colors"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
               <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" />
@@ -81,7 +81,7 @@ export default function IzborFirmeHeader({
           <button
             type="button"
             onClick={onDodajPreduzece}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#137FEC] text-white text-sm font-semibold px-3 sm:px-4 py-2 shadow-sm hover:opacity-95 transition-opacity"
+            className="inline-flex items-center gap-2 rounded-full bg-brand text-white text-sm font-semibold px-3 sm:px-4 py-2 shadow-sm hover:opacity-95 transition-opacity"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
               <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
@@ -89,7 +89,7 @@ export default function IzborFirmeHeader({
             <span className="hidden sm:inline">Dodaj preduzeće</span>
             <span className="sm:hidden">Novo</span>
           </button>
-          <div className="h-9 w-9 rounded-full overflow-hidden bg-gray-100 ring-2 ring-white shadow-sm shrink-0">
+          <div className="h-9 w-9 rounded-full overflow-hidden bg-paper ring-2 ring-white shadow-sm shrink-0">
             {!loading ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={avatarUrl} alt="" className="h-full w-full object-cover" />

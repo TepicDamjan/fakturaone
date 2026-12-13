@@ -19,26 +19,26 @@ export default function SabloniLista({ sabloni }: { sabloni: Red[] }) {
   const { prikaziToast } = useToast();
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <div className="bg-white rounded-3xl border border-line overflow-hidden">
       <table className="w-full text-left">
-        <thead className="bg-[#F8FAFC] border-b border-gray-100">
+        <thead className="bg-paper border-b border-line">
           <tr>
-            <th className="px-4 py-3 text-sm font-semibold text-[#64748B]">Naziv</th>
-            <th className="px-4 py-3 text-sm font-semibold text-[#64748B]">Tip</th>
-            <th className="px-4 py-3 text-sm font-semibold text-[#64748B]">Klijent</th>
-            <th className="px-4 py-3 text-sm font-semibold text-[#64748B]">Stavke</th>
-            <th className="px-4 py-3 text-sm font-semibold text-[#64748B] text-right">Akcije</th>
+            <th className="px-4 py-3 text-sm font-semibold text-ink-muted">Naziv</th>
+            <th className="px-4 py-3 text-sm font-semibold text-ink-muted">Tip</th>
+            <th className="px-4 py-3 text-sm font-semibold text-ink-muted">Klijent</th>
+            <th className="px-4 py-3 text-sm font-semibold text-ink-muted">Stavke</th>
+            <th className="px-4 py-3 text-sm font-semibold text-ink-muted text-right">Akcije</th>
           </tr>
         </thead>
         <tbody>
           {sabloni.map((s) => (
-            <tr key={s.id} className="border-t border-gray-50 hover:bg-gray-50/50">
+            <tr key={s.id} className="border-t border-line hover:bg-paper/50">
               <td className="px-4 py-3 font-medium text-fcrna">{s.naziv}</td>
-              <td className="px-4 py-3 text-sm text-[#64748B]">{s.tipNaziv}</td>
-              <td className="px-4 py-3 text-sm text-[#64748B]">
+              <td className="px-4 py-3 text-sm text-ink-muted">{s.tipNaziv}</td>
+              <td className="px-4 py-3 text-sm text-ink-muted">
                 {s.klijentNaziv || "—"}
               </td>
-              <td className="px-4 py-3 text-sm text-[#64748B]">{s.brojStavki}</td>
+              <td className="px-4 py-3 text-sm text-ink-muted">{s.brojStavki}</td>
               <td className="px-4 py-3 text-right space-x-2">
                 <Link
                   href={`/dashboard/fakture/novafakturaforma?tip=${s.tipDokumenta}&sablon=${s.id}`}
@@ -48,7 +48,7 @@ export default function SabloniLista({ sabloni }: { sabloni: Red[] }) {
                 </Link>
                 <Link
                   href={`/dashboard/sabloni/${s.id}`}
-                  className="text-sm font-medium text-[#64748B] hover:text-fcrna"
+                  className="text-sm font-medium text-ink-muted hover:text-fcrna"
                 >
                   Uredi
                 </Link>

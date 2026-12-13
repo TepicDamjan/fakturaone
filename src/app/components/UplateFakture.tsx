@@ -59,15 +59,15 @@ export default function UplateFakture({ fakturaId, valuta, osvjezi, onPromjena }
   };
 
   return (
-    <section className="mt-6 bg-white rounded-xl shadow-sm border border-gray-100 p-6 print:hidden">
+    <section className="mt-6 bg-white rounded-3xl border border-line p-6 print:hidden">
       <h2 className="text-base font-bold text-fcrna">Uplate</h2>
-      <ul className="mt-3 divide-y divide-gray-100 text-sm">
+      <ul className="mt-3 divide-y divide-line text-sm">
         {uplate.map((u) => (
           <li key={u.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5">
-            <span className="tabular-nums text-[#64748B] w-24">{formatDatumKratki(u.datum)}</span>
+            <span className="tabular-nums text-ink-muted w-24">{formatDatumKratki(u.datum)}</span>
             <span className="text-fcrna">{nazivNacinaPlacanja(u.nacin)}</span>
             {u.napomena ? (
-              <span className="text-[#94A3B8] truncate max-w-[16rem]">{u.napomena}</span>
+              <span className="text-ink-subtle truncate max-w-[16rem]">{u.napomena}</span>
             ) : null}
             <span className="ml-auto font-semibold tabular-nums text-fcrna">
               {formatIznosValuta(u.iznos, valuta)}

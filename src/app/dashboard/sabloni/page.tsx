@@ -20,17 +20,17 @@ export default async function SabloniPage() {
         rightContent={
           <Link
             href="/dashboard/sabloni/novi"
-            className="bg-[#137FEC] hover:bg-blue-600 text-white text-sm font-medium py-2 px-3 sm:px-4 rounded-lg transition-colors shadow-sm"
+            className="bg-brand hover:bg-brand-strong text-white text-sm font-medium py-2 px-3 sm:px-4 rounded-full transition-colors shadow-sm"
           >
             Novi šablon
           </Link>
         }
       />
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto min-w-0">
+      <main className="flex-1 px-5 pb-12 pt-6 sm:px-8 lg:px-10 lg:pt-8 overflow-y-auto min-w-0">
         {sabloni.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-gray-200 bg-white p-10 text-center">
+          <div className="rounded-xl border border-dashed border-line bg-white p-10 text-center">
             <p className="text-fcrna font-medium">Nema šablona</p>
-            <p className="text-sm text-[#64748B] mt-1">
+            <p className="text-sm text-ink-muted mt-1">
               Kreirajte šablon za ponavljajuće usluge (npr. mjesečni najam).
             </p>
             <Link

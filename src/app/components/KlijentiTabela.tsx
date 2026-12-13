@@ -57,7 +57,7 @@ export default function KlijentiTabela({ klijenti, valuta = "BAM" }: KlijentiTab
     <div className="space-y-4">
       <div className="relative max-w-md">
         <svg
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+          className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-subtle"
           width="16"
           height="16"
           viewBox="0 0 24 24"
@@ -78,13 +78,13 @@ export default function KlijentiTabela({ klijenti, valuta = "BAM" }: KlijentiTab
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Pretraži klijente..."
-          className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#137FEC]/20 focus:border-[#137FEC] transition-all"
+          className="w-full pl-9 pr-4 py-2.5 border border-line rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all"
         />
       </div>
 
       {filtered.length === 0 ? (
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-12 text-center">
-          <p className="text-[#64748B] text-sm mb-4">
+        <div className="bg-white rounded-3xl border border-line p-12 text-center">
+          <p className="text-ink-muted text-sm mb-4">
             {klijenti.length === 0
               ? "Još nema sačuvanih klijenata. Dodajte prvog klijenta."
               : "Nema rezultata za ovu pretragu."}
@@ -99,34 +99,34 @@ export default function KlijentiTabela({ klijenti, valuta = "BAM" }: KlijentiTab
           ) : null}
         </div>
       ) : (
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-3xl border border-line overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-left text-sm">
               <thead>
-                <tr className="bg-fsiva/80 border-b border-gray-100">
-                  <th className="px-6 py-3.5 text-xs font-bold text-[#64748B] uppercase tracking-wider">
+                <tr className="bg-fsiva/80 border-b border-line">
+                  <th className="px-6 py-3.5 text-xs font-bold text-ink-muted uppercase tracking-wider">
                     Naziv
                   </th>
-                  <th className="px-6 py-3.5 text-xs font-bold text-[#64748B] uppercase tracking-wider">
+                  <th className="px-6 py-3.5 text-xs font-bold text-ink-muted uppercase tracking-wider">
                     Email
                   </th>
-                  <th className="px-6 py-3.5 text-xs font-bold text-[#64748B] uppercase tracking-wider">
+                  <th className="px-6 py-3.5 text-xs font-bold text-ink-muted uppercase tracking-wider">
                     Grad
                   </th>
-                  <th className="px-6 py-3.5 text-xs font-bold text-[#64748B] uppercase tracking-wider whitespace-nowrap">
+                  <th className="px-6 py-3.5 text-xs font-bold text-ink-muted uppercase tracking-wider whitespace-nowrap">
                     PIB
                   </th>
-                  <th className="px-6 py-3.5 text-xs font-bold text-[#64748B] uppercase tracking-wider text-right whitespace-nowrap">
+                  <th className="px-6 py-3.5 text-xs font-bold text-ink-muted uppercase tracking-wider text-right whitespace-nowrap">
                     Ukupno fakturisano
                   </th>
-                  <th className="px-6 py-3.5 text-xs font-bold text-[#64748B] uppercase tracking-wider text-right whitespace-nowrap">
+                  <th className="px-6 py-3.5 text-xs font-bold text-ink-muted uppercase tracking-wider text-right whitespace-nowrap">
                     Akcije
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-line">
                 {filtered.map((k) => (
-                  <tr key={k.id} className="hover:bg-gray-50/60 transition-colors">
+                  <tr key={k.id} className="hover:bg-paper/60 transition-colors">
                     <td className="px-6 py-4 font-semibold text-fcrna">
                       <Link
                         href={`/dashboard/klijenti/${k.id}`}
@@ -135,17 +135,17 @@ export default function KlijentiTabela({ klijenti, valuta = "BAM" }: KlijentiTab
                         {k.naziv}
                       </Link>
                     </td>
-                    <td className="px-6 py-4 text-[#64748B]">{k.email ?? "—"}</td>
-                    <td className="px-6 py-4 text-[#64748B]">{k.grad ?? "—"}</td>
-                    <td className="px-6 py-4 text-[#64748B] tabular-nums">{k.pib ?? "—"}</td>
-                    <td className="px-6 py-4 text-right font-bold text-[#0F172A] tabular-nums whitespace-nowrap">
+                    <td className="px-6 py-4 text-ink-muted">{k.email ?? "—"}</td>
+                    <td className="px-6 py-4 text-ink-muted">{k.grad ?? "—"}</td>
+                    <td className="px-6 py-4 text-ink-muted tabular-nums">{k.pib ?? "—"}</td>
+                    <td className="px-6 py-4 text-right font-bold text-ink tabular-nums whitespace-nowrap">
                       {formatFakturisano(k.ukupnoFakturisano, valuta)}
                     </td>
                     <td className="px-6 py-4 text-right whitespace-nowrap">
                       <div className="inline-flex items-center justify-end gap-1">
                         <Link
                           href={`/dashboard/klijenti/${k.id}/izmena`}
-                          className="p-2 rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-gray-100 transition-colors"
+                          className="p-2 rounded-md text-ink-muted hover:text-ink hover:bg-paper transition-colors"
                           aria-label={`Izmeni klijenta ${k.naziv}`}
                         >
                           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -162,7 +162,7 @@ export default function KlijentiTabela({ klijenti, valuta = "BAM" }: KlijentiTab
                           type="button"
                           disabled={rowBusy(k.id)}
                           onClick={() => handleDelete(k)}
-                          className="p-2 rounded-md text-[#64748B] hover:text-red-600 hover:bg-red-50 transition-colors disabled:opacity-40"
+                          className="p-2 rounded-md text-ink-muted hover:text-red-600 hover:bg-red-50 transition-colors disabled:opacity-40"
                           aria-label={`Obriši klijenta ${k.naziv}`}
                         >
                           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -183,18 +183,18 @@ export default function KlijentiTabela({ klijenti, valuta = "BAM" }: KlijentiTab
             </table>
           </div>
 
-          <div className="bg-[#F8FAFC] border-t border-gray-100 px-6 py-4 flex items-center justify-end gap-2">
+          <div className="bg-paper border-t border-line px-6 py-4 flex items-center justify-end gap-2">
             <button
               type="button"
               disabled
-              className="px-3 py-1.5 text-sm font-medium text-[#94A3B8] rounded-lg border border-transparent"
+              className="px-3 py-1.5 text-sm font-medium text-ink-subtle rounded-lg border border-transparent"
             >
               Prethodno
             </button>
             <button
               type="button"
               disabled
-              className="px-4 py-1.5 text-sm font-medium text-[#0F172A] bg-white border border-gray-200 rounded-lg shadow-sm opacity-60 cursor-not-allowed"
+              className="px-4 py-1.5 text-sm font-medium text-ink bg-white border border-line rounded-lg shadow-sm opacity-60 cursor-not-allowed"
             >
               Sledeće
             </button>

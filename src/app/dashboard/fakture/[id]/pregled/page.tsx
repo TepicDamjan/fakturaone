@@ -47,11 +47,11 @@ export default async function SacuvanaFakturaPregledPage({
 
   if (!payload) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#F8FAFC] p-8">
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-paper p-8">
         <p className="text-fcrna font-medium text-center max-w-lg">
           {porukaZaGresku(greska)}
         </p>
-        <div className="text-xs text-[#94A3B8] text-center max-w-lg space-y-1 font-mono">
+        <div className="text-xs text-ink-subtle text-center max-w-lg space-y-1 font-mono">
           <p>id: {id || "(prazno)"}</p>
           <p>aktivna_firma: {aktivnaFirmaId ? "da" : "ne"}</p>
           {greska ? <p className="break-all">detail: {greska}</p> : null}
@@ -65,7 +65,7 @@ export default async function SacuvanaFakturaPregledPage({
           </Link>
           <Link
             href="/izbor-firme"
-            className="text-[#64748B] font-medium hover:underline"
+            className="text-ink-muted font-medium hover:underline"
           >
             Izbor firme
           </Link>

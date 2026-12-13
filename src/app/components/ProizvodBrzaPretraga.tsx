@@ -68,7 +68,7 @@ export default function ProizvodBrzaPretraga({
         className={className}
       />
       {prikaziListu ? (
-        <div className="absolute left-0 top-full z-30 mt-1 w-full min-w-[260px] rounded-lg border border-gray-100 bg-white py-1 shadow-xl">
+        <div className="absolute left-0 top-full z-30 mt-1 w-full min-w-[260px] rounded-lg border border-line bg-white py-1 shadow-xl">
           {filtrirani.map((p) => (
             <button
               key={p.id}
@@ -85,12 +85,12 @@ export default function ProizvodBrzaPretraga({
                   {p.naziv}
                 </span>
                 {p.opis ? (
-                  <span className="block truncate text-xs text-[#94A3B8]">
+                  <span className="block truncate text-xs text-ink-subtle">
                     {p.opis}
                   </span>
                 ) : null}
               </span>
-              <span className="shrink-0 text-xs font-semibold text-[#64748B] tabular-nums">
+              <span className="shrink-0 text-xs font-semibold text-ink-muted tabular-nums">
                 {formatCena(Number(p.cena))} / {p.jedinica}
               </span>
             </button>

@@ -26,7 +26,7 @@ export default function IzvjestajiFilter({
   return (
     <div className="flex flex-col gap-3 mb-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-[#64748B]">
+        <p className="text-sm text-ink-muted">
           Period:{" "}
           <span className="font-semibold text-fcrna">{periodLabel}</span>
           <span className="mx-2 text-ftsiva">·</span>
@@ -45,8 +45,8 @@ export default function IzvjestajiFilter({
                 }
                 className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
                   active
-                    ? "bg-[#137FEC] text-white shadow-sm"
-                    : "bg-white border border-gray-200 text-[#64748B] hover:text-fcrna hover:border-gray-300"
+                    ? "bg-brand text-white shadow-sm"
+                    : "bg-white border border-line text-ink-muted hover:text-fcrna hover:border-line"
                 }`}
               >
                 {p.label}
@@ -66,27 +66,27 @@ export default function IzvjestajiFilter({
             router.push(`${pathname}?period=prilagodjen&od=${s}&do=${e2}`);
           }}
         >
-          <label className="text-sm text-[#64748B]">
+          <label className="text-sm text-ink-muted">
             Od
             <input
               name="od"
               type="date"
               defaultValue={od}
-              className="mt-1 block rounded-lg border border-gray-200 px-3 py-2 text-sm text-fcrna"
+              className="mt-1 block rounded-lg border border-line px-3 py-2 text-sm text-fcrna"
             />
           </label>
-          <label className="text-sm text-[#64748B]">
+          <label className="text-sm text-ink-muted">
             Do
             <input
               name="do"
               type="date"
               defaultValue={doo}
-              className="mt-1 block rounded-lg border border-gray-200 px-3 py-2 text-sm text-fcrna"
+              className="mt-1 block rounded-lg border border-line px-3 py-2 text-sm text-fcrna"
             />
           </label>
           <button
             type="submit"
-            className="rounded-lg bg-[#137FEC] px-4 py-2 text-sm font-medium text-white"
+            className="rounded-full bg-brand px-4 py-2 text-sm font-medium text-white"
           >
             Primijeni
           </button>

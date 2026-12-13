@@ -7,6 +7,7 @@ import {
   fetchPretplataPregled,
   type PretplataPregled,
 } from "@/lib/pretplata.server";
+import { getAktivnaFirmaId } from "@/lib/aktivnaFirma.server";
 import { createClient } from "@/utils/supabase/server";
 import type { AktivnaFirmaPregled } from "@/app/components/DashboardSidebar";
 
@@ -21,6 +22,7 @@ export default async function DashboardLayout({
 }) {
     let aktivnaFirma: AktivnaFirmaPregled = null;
     let pretplata: PretplataPregled = defaultPretplataPregled();
+    let brojKasnih = 0;
 
     try {
         const supabase = await createClient();
@@ -33,7 +35,18 @@ export default async function DashboardLayout({
             aktivnaFirma = {
                 naziv: firma.naziv.trim(),
                 logoUrl: firma.logo_url,
+                pib: firma.pib,
             };
+        }
+
+        const firmaId = await getAktivnaFirmaId();
+        if (firmaId) {
+          const { count } = await supabase
+            .from("fakture_lista")
+            .select("id", { count: "exact", head: true })
+            .eq("firma_id", firmaId)
+            .eq("status", "kasni");
+          brojKasnih = count ?? 0;
         }
 
         if (user) {
@@ -48,7 +61,7 @@ export default async function DashboardLayout({
     }
 
     return (
-      <DashboardShell aktivnaFirma={aktivnaFirma} pretplata={pretplata}>
+      <DashboardShell aktivnaFirma={aktivnaFirma} pretplata={pretplata} brojKasnih={brojKasnih}>
         {children}
       </DashboardShell>
     );

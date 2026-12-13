@@ -105,20 +105,20 @@ export default function KlijentBrzaPretraga({
   return (
     <div
       ref={wrapRef}
-      className="rounded-xl border border-dashed border-[#BFDBFE] bg-[#EFF6FF]/60 p-4"
+      className="rounded-xl border border-dashed border-brand/30 bg-brand-soft/60 p-4"
     >
       <div className="flex flex-wrap items-center gap-2 mb-3">
-        <span className="text-sm font-semibold text-[#0F172A]">
+        <span className="text-sm font-semibold text-ink">
           Pretraga registra
         </span>
-        <span className="inline-flex items-center rounded-full bg-[#137FEC] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+        <span className="inline-flex items-center rounded-full bg-brand px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
           Brzo dodavanje
         </span>
       </div>
 
       <div className="relative">
         <svg
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8]"
+          className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-subtle"
           width="18"
           height="18"
           viewBox="0 0 24 24"
@@ -138,18 +138,18 @@ export default function KlijentBrzaPretraga({
           onFocus={() => setOtvoren(true)}
           placeholder={placeholder}
           autoComplete="off"
-          className="w-full rounded-lg border border-[#BFDBFE] bg-white text-sm text-fcrna placeholder:text-[#94A3B8] outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 py-2.5 pl-10 pr-3"
+          className="w-full rounded-lg border border-brand/30 bg-white text-sm text-fcrna placeholder:text-ink-subtle outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 py-2.5 pl-10 pr-3"
         />
 
         {prikaziListu ? (
           <ul
             role="listbox"
-            className="absolute z-20 mt-1 w-full max-h-56 overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-lg py-1"
+            className="absolute z-20 mt-1 w-full max-h-56 overflow-y-auto rounded-lg border border-line bg-white shadow-lg py-1"
           >
             {ucitava ? (
-              <li className="px-3 py-2 text-sm text-[#64748B]">Učitavanje…</li>
+              <li className="px-3 py-2 text-sm text-ink-muted">Učitavanje…</li>
             ) : filtrirani.length === 0 ? (
-              <li className="px-3 py-2 text-sm text-[#64748B]">
+              <li className="px-3 py-2 text-sm text-ink-muted">
                 Nema rezultata u bazi.
               </li>
             ) : (
@@ -160,10 +160,10 @@ export default function KlijentBrzaPretraga({
                     role="option"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => handleOdaberi(stavka)}
-                    className="w-full text-left px-3 py-2.5 hover:bg-[#EFF6FF] transition-colors"
+                    className="w-full text-left px-3 py-2.5 hover:bg-brand-soft transition-colors"
                   >
                     <span className="flex items-center gap-2 min-w-0">
-                      <span className="block text-sm font-semibold text-[#0F172A] truncate flex-1">
+                      <span className="block text-sm font-semibold text-ink truncate flex-1">
                         {stavkaNaziv(stavka)}
                       </span>
                       <span
@@ -182,7 +182,7 @@ export default function KlijentBrzaPretraga({
                             : "Klijent"}
                       </span>
                     </span>
-                    <span className="block text-xs text-[#64748B] mt-0.5 truncate">
+                    <span className="block text-xs text-ink-muted mt-0.5 truncate">
                       {stavkaMeta(stavka)}
                     </span>
                   </button>
@@ -193,7 +193,7 @@ export default function KlijentBrzaPretraga({
         ) : null}
       </div>
 
-      <p className="mt-2 text-xs text-[#64748B] leading-relaxed">
+      <p className="mt-2 text-xs text-ink-muted leading-relaxed">
         {uputstvo}
       </p>
     </div>

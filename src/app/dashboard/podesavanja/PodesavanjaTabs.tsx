@@ -40,7 +40,7 @@ export default function PodesavanjaTabs({
 
   return (
     <div className="flex flex-col min-h-0">
-      <nav className="flex gap-1 border-b border-gray-200 mb-8 overflow-x-auto">
+      <nav className="flex gap-1 border-b border-line mb-8 overflow-x-auto">
         {TABS.map((t) => {
           const active = tab === t.id;
           return (
@@ -51,7 +51,7 @@ export default function PodesavanjaTabs({
               className={`px-4 py-3 text-sm font-medium whitespace-nowrap border-b-2 -mb-px transition-colors ${
                 active
                   ? "border-fplava text-fplava"
-                  : "border-transparent text-[#64748B] hover:text-fcrna"
+                  : "border-transparent text-ink-muted hover:text-fcrna"
               }`}
             >
               {t.label}
