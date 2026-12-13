@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
+import { bezbjedanNext, NOVA_LOZINKA_PATH } from "@/lib/authRedirect";
 import { ensureProTrialForUser } from "@/lib/pretplata.server";
 import { createClient } from "@/utils/supabase/server";
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/izbor-firme";
+  const next = bezbjedanNext(searchParams.get("next"), "/izbor-firme");
 
   if (code) {
     const supabase = await createClient();
@@ -22,5 +23,8 @@ export async function GET(request: Request) {
     }
   }
 
+  if (next === NOVA_LOZINKA_PATH) {
+    return NextResponse.redirect(`${origin}/zaboravljena-lozinka?greska=link`);
+  }
   return NextResponse.redirect(`${origin}/login?greska=potvrda`);
 }

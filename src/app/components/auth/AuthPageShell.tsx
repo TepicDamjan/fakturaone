@@ -7,7 +7,7 @@ interface AuthPageShellProps {
     children: ReactNode;
     /** Link u gornjem desnom uglu, npr. ka registraciji sa stranice za prijavu. */
     topLink?: { pitanje: string; label: string; href: string };
-    panel: 'prijava' | 'registracija';
+    panel: 'prijava' | 'registracija' | 'lozinka';
 }
 
 export default function AuthPageShell({ children, topLink, panel }: AuthPageShellProps) {

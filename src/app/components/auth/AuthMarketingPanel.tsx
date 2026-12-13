@@ -13,6 +13,11 @@ const TEKST = {
         naslov: 'Vaše fakture vas čekaju.',
         opis: 'Pogledajte ko je otvorio fakturu, ko je platio i kome treba poslati podsjetnik.',
     },
+    lozinka: {
+        oznaka: 'SIGURNOST NALOGA',
+        naslov: 'Nova lozinka za par sekundi.',
+        opis: 'Link stiže na vaš email i važi samo jednom. Vaše fakture i podaci ostaju netaknuti.',
+    },
     registracija: {
         oznaka: `${PRO_TRIAL_DAYS} DANA PRO BESPLATNO`,
         naslov: 'Prva faktura za manje od minute.',
@@ -21,7 +26,7 @@ const TEKST = {
 } as const;
 
 /** Desni brend panel na stranicama za prijavu i registraciju (vidljiv od lg). */
-export default function AuthMarketingPanel({ varijanta }: { varijanta: 'prijava' | 'registracija' }) {
+export default function AuthMarketingPanel({ varijanta }: { varijanta: 'prijava' | 'registracija' | 'lozinka' }) {
     const t = TEKST[varijanta];
     return (
         <aside className="hidden p-3 lg:block" aria-hidden>

@@ -50,7 +50,7 @@ export default function LoginPage() {
                             <label htmlFor="password" className={authLabelClass}>
                                 Lozinka
                             </label>
-                            <Link href="#" className={`text-sm ${authLinkClass}`}>
+                            <Link href="/zaboravljena-lozinka" className={`text-sm ${authLinkClass}`}>
                                 Zaboravili ste lozinku?
                             </Link>
                         </div>

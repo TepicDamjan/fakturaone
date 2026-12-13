@@ -1,0 +1,18 @@
+<!-- Supabase → Authentication → Emails → Reset Password. Subject: "Nova lozinka za FakturaOne" -->
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:32px 24px;color:#0E1726">
+  <p style="font-size:22px;font-weight:700;margin:0 0 24px">FakturaOne</p>
+  <h1 style="font-size:24px;margin:0 0 12px">Postavite novu lozinku</h1>
+  <p style="font-size:15px;line-height:1.6;color:#5B6474;margin:0 0 24px">
+    Primili smo zahtjev za promjenu lozinke za nalog {{ .Email }}. Kliknite na dugme ispod.
+    Link se može iskoristiti samo jednom.
+  </p>
+  <p style="margin:0 0 24px">
+    <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/nova-lozinka"
+       style="display:inline-block;background:#2F5BFF;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:14px 24px;border-radius:999px">
+      Postavi novu lozinku
+    </a>
+  </p>
+  <p style="font-size:13px;line-height:1.6;color:#8A919E;margin:0">
+    Ako niste vi tražili promjenu, ignorišite ovaj email. Vaša lozinka ostaje ista.
+  </p>
+</div>
