@@ -67,11 +67,13 @@ function buildFaktureListaQuery(
   supabase: SupabaseClient<Database>,
   firmaId: string,
   filter: FaktureFilter,
-  options: { count?: boolean } = {}
+  options: { count?: boolean; head?: boolean } = {}
 ) {
-  let query = options.count
-    ? supabase.from("fakture_lista").select("*", { count: "exact" })
-    : supabase.from("fakture_lista").select("*");
+  let query = options.head
+    ? supabase.from("fakture_lista").select("id", { count: "exact", head: true })
+    : options.count
+      ? supabase.from("fakture_lista").select("*", { count: "exact" })
+      : supabase.from("fakture_lista").select("*");
 
   query = query.eq("firma_id", firmaId);
 
@@ -109,6 +111,30 @@ export async function fetchFaktureLista(
   if (error) throw error;
 
   return mapViewRows((data ?? []) as FaktureListaViewRow[]);
+}
+
+export type BrojPoStatusu = Record<FakturaStatus | "all", number>;
+
+/** Broj dokumenata po statusu uz iste filtere (pretraga, tip, period) — za kartice iznad liste. */
+export async function fetchBrojPoStatusu(
+  supabase: SupabaseClient<Database>,
+  firmaId: string,
+  filter: FaktureFilter = {}
+): Promise<BrojPoStatusu> {
+  const bezStatusa = { ...filter, status: undefined };
+  const statusi: (FakturaStatus | "all")[] = ["all", "nacrt", "na_cekanju", "kasni", "placeno"];
+  const brojevi = await Promise.all(
+    statusi.map(async (s) => {
+      const { count } = await buildFaktureListaQuery(
+        supabase,
+        firmaId,
+        s === "all" ? bezStatusa : { ...bezStatusa, status: s },
+        { head: true }
+      );
+      return count ?? 0;
+    })
+  );
+  return Object.fromEntries(statusi.map((s, i) => [s, brojevi[i]])) as BrojPoStatusu;
 }
 
 /** Server-side filtrirana i paginirana lista dokumenata. */

@@ -234,7 +234,7 @@ export default function PonavljajucaForma({ klijenti, initial }: Props) {
             </div>
           ))}
         </div>
-        <p className="mt-2 text-sm text-[#64748B]">
+        <p className="mt-2 text-sm text-ink-muted">
           Osnovica: {osnovica.toFixed(2)} · PDV {pdvProcenat}%
         </p>
       </div>
@@ -317,7 +317,7 @@ export default function PonavljajucaForma({ klijenti, initial }: Props) {
           type="button"
           disabled={isPending || !naziv.trim() || !klijentId}
           onClick={sacuvaj}
-          className="rounded-lg bg-fplava px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+          className="rounded-full bg-fplava px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
         >
           {isPending ? "Čuvanje…" : "Sačuvaj"}
         </button>

@@ -25,10 +25,10 @@ type Props = {
 };
 
 const DEFAULT_PRIMARY =
-  "inline-flex items-center gap-2 rounded-lg bg-fplava px-3.5 py-2 text-sm font-semibold text-white hover:opacity-95 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed";
+  "inline-flex items-center gap-2 rounded-full bg-fplava px-3.5 py-2 text-sm font-semibold text-white hover:opacity-95 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed";
 
 const DEFAULT_SECONDARY =
-  "inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm font-medium text-fcrna hover:bg-[#F8FAFC] transition-colors disabled:opacity-40 disabled:cursor-not-allowed";
+  "inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-sm font-medium text-fcrna hover:bg-paper transition-colors disabled:opacity-40 disabled:cursor-not-allowed";
 
 export default function DokumentPdfEmailAkcije({
   fakturaId,
@@ -65,7 +65,7 @@ export default function DokumentPdfEmailAkcije({
           <button
             type="button"
             onClick={onPrint}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm font-medium text-[#475569] hover:bg-[#F8FAFC] hover:text-fcrna transition-colors print:hidden"
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-sm font-medium text-ink-muted hover:bg-paper hover:text-fcrna transition-colors print:hidden"
           >
             Štampaj
           </button>

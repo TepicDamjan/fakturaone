@@ -15,18 +15,18 @@ export default function DashboardError({
 
   return (
     <div className="flex flex-col items-center justify-center py-24 px-6 text-center">
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-8 max-w-md w-full">
+      <div className="bg-white rounded-3xl border border-line p-8 max-w-md w-full">
         <h2 className="text-lg font-bold text-fcrna mb-2">
           Došlo je do greške
         </h2>
-        <p className="text-sm text-[#94A3B8] mb-6">
+        <p className="text-sm text-ink-subtle mb-6">
           Nešto nije u redu. Pokušajte ponovo — ako se greška ponavlja,
           osvežite stranicu ili se ponovo prijavite.
         </p>
         <button
           type="button"
           onClick={() => reset()}
-          className="inline-flex items-center justify-center rounded-lg bg-fplava px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
+          className="inline-flex items-center justify-center rounded-full bg-fplava px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
         >
           Pokušaj ponovo
         </button>

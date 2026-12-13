@@ -1,19 +1,22 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
+  type BrojPoStatusu,
   type FakturaListItem,
   type FakturaStatus,
   initialsFromName,
 } from "@/lib/fakture";
+import DokumentStatus, { statusDokumenta } from "@/app/components/DokumentStatus";
 import { DATUM_PRESET_DEFAULT, type DatumPreset } from "@/lib/faktureFilter";
 import FakturaAkcijeMeni from "@/app/components/FakturaAkcijeMeni";
 import {
   TIP_DOKUMENTA_META,
   type TipDokumenta,
 } from "@/lib/tipDokumenta";
-import { formatDatumKratki, formatIznosValuta } from "@/lib/dokument/format";
+import { formatIznosValuta } from "@/lib/dokument/format";
 
 type FaktureListaProps = {
   fakture: FakturaListItem[];
@@ -25,49 +28,43 @@ type FaktureListaProps = {
   tip: TipDokumenta | "all";
   datum: DatumPreset;
   valuta?: string;
+  /** Broj dokumenata po statusu (za kartice iznad tabele). */
+  brojevi: BrojPoStatusu;
+  /** id dokumenta -> opis zadnjeg otvaranja javnog linka (npr. "prije 4 min"). */
+  pregledi?: Record<string, string>;
+  /** Današnji datum (YYYY-MM-DD) po vremenu u BiH. */
+  danas: string;
 };
 
-const STATUS_LABELS: Record<FakturaStatus, string> = {
-  placeno: "Plaćeno",
-  na_cekanju: "Na čekanju",
-  kasni: "Kasni",
-  nacrt: "Nacrt",
-};
-
-const STATUS_BADGE: Record<FakturaStatus, string> = {
-  placeno:
-    "bg-emerald-50 text-emerald-700 border border-emerald-100/80",
-  na_cekanju:
-    "bg-orange-50 text-orange-700 border border-orange-100/80",
-  kasni: "bg-red-50 text-red-700 border border-red-100/80",
-  nacrt: "bg-slate-100 text-slate-600 border border-slate-200/80",
-};
-
-const TIP_BADGE: Record<TipDokumenta, string> = {
-  faktura: "bg-blue-50 text-blue-700 border border-blue-100/80",
-  predracun: "bg-amber-50 text-amber-700 border border-amber-100/80",
-  otpremnica: "bg-emerald-50 text-emerald-700 border border-emerald-100/80",
-  kreditna_nota: "bg-rose-50 text-rose-700 border border-rose-100/80",
-  avansna: "bg-cyan-50 text-cyan-700 border border-cyan-100/80",
-};
-
-const AVATAR_COLORS = [
-  "bg-violet-500",
-  "bg-sky-500",
-  "bg-amber-500",
-  "bg-emerald-500",
-  "bg-rose-500",
-  "bg-indigo-500",
+const TABOVI: { status: FakturaStatus | "all"; label: string }[] = [
+  { status: "all", label: "Sve" },
+  { status: "nacrt", label: "Nacrti" },
+  { status: "na_cekanju", label: "Na čekanju" },
+  { status: "kasni", label: "Kasni" },
+  { status: "placeno", label: "Plaćeno" },
 ];
 
-function hashColor(s: string): string {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) h = s.charCodeAt(i) + ((h << 5) - h);
-  return AVATAR_COLORS[Math.abs(h) % AVATAR_COLORS.length];
+function kratkiDatum(iso: string): string {
+  if (!iso) return "—";
+  const [y, m, d] = iso.slice(0, 10).split("-");
+  return `${d}.${m}.${y}.`;
+}
+
+const PILL_SELECT =
+  "h-10 cursor-pointer appearance-none rounded-full border border-line bg-white pl-4 pr-9 text-sm font-medium text-ink outline-none transition hover:border-ink-subtle focus:border-brand focus:ring-4 focus:ring-brand/15";
+
+function Strelica() {
+  return (
+    <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-subtle">
+      <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden>
+        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
 }
 
 function formatIznos(n: number, valuta: string) {
-  return formatIznosValuta(n, valuta, true);
+  return formatIznosValuta(n, valuta === "BAM" ? "KM" : valuta);
 }
 
 function buildQueryString(params: {
@@ -96,6 +93,9 @@ export default function FaktureLista({
   tip,
   datum,
   valuta = "BAM",
+  brojevi,
+  pregledi = {},
+  danas,
 }: FaktureListaProps) {
   const router = useRouter();
   const [, startTransition] = useTransition();
@@ -163,253 +163,232 @@ export default function FaktureLista({
     navigate({ q: "", status: "all", tip: "all", datum: DATUM_PRESET_DEFAULT });
   };
 
+  const filtriranoNesto = Boolean(search.trim()) || tip !== "all" || datum !== DATUM_PRESET_DEFAULT || status !== "all";
+
   return (
-    <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-      <div className="p-4 sm:p-6 border-b border-gray-100">
-        <div className="flex flex-col xl:flex-row xl:items-end gap-4 xl:justify-between">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 flex-1">
-            <div>
-              <label className="block text-xs font-bold text-[#94A3B8] uppercase tracking-wider mb-2">
-                Pretraga
-              </label>
-              <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8]">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-                    <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
-                    <path d="M20 20L16 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  </svg>
-                </span>
-                <input
-                  type="search"
-                  value={search}
-                  onChange={(e) => onSearchChange(e.target.value)}
-                  placeholder="Traži po broju fakture ili klijentu..."
-                  className="w-full pl-10 pr-3 py-2.5 rounded-lg border border-ftsiva bg-fsiva text-sm text-fcrna placeholder:text-[#94A3B8] outline-none focus:border-fplava focus:ring-2 focus:ring-[#137FEC]/15 transition-shadow"
-                />
-              </div>
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-[#94A3B8] uppercase tracking-wider mb-2">
-                Datum
-              </label>
-              <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8] pointer-events-none">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-                    <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" strokeWidth="2" />
-                    <path d="M3 10H21M8 3V7M16 3V7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  </svg>
-                </span>
-                <select
-                  value={datum}
-                  onChange={(e) => navigate({ datum: e.target.value as DatumPreset })}
-                  className="w-full appearance-none pl-10 pr-9 py-2.5 rounded-lg border border-ftsiva bg-fsiva text-sm text-fcrna outline-none focus:border-fplava cursor-pointer"
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3">
+        <div
+          className="-mx-5 flex gap-1.5 overflow-x-auto px-5 sm:mx-0 sm:px-0"
+          role="tablist"
+          aria-label="Status dokumenta"
+        >
+          <div className="flex shrink-0 gap-1 rounded-full border border-line bg-white p-1">
+            {TABOVI.map((t) => {
+              const aktivan = status === t.status;
+              const n = brojevi[t.status];
+              return (
+                <button
+                  key={t.status}
+                  type="button"
+                  role="tab"
+                  aria-selected={aktivan}
+                  onClick={() => navigate({ status: t.status })}
+                  className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition ${
+                    aktivan ? "bg-ink text-white" : "text-ink-muted hover:text-ink"
+                  }`}
                 >
-                  <option value="7">Poslednjih 7 dana</option>
-                  <option value="30">Poslednjih 30 dana</option>
-                  <option value="90">Poslednjih 90 dana</option>
-                  <option value="all">Sva vremena</option>
-                </select>
-                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8]">
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden>
-                    <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-              </div>
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-[#94A3B8] uppercase tracking-wider mb-2">
-                Status
-              </label>
-              <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8] pointer-events-none">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-                    <path d="M4 6H20M4 12H20M4 18H14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  </svg>
-                </span>
-                <select
-                  value={status}
-                  onChange={(e) =>
-                    navigate({ status: e.target.value as FakturaStatus | "all" })
-                  }
-                  className="w-full appearance-none pl-10 pr-9 py-2.5 rounded-lg border border-ftsiva bg-fsiva text-sm text-fcrna outline-none focus:border-fplava cursor-pointer"
-                >
-                  <option value="all">Svi statusi</option>
-                  <option value="placeno">Plaćeno</option>
-                  <option value="na_cekanju">Na čekanju</option>
-                  <option value="kasni">Kasni</option>
-                  <option value="nacrt">Nacrt</option>
-                </select>
-                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8]">
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden>
-                    <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-              </div>
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-[#94A3B8] uppercase tracking-wider mb-2">
-                Tip dokumenta
-              </label>
-              <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8] pointer-events-none">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-                    <path
-                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM14 2v6h6"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-                <select
-                  value={tip}
-                  onChange={(e) =>
-                    navigate({ tip: e.target.value as TipDokumenta | "all" })
-                  }
-                  className="w-full appearance-none pl-10 pr-9 py-2.5 rounded-lg border border-ftsiva bg-fsiva text-sm text-fcrna outline-none focus:border-fplava cursor-pointer"
-                >
-                  <option value="all">Svi tipovi</option>
-                  <option value="faktura">Faktura</option>
-                  <option value="predracun">Predračun</option>
-                  <option value="otpremnica">Otpremnica</option>
-                  <option value="kreditna_nota">Kreditna nota</option>
-                  <option value="avansna">Avansna</option>
-                </select>
-                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8]">
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden>
-                    <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-              </div>
-            </div>
+                  {t.label}
+                  <span
+                    className={`text-xs tabular-nums ${
+                      aktivan ? "text-accent" : t.status === "kasni" && n > 0 ? "text-late" : "text-ink-subtle"
+                    }`}
+                  >
+                    {n}
+                  </span>
+                </button>
+              );
+            })}
           </div>
-          <div className="flex gap-2 self-end xl:self-auto">
-            <a
-              href={izvozHref}
-              download
-              className="shrink-0 inline-flex items-center justify-center gap-2 rounded-lg border border-ftsiva bg-white px-4 py-2.5 text-sm font-medium text-fcrna hover:bg-fsiva transition-colors h-[42px]"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path
-                  d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="relative w-full min-w-0 sm:w-[280px]">
+            <span className="sr-only">Pretraga</span>
+            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-subtle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
+                <path d="M20 20L16 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
-              Izvezi CSV
-            </a>
+            </span>
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => onSearchChange(e.target.value)}
+              placeholder="Broj, klijent ili email…"
+              className="h-10 w-full rounded-full border border-line bg-white pl-10 pr-4 text-sm text-ink outline-none transition placeholder:text-ink-subtle hover:border-ink-subtle focus:border-brand focus:ring-4 focus:ring-brand/15"
+            />
+          </label>
+          <label className="relative">
+            <span className="sr-only">Tip dokumenta</span>
+            <select
+              value={tip}
+              onChange={(e) => navigate({ tip: e.target.value as TipDokumenta | "all" })}
+              className={PILL_SELECT}
+            >
+              <option value="all">Svi tipovi</option>
+              <option value="faktura">Faktura</option>
+              <option value="predracun">Predračun</option>
+              <option value="avansna">Avansna</option>
+              <option value="otpremnica">Otpremnica</option>
+              <option value="kreditna_nota">Kreditna nota</option>
+            </select>
+            <Strelica />
+          </label>
+          <label className="relative">
+            <span className="sr-only">Period</span>
+            <select
+              value={datum}
+              onChange={(e) => navigate({ datum: e.target.value as DatumPreset })}
+              className={PILL_SELECT}
+            >
+              <option value="7">Zadnjih 7 dana</option>
+              <option value="30">Zadnjih 30 dana</option>
+              <option value="90">Zadnjih 90 dana</option>
+              <option value="all">Sva vremena</option>
+            </select>
+            <Strelica />
+          </label>
+          <a
+            href={izvozHref}
+            download
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-medium text-ink transition hover:border-ink-subtle"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            CSV
+          </a>
+          {filtriranoNesto ? (
             <button
               type="button"
               onClick={resetFilters}
-              className="shrink-0 inline-flex items-center justify-center gap-2 rounded-lg border border-ftsiva bg-white px-4 py-2.5 text-sm font-medium text-fcrna hover:bg-fsiva transition-colors h-[42px]"
+              className="inline-flex h-10 items-center rounded-full px-3 text-sm font-medium text-brand hover:text-brand-strong"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path
-                  d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              Filteri
+              Poništi filtere
+            </button>
+          ) : null}
+        </div>
+      </div>
+
+      <div className="overflow-hidden rounded-3xl border border-line bg-white">
+        {total === 0 ? (
+          <div className="px-6 py-16 text-center">
+            <p className="font-medium text-ink">Nema dokumenata za ove filtere.</p>
+            <p className="mt-1 text-sm text-ink-muted">Promijenite pretragu ili period.</p>
+          </div>
+        ) : (
+          <>
+            <div className="hidden overflow-x-auto lg:block">
+              <table className="w-full min-w-[900px] text-left text-sm">
+                <thead className="bg-paper/60 text-[13px] text-ink-subtle">
+                  <tr>
+                    <th className="px-6 py-3.5 font-medium">Dokument</th>
+                    <th className="py-3.5 font-medium">Klijent</th>
+                    <th className="py-3.5 font-medium">Izdat</th>
+                    <th className="py-3.5 font-medium">Rok</th>
+                    <th className="py-3.5 font-medium">Status</th>
+                    <th className="py-3.5 text-right font-medium">Iznos</th>
+                    <th className="w-16 px-4 py-3.5">
+                      <span className="sr-only">Akcije</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {fakture.map((f) => (
+                    <FakturaRow
+                      key={f.id}
+                      f={f}
+                      menuOpen={openMenuId === f.id}
+                      onToggleMenu={() => setOpenMenuId((cur) => (cur === f.id ? null : f.id))}
+                      onCloseMenu={() => setOpenMenuId(null)}
+                      routerRefresh={() => router.refresh()}
+                      valuta={valuta}
+                      pregledan={pregledi[f.id]}
+                      danas={danas}
+                    />
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <ul className="divide-y divide-line lg:hidden">
+              {fakture.map((f) => (
+                <li key={f.id} className="flex items-center gap-2 py-1 pl-5 pr-2">
+                  <Link href={`/dashboard/fakture/${f.id}/pregled`} className="flex min-w-0 flex-1 items-center justify-between gap-3 py-3">
+                    <span className="min-w-0">
+                      <span className="block truncate text-[15px] font-medium text-ink">{f.klijentNaziv || "—"}</span>
+                      <span className="block truncate text-[13px] text-ink-subtle">
+                        {f.broj} · {opisReda(f, pregledi[f.id], danas, valuta)}
+                      </span>
+                    </span>
+                    <span className="flex shrink-0 flex-col items-end gap-1.5">
+                      <span className="text-[15px] font-semibold tabular-nums text-ink">{formatIznos(f.iznos, valuta)}</span>
+                      <DokumentStatus status={statusDokumenta(f, danas)} />
+                    </span>
+                  </Link>
+                  <FakturaAkcijeMeni
+                    fakturaId={f.id}
+                    broj={f.broj}
+                    tipDokumenta={f.tipDokumenta}
+                    klijentEmail={f.klijentEmail}
+                    iznos={f.iznos}
+                    placenoIznos={f.placenoIznos}
+                    status={f.status}
+                    menuKljuc={`m:${f.id}`}
+                    menuOpen={openMenuId === `m:${f.id}`}
+                    onToggleMenu={() => setOpenMenuId((cur) => (cur === `m:${f.id}` ? null : `m:${f.id}`))}
+                    onCloseMenu={() => setOpenMenuId(null)}
+                    routerRefresh={() => router.refresh()}
+                  />
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        <div className="flex flex-col gap-3 border-t border-line px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-ink-muted">
+            {total === 0
+              ? "Prikazano 0 od 0"
+              : `Prikazano ${start + 1}–${Math.min(start + fakture.length, total)} od ${total}`}
+          </p>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => navigate({ strana: Math.max(1, safePage - 1) })}
+              className="rounded-full border border-line px-4 py-2 text-sm font-medium text-ink transition hover:border-ink-subtle disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              ← Prethodna
+            </button>
+            <button
+              type="button"
+              disabled={safePage >= totalPages}
+              onClick={() => navigate({ strana: Math.min(totalPages, safePage + 1) })}
+              className="rounded-full border border-line px-4 py-2 text-sm font-medium text-ink transition hover:border-ink-subtle disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Sljedeća →
             </button>
           </div>
         </div>
       </div>
-
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[900px] text-left text-sm">
-          <thead>
-            <tr className="bg-fsiva/80 border-b border-gray-100">
-              <th className="px-6 py-3.5 text-xs font-bold text-[#64748B] uppercase tracking-wider">
-                Dokument
-              </th>
-              <th className="px-6 py-3.5 text-xs font-bold text-[#64748B] uppercase tracking-wider">
-                Klijent
-              </th>
-              <th className="px-6 py-3.5 text-xs font-bold text-[#64748B] uppercase tracking-wider whitespace-nowrap">
-                Datum izdavanja
-              </th>
-              <th className="px-6 py-3.5 text-xs font-bold text-[#64748B] uppercase tracking-wider whitespace-nowrap">
-                Rok / važi
-              </th>
-              <th className="px-6 py-3.5 text-xs font-bold text-[#64748B] uppercase tracking-wider text-right">
-                Iznos
-              </th>
-              <th className="px-6 py-3.5 text-xs font-bold text-[#64748B] uppercase tracking-wider">
-                Status
-              </th>
-              <th className="px-6 py-3.5 text-xs font-bold text-[#64748B] uppercase tracking-wider text-right">
-                Akcije
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-100">
-            {fakture.map((f) => (
-              <FakturaRow
-                key={f.id}
-                f={f}
-                menuOpen={openMenuId === f.id}
-                onToggleMenu={() =>
-                  setOpenMenuId((cur) => (cur === f.id ? null : f.id))
-                }
-                onCloseMenu={() => setOpenMenuId(null)}
-                routerRefresh={() => router.refresh()}
-                valuta={valuta}
-              />
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      {total === 0 ? (
-        <div className="px-6 py-16 text-center text-[#64748B] text-sm">
-          Nema faktura koje odgovaraju filterima. Pokušajte drugačiju pretragu ili
-          resetujte filtere.
-        </div>
-      ) : null}
-
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-6 py-4 border-t border-gray-100 bg-white">
-        <p className="text-sm text-[#64748B]">
-          {total === 0 ? (
-            "Prikazano 0 rezultata"
-          ) : (
-            <>
-              Prikazano{" "}
-              <span className="font-medium text-fcrna">{start + 1}</span> do{" "}
-              <span className="font-medium text-fcrna">
-                {Math.min(start + fakture.length, total)}
-              </span>{" "}
-              od <span className="font-medium text-fcrna">{total}</span>{" "}
-              rezultata
-            </>
-          )}
-        </p>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            disabled={safePage <= 1}
-            onClick={() => navigate({ strana: Math.max(1, safePage - 1) })}
-            className="px-4 py-2 rounded-lg border border-ftsiva text-sm font-medium text-fcrna disabled:opacity-40 disabled:cursor-not-allowed hover:bg-fsiva transition-colors"
-          >
-            Prethodno
-          </button>
-          <button
-            type="button"
-            disabled={safePage >= totalPages}
-            onClick={() => navigate({ strana: Math.min(totalPages, safePage + 1) })}
-            className="px-4 py-2 rounded-lg border border-ftsiva text-sm font-medium text-fcrna disabled:opacity-40 disabled:cursor-not-allowed hover:bg-fsiva transition-colors"
-          >
-            Sledeće
-          </button>
-        </div>
-      </div>
     </div>
   );
+}
+
+function opisReda(f: FakturaListItem, pregledan: string | undefined, danas: string, valuta: string): string {
+  const s = statusDokumenta(f, danas);
+  if (s === "kasni" && f.datumPlacanja) {
+    const dana = Math.max(
+      1,
+      Math.round((new Date(`${danas}T12:00:00`).getTime() - new Date(`${f.datumPlacanja}T12:00:00`).getTime()) / 86_400_000)
+    );
+    return dana === 1 ? "1 dan kasni" : `${dana} dana kasni`;
+  }
+  if (pregledan && s !== "placeno") return `Viđeno ${pregledan}`;
+  if (s === "djelimicno") return `Plaćeno ${formatIznos(f.placenoIznos, valuta)}`;
+  return f.datumPlacanja ? `rok ${kratkiDatum(f.datumPlacanja)}` : TIP_DOKUMENTA_META[f.tipDokumenta].naziv;
 }
 
 function FakturaRow({
@@ -419,6 +398,8 @@ function FakturaRow({
   onCloseMenu,
   routerRefresh,
   valuta,
+  pregledan,
+  danas,
 }: {
   f: FakturaListItem;
   menuOpen: boolean;
@@ -426,67 +407,44 @@ function FakturaRow({
   onCloseMenu: () => void;
   routerRefresh: () => void;
   valuta: string;
+  pregledan?: string;
+  danas: string;
 }) {
-  const initials = initialsFromName(f.klijentNaziv);
-  const avatarBg = hashColor(f.klijentNaziv);
-
-  const tipMeta = TIP_DOKUMENTA_META[f.tipDokumenta];
+  const s = statusDokumenta(f, danas);
+  const dodatno =
+    s === "kasni" || s === "djelimicno" || (pregledan && s !== "placeno") ? opisReda(f, pregledan, danas, valuta) : null;
 
   return (
-    <tr className="hover:bg-gray-50/60 transition-colors">
-      <td className="px-6 py-4 whitespace-nowrap">
-        <div className="flex flex-col gap-1">
-          <span className="font-semibold text-fcrna">#{f.broj}</span>
-          <span
-            className={`inline-flex w-fit items-center rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${TIP_BADGE[f.tipDokumenta]}`}
-          >
-            {tipMeta.naziv}
+    <tr className="relative border-t border-line transition-colors hover:bg-paper/60">
+      <td className="whitespace-nowrap px-6 py-4">
+        <Link href={`/dashboard/fakture/${f.id}/pregled`} className="font-medium text-ink after:absolute after:inset-0 hover:text-brand">
+          {f.broj}
+        </Link>
+        <span className="mt-0.5 block text-xs text-ink-subtle">{TIP_DOKUMENTA_META[f.tipDokumenta].naziv}</span>
+      </td>
+      <td className="max-w-[300px] py-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-paper text-xs font-semibold text-ink">
+            {initialsFromName(f.klijentNaziv || "?")}
           </span>
-        </div>
-      </td>
-      <td className="px-6 py-4">
-        <div className="flex items-center gap-3 min-w-0">
-          <div
-            className={`w-10 h-10 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0 ${avatarBg}`}
-          >
-            {initials}
-          </div>
           <div className="min-w-0">
-            <p className="font-semibold text-fcrna truncate">{f.klijentNaziv}</p>
-            <p className="text-xs text-[#64748B] truncate">{f.klijentEmail}</p>
+            <p className="truncate font-medium text-ink">{f.klijentNaziv || "—"}</p>
+            <p className="truncate text-[13px] text-ink-subtle">{f.klijentEmail}</p>
           </div>
         </div>
       </td>
-      <td className="px-6 py-4 text-[#64748B] whitespace-nowrap">
-        {formatDatumKratki(f.datumIzdavanja)}
+      <td className="whitespace-nowrap py-4 text-ink-muted">{kratkiDatum(f.datumIzdavanja)}</td>
+      <td className={`whitespace-nowrap py-4 ${s === "kasni" ? "font-medium text-late" : "text-ink-muted"}`}>
+        {kratkiDatum(f.datumPlacanja)}
       </td>
-      <td className="px-6 py-4 text-[#64748B] whitespace-nowrap">
-        {formatDatumKratki(f.datumPlacanja)}
-      </td>
-      <td className="px-6 py-4 text-right font-bold text-fcrna tabular-nums whitespace-nowrap">
-        <div className="flex flex-col items-end gap-0.5">
-          <span>{formatIznos(f.iznos, valuta)}</span>
-          {f.tipDokumenta === "faktura" &&
-          f.placenoIznos > 0 &&
-          f.status !== "placeno" ? (
-            <span className="text-[11px] font-medium text-emerald-600">
-              Plaćeno {formatIznos(f.placenoIznos, valuta)}
-            </span>
-          ) : null}
+      <td className="py-4">
+        <div className="flex flex-col items-start gap-1">
+          <DokumentStatus status={s} />
+          {dodatno ? <span className="text-xs text-ink-subtle">{dodatno}</span> : null}
         </div>
       </td>
-      <td className="px-6 py-4">
-        <span
-          className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS_BADGE[f.status]}`}
-        >
-          {f.tipDokumenta === "faktura" &&
-          f.placenoIznos > 0 &&
-          f.status !== "placeno"
-            ? "Djelimično"
-            : STATUS_LABELS[f.status]}
-        </span>
-      </td>
-      <td className="px-2 py-4 text-right">
+      <td className="whitespace-nowrap py-4 text-right font-semibold tabular-nums text-ink">{formatIznos(f.iznos, valuta)}</td>
+      <td className="relative z-10 px-4 py-4 text-right">
         <FakturaAkcijeMeni
           fakturaId={f.id}
           broj={f.broj}

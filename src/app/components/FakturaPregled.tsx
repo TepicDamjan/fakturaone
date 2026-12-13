@@ -43,20 +43,20 @@ export default function FakturaPregled({
 
   return (
     <div className="mx-4 sm:m-8 space-y-4">
-      <div className="bg-white rounded-lg border border-gray-100 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-lg border border-line shadow-sm overflow-hidden">
         <div className="p-6">
           <h2 className="text-lg font-bold text-fcrna mb-5">Pregled</h2>
 
           <div className="space-y-4 text-sm">
             <div className="flex justify-between items-center gap-4">
-              <span className="text-[#64748B]">Osnovica</span>
+              <span className="text-ink-muted">Osnovica</span>
               <span className="text-fcrna font-medium tabular-nums">
                 {formatCurrency(osnovica)}
               </span>
             </div>
 
             <div className="flex justify-between items-center gap-4">
-              <div className="flex items-center gap-2 text-[#64748B] shrink-0">
+              <div className="flex items-center gap-2 text-ink-muted shrink-0">
                 <span>PDV (%)</span>
                 <div className="flex items-center rounded-md border border-ftsiva bg-fsiva px-2 py-1">
                   <input
@@ -71,7 +71,7 @@ export default function FakturaPregled({
                     }
                     className="w-10 bg-transparent text-fcrna text-sm text-center outline-none tabular-nums"
                   />
-                  <span className="text-[#94A3B8] text-sm">%</span>
+                  <span className="text-ink-subtle text-sm">%</span>
                 </div>
               </div>
               <span className="text-fcrna font-medium tabular-nums">
@@ -81,7 +81,7 @@ export default function FakturaPregled({
 
             <div className="flex justify-between items-center gap-4">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[#64748B]">Popust</span>
+                <span className="text-ink-muted">Popust</span>
                 {popustEdit ? (
                   <input
                     type="number"
@@ -111,10 +111,10 @@ export default function FakturaPregled({
             </div>
           </div>
 
-          <div className="my-6 border-t border-gray-100" />
+          <div className="my-6 border-t border-line" />
 
           <div className="flex justify-between items-end gap-4">
-            <span className="text-[#64748B] text-base font-medium">
+            <span className="text-ink-muted text-base font-medium">
               {tipMeta.totalLabel}
             </span>
             <span className="text-fcrna text-3xl font-bold tabular-nums tracking-tight">
@@ -124,7 +124,7 @@ export default function FakturaPregled({
         </div>
 
         <div className="bg-fsiva border-t border-ftsiva px-4 py-3 text-center">
-          <p className="text-xs text-[#64748B]">
+          <p className="text-xs text-ink-muted">
             Iznosi su prikazani u valuti preduzeća
           </p>
         </div>
@@ -134,7 +134,7 @@ export default function FakturaPregled({
         <button
           type="button"
           onClick={onPregledStampa}
-          className="w-full flex items-center justify-center gap-2 rounded-lg bg-fplava text-white font-semibold py-3.5 px-4 shadow-sm hover:opacity-95 transition-opacity"
+          className="w-full flex items-center justify-center gap-2 rounded-full bg-fplava text-white font-semibold py-3.5 px-4 shadow-sm hover:opacity-95 transition-opacity"
         >
           <svg
             width="20"
@@ -160,7 +160,7 @@ export default function FakturaPregled({
             type="button"
             onClick={onSacuvajNacrt}
             disabled={akcijeDisabled}
-            className="flex items-center justify-center gap-2 rounded-lg border-2 border-ftsiva bg-white text-fcrna font-medium py-3 px-3 hover:border-gray-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center justify-center gap-2 rounded-lg border-2 border-ftsiva bg-white text-fcrna font-medium py-3 px-3 hover:border-line transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <svg
               width="18"
@@ -184,7 +184,7 @@ export default function FakturaPregled({
             type="button"
             onClick={onPosalji}
             disabled={akcijeDisabled}
-            className="flex items-center justify-center gap-2 rounded-lg border-2 border-ftsiva bg-white text-fcrna font-medium py-3 px-3 hover:border-gray-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center justify-center gap-2 rounded-lg border-2 border-ftsiva bg-white text-fcrna font-medium py-3 px-3 hover:border-line transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <svg
               width="18"

@@ -68,16 +68,16 @@ export default function ProizvodForma({
   };
 
   const inputClass =
-    "w-full rounded-lg border border-ftsiva bg-fsiva text-sm text-fcrna placeholder:text-[#94A3B8] outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 px-3 py-2.5";
+    "w-full rounded-lg border border-ftsiva bg-fsiva text-sm text-fcrna placeholder:text-ink-subtle outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 px-3 py-2.5";
 
   return (
     <form onSubmit={handleSacuvaj} className="flex flex-col min-h-full">
-      <header className="bg-white border-b border-gray-100 px-4 sm:px-8 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sticky top-0 z-10">
+      <header className="bg-white border-b border-line px-4 sm:px-8 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sticky top-0 z-10">
         <div className="flex items-center gap-4">
           <Link
             href="/dashboard/proizvodi"
             aria-label="Nazad na proizvode"
-            className="text-[#0F172A] hover:text-fplava transition-colors"
+            className="text-ink hover:text-fplava transition-colors"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
               <path
@@ -96,14 +96,14 @@ export default function ProizvodForma({
           <button
             type="button"
             onClick={() => router.push("/dashboard/proizvodi")}
-            className="text-sm font-medium text-[#64748B] hover:text-fcrna px-3 py-2 transition-colors"
+            className="text-sm font-medium text-ink-muted hover:text-fcrna px-3 py-2 transition-colors"
           >
             Poništi
           </button>
           <button
             type="submit"
             disabled={isPending}
-            className="bg-fplava hover:bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-lg flex items-center gap-2 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+            className="bg-fplava hover:bg-brand-strong text-white text-sm font-medium py-2 px-4 rounded-full flex items-center gap-2 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isPending ? "Čuvanje…" : "Sačuvaj proizvod"}
           </button>
@@ -121,9 +121,9 @@ export default function ProizvodForma({
             </div>
           ) : null}
 
-          <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-5 space-y-4">
+          <section className="bg-white rounded-3xl border border-line p-5 space-y-4">
             <div>
-              <label className="block text-xs font-bold text-[#94A3B8] uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-ink-subtle uppercase tracking-wider mb-2">
                 Naziv *
               </label>
               <input
@@ -137,7 +137,7 @@ export default function ProizvodForma({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#94A3B8] uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-ink-subtle uppercase tracking-wider mb-2">
                 Opis
               </label>
               <textarea
@@ -150,7 +150,7 @@ export default function ProizvodForma({
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#94A3B8] uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-ink-subtle uppercase tracking-wider mb-2">
                   Jedinica mere
                 </label>
                 <select
@@ -166,7 +166,7 @@ export default function ProizvodForma({
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#94A3B8] uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-ink-subtle uppercase tracking-wider mb-2">
                   Cena
                 </label>
                 <input

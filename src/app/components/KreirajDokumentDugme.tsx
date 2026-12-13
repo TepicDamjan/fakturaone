@@ -29,7 +29,7 @@ export default function KreirajDokumentDugme({
       <button
         type="button"
         onClick={() => setOtvorenModal(true)}
-        className="bg-[#137FEC] hover:bg-blue-600 text-white text-sm font-medium py-2 px-3 sm:px-4 rounded-lg flex items-center gap-2 transition-colors shadow-sm whitespace-nowrap"
+        className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full bg-brand px-4 text-[15px] font-medium text-white transition-colors hover:bg-brand-strong sm:px-5"
       >
         <svg
           width="18"

@@ -115,9 +115,9 @@ export default function PodesavanjaFirmaForm({ initialFirma, initialRacuni }: Pr
             <div className="space-y-6">
               <PodesavanjaLogoFirme initialLogoUrl={initialFirma?.logo_url ?? null} />
 
-              <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+              <section className="bg-white rounded-3xl border border-line p-6">
                 <h2 className="text-lg font-bold text-fcrna">Detalji o firmi</h2>
-                <p className="text-sm text-[#64748B] mt-1 mb-6">
+                <p className="text-sm text-ink-muted mt-1 mb-6">
                   Ažurirajte zvanične podatke koji se prikazuju na fakturama.
                 </p>
 
@@ -149,7 +149,7 @@ export default function PodesavanjaFirmaForm({ initialFirma, initialRacuni }: Pr
                       onChange={(e) => setFirma((f) => ({ ...f, adresa: e.target.value }))}
                       rows={3}
                       placeholder="Maršala Tita 12, Sarajevo"
-                      className="w-full bg-fsiva border border-ftsiva rounded-lg text-sm text-fcrna placeholder:text-[#94A3B8] outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 py-2.5 px-3 resize-y min-h-[88px]"
+                      className="w-full bg-fsiva border border-ftsiva rounded-lg text-sm text-fcrna placeholder:text-ink-subtle outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 py-2.5 px-3 resize-y min-h-[88px]"
                     />
                   </label>
                   <div className="grid sm:grid-cols-2 gap-4">
@@ -171,18 +171,18 @@ export default function PodesavanjaFirmaForm({ initialFirma, initialRacuni }: Pr
                 </div>
               </section>
 
-              <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+              <section className="bg-white rounded-3xl border border-line p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h2 className="text-lg font-bold text-fcrna">Bankovni računi</h2>
-                    <p className="text-sm text-[#64748B] mt-1">
+                    <p className="text-sm text-ink-muted mt-1">
                       Dodajte račune za uplatu koje će se prikazivati na fakturama.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setRacuni((prev) => [...prev, emptyRacun()])}
-                    className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-fplava hover:text-blue-700 transition-colors"
+                    className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-fplava hover:text-brand-strong transition-colors"
                   >
                     <span className="text-lg leading-none">+</span>
                     Dodaj račun
@@ -190,7 +190,7 @@ export default function PodesavanjaFirmaForm({ initialFirma, initialRacuni }: Pr
                 </div>
 
                 {racuni.length === 0 ? (
-                  <p className="text-sm text-[#94A3B8] py-6 text-center border border-dashed border-gray-200 rounded-lg mt-6">
+                  <p className="text-sm text-ink-subtle py-6 text-center border border-dashed border-line rounded-lg mt-6">
                     Nema dodatih računa. Kliknite „Dodaj račun” da unesete prvi.
                   </p>
                 ) : (
@@ -198,10 +198,10 @@ export default function PodesavanjaFirmaForm({ initialFirma, initialRacuni }: Pr
                     {racuni.map((r, index) => (
                       <div
                         key={r.key}
-                        className="rounded-lg border border-gray-100 bg-fsiva/40 p-4"
+                        className="rounded-lg border border-line bg-fsiva/40 p-4"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                          <span className="text-xs font-bold text-[#94A3B8] uppercase tracking-wider">
+                          <span className="text-xs font-bold text-ink-subtle uppercase tracking-wider">
                             Račun {index + 1}
                           </span>
                           <button
@@ -268,7 +268,7 @@ export default function PodesavanjaFirmaForm({ initialFirma, initialRacuni }: Pr
                             onChange={() => setPodrazumevani(r.key)}
                             className="text-fplava focus:ring-fplava"
                           />
-                          <span className="text-sm text-[#64748B]">
+                          <span className="text-sm text-ink-muted">
                             Podrazumevani račun na fakturi
                           </span>
                         </label>
@@ -280,9 +280,9 @@ export default function PodesavanjaFirmaForm({ initialFirma, initialRacuni }: Pr
             </div>
 
             <div className="space-y-6">
-              <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+              <section className="bg-white rounded-3xl border border-line p-6">
                 <h2 className="text-lg font-bold text-fcrna">Podešavanja fakture</h2>
-                <p className="text-sm text-[#64748B] mt-1 mb-6">
+                <p className="text-sm text-ink-muted mt-1 mb-6">
                   Podrazumevane vrednosti za nove fakture.
                 </p>
                 <div className="space-y-4">
@@ -319,7 +319,7 @@ export default function PodesavanjaFirmaForm({ initialFirma, initialRacuni }: Pr
                         }
                         className="w-full bg-fsiva border border-ftsiva rounded-lg text-sm text-fcrna outline-none focus:border-fplava py-2.5 pl-3 pr-10"
                       />
-                      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-[#94A3B8]">
+                      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-ink-subtle">
                         %
                       </span>
                     </div>
@@ -342,7 +342,7 @@ export default function PodesavanjaFirmaForm({ initialFirma, initialRacuni }: Pr
                         }
                         className="w-full bg-fsiva border border-ftsiva rounded-lg text-sm text-fcrna outline-none focus:border-fplava py-2.5 pl-3 pr-14"
                       />
-                      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-[#94A3B8]">
+                      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-ink-subtle">
                         dana
                       </span>
                     </div>
@@ -350,9 +350,9 @@ export default function PodesavanjaFirmaForm({ initialFirma, initialRacuni }: Pr
                 </div>
               </section>
 
-              <div className="rounded-xl border border-blue-100 bg-blue-50/80 p-5">
+              <div className="rounded-xl border border-brand/30 bg-brand-soft/80 p-5">
                 <p className="text-sm font-semibold text-fcrna">Treba vam pomoć?</p>
-                <p className="text-sm text-[#64748B] mt-1 leading-relaxed">
+                <p className="text-sm text-ink-muted mt-1 leading-relaxed">
                   Za pitanja o podešavanjima firme i fakturisanju pišite na{" "}
                   <a
                     href="mailto:podrska@fakturaone.app"
@@ -366,19 +366,19 @@ export default function PodesavanjaFirmaForm({ initialFirma, initialRacuni }: Pr
             </div>
           </div>
 
-      <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-100">
+      <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-line">
         <button
           type="button"
           onClick={handleReset}
           disabled={isPending}
-          className="text-sm font-medium text-[#64748B] hover:text-fcrna px-4 py-2.5 transition-colors disabled:opacity-50"
+          className="text-sm font-medium text-ink-muted hover:text-fcrna px-4 py-2.5 transition-colors disabled:opacity-50"
         >
           Otkaži
         </button>
         <button
           type="submit"
           disabled={isPending}
-          className="bg-fplava hover:bg-blue-600 text-white text-sm font-semibold py-2.5 px-5 rounded-lg shadow-sm transition-colors disabled:opacity-60"
+          className="bg-fplava hover:bg-brand-strong text-white text-sm font-semibold py-2.5 px-5 rounded-full shadow-sm transition-colors disabled:opacity-60"
         >
           {isPending ? "Čuvanje…" : "Sačuvaj promene"}
         </button>
@@ -408,7 +408,7 @@ function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full bg-fsiva border border-ftsiva rounded-lg text-sm text-fcrna placeholder:text-[#94A3B8] outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 py-2.5 px-3"
+        className="w-full bg-fsiva border border-ftsiva rounded-lg text-sm text-fcrna placeholder:text-ink-subtle outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 py-2.5 px-3"
       />
     </label>
   );

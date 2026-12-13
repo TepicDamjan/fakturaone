@@ -16,6 +16,8 @@ const TIPOVI: ReadonlySet<string> = new Set([
   "faktura",
   "predracun",
   "otpremnica",
+  "avansna",
+  "kreditna_nota",
 ]);
 
 const PRESETI: ReadonlySet<string> = new Set(["7", "30", "90", "all"]);

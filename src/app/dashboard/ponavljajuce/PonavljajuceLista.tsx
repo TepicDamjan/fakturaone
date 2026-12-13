@@ -22,31 +22,31 @@ export default function PonavljajuceLista({ items }: { items: Red[] }) {
   const { prikaziToast } = useToast();
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <div className="bg-white rounded-3xl border border-line overflow-hidden">
       <table className="w-full text-left">
-        <thead className="bg-[#F8FAFC] border-b border-gray-100">
+        <thead className="bg-paper border-b border-line">
           <tr>
-            <th className="px-4 py-3 text-sm font-semibold text-[#64748B]">Naziv</th>
-            <th className="px-4 py-3 text-sm font-semibold text-[#64748B]">Klijent</th>
-            <th className="px-4 py-3 text-sm font-semibold text-[#64748B]">Frekvencija</th>
-            <th className="px-4 py-3 text-sm font-semibold text-[#64748B]">Sljedeći</th>
-            <th className="px-4 py-3 text-sm font-semibold text-[#64748B]">Status</th>
-            <th className="px-4 py-3 text-sm font-semibold text-[#64748B] text-right">Akcije</th>
+            <th className="px-4 py-3 text-sm font-semibold text-ink-muted">Naziv</th>
+            <th className="px-4 py-3 text-sm font-semibold text-ink-muted">Klijent</th>
+            <th className="px-4 py-3 text-sm font-semibold text-ink-muted">Frekvencija</th>
+            <th className="px-4 py-3 text-sm font-semibold text-ink-muted">Sljedeći</th>
+            <th className="px-4 py-3 text-sm font-semibold text-ink-muted">Status</th>
+            <th className="px-4 py-3 text-sm font-semibold text-ink-muted text-right">Akcije</th>
           </tr>
         </thead>
         <tbody>
           {items.map((r) => (
-            <tr key={r.id} className="border-t border-gray-50">
+            <tr key={r.id} className="border-t border-line">
               <td className="px-4 py-3 font-medium text-fcrna">{r.naziv}</td>
-              <td className="px-4 py-3 text-sm text-[#64748B]">{r.klijentNaziv}</td>
-              <td className="px-4 py-3 text-sm text-[#64748B]">{r.frekvencijaLabel}</td>
-              <td className="px-4 py-3 text-sm text-[#64748B]">{r.sljedeciDatum}</td>
+              <td className="px-4 py-3 text-sm text-ink-muted">{r.klijentNaziv}</td>
+              <td className="px-4 py-3 text-sm text-ink-muted">{r.frekvencijaLabel}</td>
+              <td className="px-4 py-3 text-sm text-ink-muted">{r.sljedeciDatum}</td>
               <td className="px-4 py-3">
                 <span
                   className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                     r.aktivan
                       ? "bg-emerald-50 text-emerald-700"
-                      : "bg-slate-100 text-slate-600"
+                      : "bg-paper text-ink-muted"
                   }`}
                 >
                   {r.aktivan ? "Aktivan" : "Pauziran"}
@@ -61,7 +61,7 @@ export default function PonavljajuceLista({ items }: { items: Red[] }) {
                 </Link>
                 <button
                   type="button"
-                  className="text-sm font-medium text-[#64748B] hover:text-fcrna"
+                  className="text-sm font-medium text-ink-muted hover:text-fcrna"
                   onClick={async () => {
                     const rez = await promeniAktivnostPonavljajuce(r.id, !r.aktivan);
                     if (!rez.ok) {

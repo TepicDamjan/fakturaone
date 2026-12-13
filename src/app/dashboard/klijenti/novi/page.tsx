@@ -42,12 +42,12 @@ export default function NoviKlijent() {
 
   return (
     <form onSubmit={handleSacuvaj} className="flex flex-col min-h-full">
-      <header className="bg-white border-b border-gray-100 px-4 sm:px-8 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sticky top-0 z-10">
+      <header className="bg-white border-b border-line px-4 sm:px-8 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sticky top-0 z-10">
         <div className="flex items-center gap-4">
           <Link
             href="/dashboard/klijenti"
             aria-label="Nazad na klijente"
-            className="text-[#0F172A] hover:text-fplava transition-colors"
+            className="text-ink hover:text-fplava transition-colors"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
@@ -66,21 +66,21 @@ export default function NoviKlijent() {
           <button
             type="button"
             onClick={handlePonisti}
-            className="text-sm font-medium text-[#64748B] hover:text-fcrna px-3 py-2 transition-colors"
+            className="text-sm font-medium text-ink-muted hover:text-fcrna px-3 py-2 transition-colors"
           >
             Poništi
           </button>
           <button
             type="submit"
             disabled={isPending}
-            className="bg-fplava hover:bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-lg flex items-center gap-2 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+            className="bg-fplava hover:bg-brand-strong text-white text-sm font-medium py-2 px-4 rounded-full flex items-center gap-2 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isPending ? "Čuvanje…" : "Sačuvaj klijenta"}
           </button>
         </div>
       </header>
 
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto min-w-0">
+      <main className="flex-1 px-5 pb-12 pt-6 sm:px-8 lg:px-10 lg:pt-8 overflow-y-auto min-w-0">
         <div className="max-w-6xl mx-auto mb-6">
           {greska ? (
             <div
@@ -95,7 +95,7 @@ export default function NoviKlijent() {
           <aside className="space-y-6">
             <div>
               <h2 className="text-base font-bold text-fcrna mb-2">Informacije o klijentu</h2>
-              <p className="text-sm text-[#64748B] leading-relaxed">
+              <p className="text-sm text-ink-muted leading-relaxed">
                 Unesite zvanične podatke o pravnom licu ili preduzetniku. Ovi podaci će se direktno
                 prikazivati na vašim izlaznim fakturama.
               </p>
@@ -115,13 +115,13 @@ export default function NoviKlijent() {
               </div>
               <div>
                 <p className="text-sm font-semibold text-fcrna">Automatska provera</p>
-                <p className="text-xs text-[#64748B] mt-1 leading-relaxed">
+                <p className="text-xs text-ink-muted mt-1 leading-relaxed">
                   Unesite PIB za automatsko povlačenje podataka iz registra NBS.
                 </p>
               </div>
             </div>
 
-            <div className="aspect-square rounded-xl overflow-hidden border border-ftsiva shadow-sm bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#137FEC] relative">
+            <div className="aspect-square rounded-xl overflow-hidden border border-ftsiva shadow-sm bg-gradient-to-br from-ink via-brand-strong to-brand relative">
               <div className="absolute inset-0 flex items-end justify-center pb-6 opacity-90">
                 <svg
                   width="120"
@@ -132,7 +132,7 @@ export default function NoviKlijent() {
                   aria-hidden
                 >
                   <polygon points="60,10 100,150 20,150" fill="#1E3A8A" stroke="#93C5FD" strokeWidth="1" />
-                  <polygon points="60,10 60,150 100,150" fill="#0F172A" opacity="0.55" />
+                  <polygon points="60,10 60,150 100,150" fill="#0E1726" opacity="0.55" />
                   <line x1="40" y1="60" x2="80" y2="60" stroke="#60A5FA" strokeWidth="0.5" opacity="0.6" />
                   <line x1="35" y1="80" x2="85" y2="80" stroke="#60A5FA" strokeWidth="0.5" opacity="0.6" />
                   <line x1="30" y1="100" x2="90" y2="100" stroke="#60A5FA" strokeWidth="0.5" opacity="0.6" />
@@ -154,7 +154,7 @@ export default function NoviKlijent() {
       </main>
 
       <div className="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-20">
-        <div className="pointer-events-auto bg-[#0F172A] text-white text-sm font-medium rounded-full shadow-lg pl-3 pr-5 py-2 flex items-center gap-2">
+        <div className="pointer-events-auto bg-ink text-white text-sm font-medium rounded-full shadow-lg pl-3 pr-5 py-2 flex items-center gap-2">
           <span className="w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
               <path d="M5 12L10 17L20 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />

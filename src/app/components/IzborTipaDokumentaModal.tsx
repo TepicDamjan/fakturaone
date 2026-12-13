@@ -22,14 +22,14 @@ const ICONS: Record<TipZaKreiranje, ReactNode> = {
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
       <path
         d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"
-        stroke="#137FEC"
+        stroke="#2F5BFF"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
         d="M14 2v6h6M8 13h8M8 17h5"
-        stroke="#137FEC"
+        stroke="#2F5BFF"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -86,7 +86,7 @@ const ICONS: Record<TipZaKreiranje, ReactNode> = {
 };
 
 const BG_ICON: Record<TipZaKreiranje, string> = {
-  faktura: "bg-blue-50",
+  faktura: "bg-brand-soft",
   predracun: "bg-amber-50",
   otpremnica: "bg-emerald-50",
   avansna: "bg-cyan-50",
@@ -140,7 +140,7 @@ export default function IzborTipaDokumentaModal({
             >
               Izaberite tip dokumenta
             </h2>
-            <p className="mt-1 text-sm text-[#64748B] leading-snug">
+            <p className="mt-1 text-sm text-ink-muted leading-snug">
               Odaberite vrstu dokumenta koju želite da kreirate kako biste
               nastavili.
             </p>
@@ -149,7 +149,7 @@ export default function IzborTipaDokumentaModal({
             type="button"
             onClick={onClose}
             aria-label="Zatvori"
-            className="p-1 text-[#94A3B8] hover:text-fcrna transition-colors -mr-1 -mt-1"
+            className="p-1 text-ink-subtle hover:text-fcrna transition-colors -mr-1 -mt-1"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
               <path
@@ -176,8 +176,8 @@ export default function IzborTipaDokumentaModal({
                 key={tip}
                 className={`group flex items-center gap-3 rounded-xl border-2 p-3.5 cursor-pointer transition-all ${
                   isActive
-                    ? "border-fplava bg-blue-50/40 shadow-sm"
-                    : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+                    ? "border-fplava bg-brand-soft/40 shadow-sm"
+                    : "border-line hover:border-line hover:bg-paper"
                 }`}
               >
                 <span
@@ -189,7 +189,7 @@ export default function IzborTipaDokumentaModal({
                   <span className="block font-semibold text-fcrna">
                     {meta.naziv}
                   </span>
-                  <span className="block text-xs text-[#64748B] mt-0.5 leading-snug">
+                  <span className="block text-xs text-ink-muted mt-0.5 leading-snug">
                     {meta.opis}
                   </span>
                 </span>
@@ -211,14 +211,14 @@ export default function IzborTipaDokumentaModal({
           <button
             type="button"
             onClick={() => onConfirm(izabran)}
-            className="w-full rounded-lg bg-fplava text-white font-semibold py-3 px-4 shadow-sm hover:opacity-95 transition-opacity"
+            className="w-full rounded-full bg-fplava text-white font-semibold py-3 px-4 shadow-sm hover:opacity-95 transition-opacity"
           >
             Nastavi
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="w-full text-sm font-medium text-[#64748B] py-2 hover:text-fcrna transition-colors"
+            className="w-full text-sm font-medium text-ink-muted py-2 hover:text-fcrna transition-colors"
           >
             Otkaži
           </button>

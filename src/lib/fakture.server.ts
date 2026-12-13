@@ -5,6 +5,8 @@ import {
   fetchFakturaSaStavkama as fetchFakturaSaStavkamaBase,
   fetchFaktureLista as fetchFaktureListaBase,
   fetchFakturePage as fetchFakturePageBase,
+  fetchBrojPoStatusu as fetchBrojPoStatusuBase,
+  type BrojPoStatusu,
   fetchFaktureZaIzvoz as fetchFaktureZaIzvozBase,
   type FaktureFilter,
   type FakturaListItem,
@@ -18,6 +20,14 @@ export async function fetchFaktureLista(
 ): Promise<FakturaListItem[]> {
   const firmaId = await requireAktivnaFirmaId();
   return fetchFaktureListaBase(supabase, firmaId);
+}
+
+export async function fetchBrojPoStatusu(
+  supabase: SupabaseClient<Database>,
+  filter: FaktureFilter = {}
+): Promise<BrojPoStatusu> {
+  const firmaId = await requireAktivnaFirmaId();
+  return fetchBrojPoStatusuBase(supabase, firmaId, filter);
 }
 
 export async function fetchFakturePage(

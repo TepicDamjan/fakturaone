@@ -20,31 +20,31 @@ type Props = {
 
 export default function IzvjestajiNeplacene({ fakture, valuta }: Props) {
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
-      <div className="px-6 py-5 border-b border-gray-100 flex flex-wrap items-center justify-between gap-3">
+    <div className="bg-white rounded-2xl border border-line overflow-hidden">
+      <div className="px-6 py-5 border-b border-line flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold text-fcrna">Neplaćene fakture</h2>
-          <p className="text-sm text-[#64748B] mt-0.5">
+          <p className="text-sm text-ink-muted mt-0.5">
             Na čekanju i kasne u izabranom periodu
           </p>
         </div>
         <Link
           href="/dashboard/fakture"
-          className="text-sm font-semibold text-fplava hover:text-blue-700"
+          className="text-sm font-semibold text-fplava hover:text-brand-strong"
         >
           Sve fakture →
         </Link>
       </div>
 
       {fakture.length === 0 ? (
-        <p className="px-6 py-10 text-sm text-[#64748B]">
+        <p className="px-6 py-10 text-sm text-ink-muted">
           Nema neplaćenih faktura u periodu — odlično!
         </p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-[#F8FAFC] text-left text-xs font-bold text-[#64748B] uppercase tracking-wide">
+              <tr className="bg-paper text-left text-xs font-bold text-ink-muted uppercase tracking-wide">
                 <th className="px-6 py-3">Broj</th>
                 <th className="px-6 py-3">Klijent</th>
                 <th className="px-6 py-3">Rok</th>
@@ -56,7 +56,7 @@ export default function IzvjestajiNeplacene({ fakture, valuta }: Props) {
               {fakture.map((f) => (
                 <tr
                   key={f.id}
-                  className="border-t border-gray-50 hover:bg-[#F8FAFC]/80"
+                  className="border-t border-line hover:bg-paper/80"
                 >
                   <td className="px-6 py-4">
                     <Link
@@ -69,7 +69,7 @@ export default function IzvjestajiNeplacene({ fakture, valuta }: Props) {
                   <td className="px-6 py-4 text-fcrna">
                     {f.klijentNaziv || "—"}
                   </td>
-                  <td className="px-6 py-4 text-[#64748B]">
+                  <td className="px-6 py-4 text-ink-muted">
                     {formatDatumKratki(f.datumPlacanja)}
                   </td>
                   <td className="px-6 py-4">

@@ -42,17 +42,17 @@ export default function PredracunSumaSidebar({
 
   return (
     <div className="space-y-4">
-      <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+      <section className="bg-white rounded-3xl border border-line p-5">
         <div className="space-y-3 text-sm">
           <div className="flex justify-between items-center gap-4">
-            <span className="text-[#64748B]">Međuzbir:</span>
+            <span className="text-ink-muted">Međuzbir:</span>
             <span className="text-fcrna font-medium tabular-nums">
               {formatIznosVal(osnovica, valuta)}
             </span>
           </div>
 
           <div className="flex justify-between items-center gap-4">
-            <div className="flex items-center gap-2 text-[#64748B]">
+            <div className="flex items-center gap-2 text-ink-muted">
               <span>PDV</span>
               <div className="flex items-center rounded-md border border-ftsiva bg-fsiva px-1.5 py-0.5">
                 <input
@@ -67,9 +67,9 @@ export default function PredracunSumaSidebar({
                   }
                   className="w-10 bg-transparent text-fcrna text-xs text-center outline-none tabular-nums"
                 />
-                <span className="text-[#94A3B8] text-xs">%</span>
+                <span className="text-ink-subtle text-xs">%</span>
               </div>
-              <span className="text-[#64748B]">:</span>
+              <span className="text-ink-muted">:</span>
             </div>
             <span className="text-fcrna font-medium tabular-nums">
               {formatIznosVal(pdvIznos, valuta)}
@@ -78,7 +78,7 @@ export default function PredracunSumaSidebar({
 
           <div className="flex justify-between items-center gap-4">
             <div className="flex items-center gap-2">
-              <span className="text-[#64748B]">Popust:</span>
+              <span className="text-ink-muted">Popust:</span>
               {popustEdit ? (
                 <input
                   type="number"
@@ -107,7 +107,7 @@ export default function PredracunSumaSidebar({
             </span>
           </div>
 
-          <div className="pt-3 border-t border-gray-100 flex justify-between items-end gap-4">
+          <div className="pt-3 border-t border-line flex justify-between items-end gap-4">
             <span className="text-fcrna font-bold">{tipMeta.totalLabel}:</span>
             <span className="text-fplava text-2xl font-bold tabular-nums tracking-tight">
               {formatIznosVal(ukupno, valuta)}

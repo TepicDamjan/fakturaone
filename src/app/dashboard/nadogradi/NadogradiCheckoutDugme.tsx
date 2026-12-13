@@ -38,8 +38,8 @@ export default function NadogradiCheckoutDugme({
         }}
         className={`inline-flex w-full items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed ${
           highlighted
-            ? "bg-fplava text-white hover:bg-blue-600"
-            : "border border-gray-200 text-fcrna hover:bg-fsiva"
+            ? "bg-fplava text-white hover:bg-brand-strong"
+            : "border border-line text-fcrna hover:bg-fsiva"
         }`}
       >
         {pending ? "Preusmeravanje…" : label}

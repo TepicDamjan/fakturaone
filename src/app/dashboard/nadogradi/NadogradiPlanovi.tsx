@@ -35,10 +35,10 @@ export default function NadogradiPlanovi({ trenutniPlan, placanjeAktivno }: Prop
             key={tier}
             className={`relative flex flex-col rounded-xl border p-6 ${
               aktivan
-                ? "border-fplava bg-blue-50/50 ring-1 ring-fplava/30"
+                ? "border-fplava bg-brand-soft/50 ring-1 ring-fplava/30"
                 : istaknuto
                   ? "border-fplava/40 bg-white shadow-sm"
-                  : "border-gray-100 bg-white"
+                  : "border-line bg-white"
             }`}
           >
             {aktivan ? (
@@ -47,7 +47,7 @@ export default function NadogradiPlanovi({ trenutniPlan, placanjeAktivno }: Prop
               </span>
             ) : null}
             {istaknuto ? (
-              <span className="absolute -top-2.5 right-4 rounded-full bg-[#0F172A] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+              <span className="absolute -top-2.5 right-4 rounded-full bg-ink px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
                 Preporučeno
               </span>
             ) : null}
@@ -56,14 +56,14 @@ export default function NadogradiPlanovi({ trenutniPlan, placanjeAktivno }: Prop
             <div className="mt-2 flex items-baseline gap-1">
               <span className="text-3xl font-bold text-fcrna">{plan.cenaTekst}</span>
               {plan.cenaMesecno != null ? (
-                <span className="text-sm text-[#64748B]">/mesečno</span>
+                <span className="text-sm text-ink-muted">/mesečno</span>
               ) : null}
             </div>
-            <p className="mt-2 text-sm text-[#64748B]">{plan.opis}</p>
+            <p className="mt-2 text-sm text-ink-muted">{plan.opis}</p>
 
             <ul className="mt-5 flex flex-1 flex-col gap-2.5">
               {plan.features.map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm text-[#475569]">
+                <li key={f} className="flex items-start gap-2 text-sm text-ink-muted">
                   <CheckIcon />
                   <span>{f}</span>
                 </li>
@@ -78,12 +78,12 @@ export default function NadogradiPlanovi({ trenutniPlan, placanjeAktivno }: Prop
               ) : tier === "enterprise" ? (
                 <Link
                   href="/#kontakt"
-                  className="inline-flex w-full items-center justify-center rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-semibold text-fcrna hover:bg-fsiva transition-colors"
+                  className="inline-flex w-full items-center justify-center rounded-lg border border-line px-4 py-2.5 text-sm font-semibold text-fcrna hover:bg-fsiva transition-colors"
                 >
                   Kontaktirajte nas
                 </Link>
               ) : tier === "starter" ? (
-                <span className="inline-flex w-full items-center justify-center rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-semibold text-[#64748B]">
+                <span className="inline-flex w-full items-center justify-center rounded-lg border border-line px-4 py-2.5 text-sm font-semibold text-ink-muted">
                   Besplatan plan
                 </span>
               ) : mozePlacanje ? (
@@ -96,7 +96,7 @@ export default function NadogradiPlanovi({ trenutniPlan, placanjeAktivno }: Prop
                 <button
                   type="button"
                   disabled
-                  className="inline-flex w-full items-center justify-center rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-semibold text-fcrna opacity-60 cursor-not-allowed"
+                  className="inline-flex w-full items-center justify-center rounded-lg border border-line px-4 py-2.5 text-sm font-semibold text-fcrna opacity-60 cursor-not-allowed"
                 >
                   Uskoro dostupno
                 </button>
@@ -106,7 +106,7 @@ export default function NadogradiPlanovi({ trenutniPlan, placanjeAktivno }: Prop
         );
       })}
     </div>
-    <p className="mt-4 text-xs text-[#64748B]">{NAPOMENA_NAPLATA}</p>
+    <p className="mt-4 text-xs text-ink-muted">{NAPOMENA_NAPLATA}</p>
     </>
   );
 }

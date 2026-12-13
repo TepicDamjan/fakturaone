@@ -11,7 +11,7 @@ type DodajFirmuModalProps = {
 
 function InputIcon({ children }: { children: ReactNode }) {
   return (
-    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8] pointer-events-none">
+    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-subtle pointer-events-none">
       {children}
     </span>
   );
@@ -45,19 +45,19 @@ export default function DodajFirmuModal({ otvoren, onClose }: DodajFirmuModalPro
       role="dialog"
       aria-modal="true"
       aria-labelledby="dodaj-firmu-naslov"
-      className="fixed inset-0 z-[10100] flex items-center justify-center bg-[#0F172A]/40 backdrop-blur-md p-4 sm:p-6"
+      className="fixed inset-0 z-[10100] flex items-center justify-center bg-ink/40 backdrop-blur-md p-4 sm:p-6"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div className="w-full max-w-2xl rounded-xl bg-white shadow-2xl ring-1 ring-black/5 max-h-[min(92vh,820px)] flex flex-col">
-        <div className="px-6 pt-6 pb-4 border-b border-[#E5E7EB] shrink-0">
+        <div className="px-6 pt-6 pb-4 border-b border-line shrink-0">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 id="dodaj-firmu-naslov" className="text-xl font-bold text-[#111827]">
+              <h2 id="dodaj-firmu-naslov" className="text-xl font-bold text-ink">
                 Dodaj novo preduzeće
               </h2>
-              <p className="mt-1 text-sm text-[#6B7280]">
+              <p className="mt-1 text-sm text-ink-muted">
                 Unesite detalje u nastavku da registrujete novi entitet u sistemu.
               </p>
             </div>
@@ -65,7 +65,7 @@ export default function DodajFirmuModal({ otvoren, onClose }: DodajFirmuModalPro
               type="button"
               onClick={onClose}
               aria-label="Zatvori"
-              className="p-1.5 text-[#9CA3AF] hover:text-[#111827] transition-colors"
+              className="p-1.5 text-ink-subtle hover:text-ink transition-colors"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
                 <path
@@ -85,7 +85,7 @@ export default function DodajFirmuModal({ otvoren, onClose }: DodajFirmuModalPro
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="shrink-0 w-full sm:w-28 h-28 rounded-xl border-2 border-dashed border-gray-200 bg-[#F8FAFC] flex flex-col items-center justify-center gap-1.5 text-[#64748B] hover:border-[#137FEC]/40 hover:bg-[#EFF6FF]/50 transition-colors overflow-hidden"
+              className="shrink-0 w-full sm:w-28 h-28 rounded-xl border-2 border-dashed border-line bg-paper flex flex-col items-center justify-center gap-1.5 text-ink-muted hover:border-brand/40 hover:bg-brand-soft/50 transition-colors overflow-hidden"
             >
               {preview ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -121,14 +121,14 @@ export default function DodajFirmuModal({ otvoren, onClose }: DodajFirmuModalPro
               }}
             />
             <div className="flex-1 min-w-0">
-              <p className="font-semibold text-[#111827] text-sm">Logo preduzeća</p>
-              <p className="mt-1 text-xs text-[#64748B] leading-relaxed">
+              <p className="font-semibold text-ink text-sm">Logo preduzeća</p>
+              <p className="mt-1 text-xs text-ink-muted leading-relaxed">
                 Otpremite sliku visoke rezolucije. Podržani formati: PNG, JPG (maks. 2MB).
               </p>
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="mt-3 inline-flex items-center rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-[#374151] hover:bg-gray-50 transition-colors"
+                className="mt-3 inline-flex items-center rounded-full border border-line bg-white px-3 py-1.5 text-sm font-medium text-ink-muted hover:bg-paper transition-colors"
               >
                 Izaberi fajl
               </button>
@@ -136,8 +136,8 @@ export default function DodajFirmuModal({ otvoren, onClose }: DodajFirmuModalPro
           </div>
 
           <div>
-            <label htmlFor="naziv" className="block text-sm font-medium text-[#374151] mb-1.5">
-              Naziv preduzeća <span className="text-[#EF4444]">*</span>
+            <label htmlFor="naziv" className="block text-sm font-medium text-ink-muted mb-1.5">
+              Naziv preduzeća <span className="text-late">*</span>
             </label>
             <div className="relative">
               <InputIcon>
@@ -156,15 +156,15 @@ export default function DodajFirmuModal({ otvoren, onClose }: DodajFirmuModalPro
                 name="naziv"
                 required
                 placeholder="npr. Acme Corporation"
-                className="w-full rounded-lg border border-gray-200 py-2.5 pl-10 pr-3 text-sm text-fcrna placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#137FEC]/20 focus:border-[#137FEC]"
+                className="w-full rounded-lg border border-line py-2.5 pl-10 pr-3 text-sm text-fcrna placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="pib" className="block text-sm font-medium text-[#374151] mb-1.5">
-                Poreski ID (PIB) <span className="text-[#EF4444]">*</span>
+              <label htmlFor="pib" className="block text-sm font-medium text-ink-muted mb-1.5">
+                Poreski ID (PIB) <span className="text-late">*</span>
               </label>
               <div className="relative">
                 <InputIcon>
@@ -178,12 +178,12 @@ export default function DodajFirmuModal({ otvoren, onClose }: DodajFirmuModalPro
                   name="pib"
                   required
                   placeholder="npr. 102938475"
-                  className="w-full rounded-lg border border-gray-200 py-2.5 pl-10 pr-3 text-sm text-fcrna placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#137FEC]/20 focus:border-[#137FEC]"
+                  className="w-full rounded-lg border border-line py-2.5 pl-10 pr-3 text-sm text-fcrna placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand"
                 />
               </div>
             </div>
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-[#374151] mb-1.5">
+              <label htmlFor="email" className="block text-sm font-medium text-ink-muted mb-1.5">
                 Kontakt Email
               </label>
               <div className="relative">
@@ -203,14 +203,14 @@ export default function DodajFirmuModal({ otvoren, onClose }: DodajFirmuModalPro
                   name="email"
                   type="email"
                   placeholder="billing@acme.com"
-                  className="w-full rounded-lg border border-gray-200 py-2.5 pl-10 pr-3 text-sm text-fcrna placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#137FEC]/20 focus:border-[#137FEC]"
+                  className="w-full rounded-lg border border-line py-2.5 pl-10 pr-3 text-sm text-fcrna placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand"
                 />
               </div>
             </div>
           </div>
 
           <div>
-            <label htmlFor="adresa" className="block text-sm font-medium text-[#374151] mb-1.5">
+            <label htmlFor="adresa" className="block text-sm font-medium text-ink-muted mb-1.5">
               Adresa
             </label>
             <div className="relative">
@@ -230,38 +230,38 @@ export default function DodajFirmuModal({ otvoren, onClose }: DodajFirmuModalPro
                 id="adresa"
                 name="adresa"
                 placeholder="123 Business Avenue"
-                className="w-full rounded-lg border border-gray-200 py-2.5 pl-10 pr-3 text-sm text-fcrna placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#137FEC]/20 focus:border-[#137FEC]"
+                className="w-full rounded-lg border border-line py-2.5 pl-10 pr-3 text-sm text-fcrna placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="grad" className="block text-sm font-medium text-[#374151] mb-1.5">
+              <label htmlFor="grad" className="block text-sm font-medium text-ink-muted mb-1.5">
                 Grad
               </label>
               <input
                 id="grad"
                 name="grad"
                 placeholder="Metropolis"
-                className="w-full rounded-lg border border-gray-200 py-2.5 px-3 text-sm text-fcrna placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#137FEC]/20 focus:border-[#137FEC]"
+                className="w-full rounded-lg border border-line py-2.5 px-3 text-sm text-fcrna placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand"
               />
             </div>
             <div>
-              <label htmlFor="postanskiBroj" className="block text-sm font-medium text-[#374151] mb-1.5">
+              <label htmlFor="postanskiBroj" className="block text-sm font-medium text-ink-muted mb-1.5">
                 Poštanski broj
               </label>
               <input
                 id="postanskiBroj"
                 name="postanskiBroj"
                 placeholder="10000"
-                className="w-full rounded-lg border border-gray-200 py-2.5 px-3 text-sm text-fcrna placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#137FEC]/20 focus:border-[#137FEC]"
+                className="w-full rounded-lg border border-line py-2.5 px-3 text-sm text-fcrna placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand"
               />
             </div>
           </div>
 
           {state?.error ? (
-            <p className="text-sm text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-3 py-2">
+            <p className="text-sm text-late bg-late-soft border border-late/30 rounded-lg px-3 py-2">
               {state.error}
             </p>
           ) : null}
@@ -270,14 +270,14 @@ export default function DodajFirmuModal({ otvoren, onClose }: DodajFirmuModalPro
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-[#374151] hover:bg-gray-50 transition-colors"
+              className="rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-ink-muted hover:bg-paper transition-colors"
             >
               Otkaži
             </button>
             <button
               type="submit"
               disabled={pending}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#137FEC] text-white text-sm font-semibold px-5 py-2.5 shadow-sm hover:opacity-95 transition-opacity disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-brand text-white text-sm font-semibold px-5 py-2.5 shadow-sm hover:opacity-95 transition-opacity disabled:opacity-60"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
                 <path

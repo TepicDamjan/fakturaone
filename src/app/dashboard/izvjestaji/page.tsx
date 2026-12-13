@@ -57,7 +57,7 @@ export default async function IzvjestajiPage({ searchParams }: PageProps) {
         }
       />
 
-      <main className="flex-1 p-6 sm:p-8 overflow-y-auto w-full max-w-[1600px] mx-auto">
+      <main className="flex-1 px-5 pb-12 pt-6 sm:px-8 lg:px-10 lg:pt-8 overflow-y-auto w-full max-w-[1600px] mx-auto">
         <IzvjestajiFilter
           aktivni={period}
           periodLabel={snapshot.range.label}
@@ -72,7 +72,7 @@ export default async function IzvjestajiPage({ searchParams }: PageProps) {
         </div>
 
         {snapshot.pdvPoStopi.length > 0 ? (
-          <p className="text-sm text-[#64748B] mt-3">
+          <p className="text-sm text-ink-muted mt-3">
             PDV po stopi:{" "}
             {snapshot.pdvPoStopi
               .map(
@@ -87,7 +87,7 @@ export default async function IzvjestajiPage({ searchParams }: PageProps) {
           <IzvjestajiAging buckets={snapshot.aging} valuta={snapshot.valuta} />
         </div>
 
-        <p className="text-sm text-[#64748B] mt-6 mb-4">
+        <p className="text-sm text-ink-muted mt-6 mb-4">
           Broj faktura u periodu:{" "}
           <span className="font-semibold text-fcrna">
             {snapshot.kpi.brojFaktura}

@@ -43,7 +43,7 @@ export default function PodesavanjaPlacanja({ email, pretplata }: Props) {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 sm:p-7 relative overflow-hidden">
+        <section className="bg-white rounded-3xl border border-line p-6 sm:p-7 relative overflow-hidden">
           <div className="absolute top-6 right-6 w-24 h-24 sm:w-28 sm:h-28 opacity-90 pointer-events-none">
             <svg viewBox="0 0 100 100" fill="none" aria-hidden>
               <path
@@ -52,7 +52,7 @@ export default function PodesavanjaPlacanja({ email, pretplata }: Props) {
               />
               <path
                 d="M40 50l7 7 15-15"
-                stroke="#137FEC"
+                stroke="#2F5BFF"
                 strokeWidth="4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -60,25 +60,25 @@ export default function PodesavanjaPlacanja({ email, pretplata }: Props) {
             </svg>
           </div>
 
-          <span className="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-fplava text-xs font-semibold">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-brand-soft text-fplava text-xs font-semibold">
             {pretplata.isTrial ? "Probni period" : "Aktivna pretplata"}
           </span>
           <h2 className="mt-3 text-2xl font-bold text-fcrna">{planDef.naziv}</h2>
-          <p className="text-sm text-[#64748B] mt-1 max-w-md">{planDef.opis}</p>
+          <p className="text-sm text-ink-muted mt-1 max-w-md">{planDef.opis}</p>
 
           <dl className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <dt className="text-[11px] font-bold text-[#94A3B8] uppercase tracking-wider">Cena</dt>
+              <dt className="text-[11px] font-bold text-ink-subtle uppercase tracking-wider">Cena</dt>
               <dd className="text-fcrna font-bold mt-1">{cenaTekst}</dd>
             </div>
             <div>
-              <dt className="text-[11px] font-bold text-[#94A3B8] uppercase tracking-wider">
+              <dt className="text-[11px] font-bold text-ink-subtle uppercase tracking-wider">
                 {pretplata.isTrial ? "Probni period do" : "Sledeća naplata"}
               </dt>
               <dd className="text-fcrna font-bold mt-1">{formatDatumDugi(sledecaNaplata)}</dd>
             </div>
             <div>
-              <dt className="text-[11px] font-bold text-[#94A3B8] uppercase tracking-wider">Status</dt>
+              <dt className="text-[11px] font-bold text-ink-subtle uppercase tracking-wider">Status</dt>
               <dd
                 className={`font-bold mt-1 flex items-center gap-1.5 ${
                   status.active ? "text-emerald-600" : "text-amber-600"
@@ -97,7 +97,7 @@ export default function PodesavanjaPlacanja({ email, pretplata }: Props) {
           <div className="flex flex-wrap gap-3 mt-6">
             <Link
               href="/dashboard/nadogradi"
-              className="bg-fplava hover:bg-blue-600 text-white text-sm font-semibold py-2.5 px-5 rounded-lg shadow-sm transition-colors"
+              className="bg-fplava hover:bg-brand-strong text-white text-sm font-semibold py-2.5 px-5 rounded-full shadow-sm transition-colors"
             >
               {pretplata.tier === "starter" || pretplata.isTrial
                 ? "Nadogradi plan"
@@ -106,11 +106,11 @@ export default function PodesavanjaPlacanja({ email, pretplata }: Props) {
           </div>
         </section>
 
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+        <section className="bg-white rounded-3xl border border-line p-5">
           <h3 className="font-bold text-fcrna mb-4">Potrošnja ovog meseca</h3>
           <ul className="space-y-4 text-sm">
             <li>
-              <div className="flex justify-between text-[#64748B] mb-1">
+              <div className="flex justify-between text-ink-muted mb-1">
                 <span>Dokumenti</span>
                 <span className="font-semibold text-fcrna">
                   {pretplata.usage.dokumentiMesecno}
@@ -120,7 +120,7 @@ export default function PodesavanjaPlacanja({ email, pretplata }: Props) {
                 </span>
               </div>
               {Number.isFinite(pretplata.limits.dokumentiMesecno) ? (
-                <div className="h-1.5 rounded-full bg-gray-100 overflow-hidden">
+                <div className="h-1.5 rounded-full bg-paper overflow-hidden">
                   <div
                     className="h-full bg-fplava rounded-full"
                     style={{
@@ -133,7 +133,7 @@ export default function PodesavanjaPlacanja({ email, pretplata }: Props) {
                 </div>
               ) : null}
             </li>
-            <li className="flex justify-between text-[#64748B]">
+            <li className="flex justify-between text-ink-muted">
               <span>Klijenti</span>
               <span className="font-semibold text-fcrna">
                 {pretplata.usage.klijenti}
@@ -142,7 +142,7 @@ export default function PodesavanjaPlacanja({ email, pretplata }: Props) {
                   : ""}
               </span>
             </li>
-            <li className="flex justify-between text-[#64748B]">
+            <li className="flex justify-between text-ink-muted">
               <span>Preduzeća</span>
               <span className="font-semibold text-fcrna">
                 {pretplata.usage.firme}
@@ -155,7 +155,7 @@ export default function PodesavanjaPlacanja({ email, pretplata }: Props) {
         </section>
       </div>
 
-      <div className="rounded-xl border border-gray-100 bg-white p-5 flex gap-4">
+      <div className="rounded-xl border border-line bg-white p-5 flex gap-4">
         <div className="w-10 h-10 rounded-full bg-fsiva flex items-center justify-center text-fcrna shrink-0">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
             <path
@@ -169,12 +169,12 @@ export default function PodesavanjaPlacanja({ email, pretplata }: Props) {
         </div>
         <div className="min-w-0">
           <p className="font-bold text-fcrna">Email za račune</p>
-          <p className="text-sm text-[#64748B] mt-1 truncate">
+          <p className="text-sm text-ink-muted mt-1 truncate">
             Računi će stizati na <span className="font-medium text-fcrna">{email}</span>
           </p>
-          <p className="text-xs text-[#94A3B8] mt-2">
+          <p className="text-xs text-ink-subtle mt-2">
             Plaćanje i fakture obrađuje Freemius. Upravljajte planom na stranici{" "}
-            <Link href="/dashboard/nadogradi" className="font-semibold text-fplava hover:text-blue-700">
+            <Link href="/dashboard/nadogradi" className="font-semibold text-fplava hover:text-brand-strong">
               Planovi i pretplata
             </Link>
             .

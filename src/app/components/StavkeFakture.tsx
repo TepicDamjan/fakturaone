@@ -51,8 +51,8 @@ export default function StavkeFakture({
   const formatCurrency = (amount: number) => formatIznos(amount);
 
   const wrapperClass = inGrid
-    ? "bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
-    : "bg-white rounded-lg mx-4 sm:m-8 border border-gray-100 shadow-sm overflow-hidden";
+    ? "bg-white rounded-3xl border border-line overflow-hidden"
+    : "bg-white rounded-lg mx-4 sm:m-8 border border-line shadow-sm overflow-hidden";
 
   const naslovStavki = jeOtpremnica
     ? "Stavke Otpremnice"
@@ -62,7 +62,7 @@ export default function StavkeFakture({
 
   return (
     <section className={wrapperClass}>
-      <header className="p-4 sm:p-6 flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center border-b border-gray-100">
+      <header className="p-4 sm:p-6 flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center border-b border-line">
         <h2 className="text-lg sm:text-xl font-bold text-fcrna">
           {naslovStavki}
         </h2>
@@ -78,33 +78,33 @@ export default function StavkeFakture({
       <div className="overflow-x-auto">
         <div className={jeOtpremnica ? "min-w-[520px]" : "min-w-[640px]"}>
           {jeOtpremnica ? (
-            <div className="grid grid-cols-12 gap-3 px-4 sm:px-6 py-3 border-b border-gray-100 bg-fsiva/40">
-              <span className="col-span-7 text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
+            <div className="grid grid-cols-12 gap-3 px-4 sm:px-6 py-3 border-b border-line bg-fsiva/40">
+              <span className="col-span-7 text-[11px] font-semibold text-ink-muted uppercase tracking-wider">
                 Opis robe / materijala
               </span>
-              <span className="col-span-2 text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
+              <span className="col-span-2 text-[11px] font-semibold text-ink-muted uppercase tracking-wider">
                 Jedinica
               </span>
-              <span className="col-span-2 text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
+              <span className="col-span-2 text-[11px] font-semibold text-ink-muted uppercase tracking-wider">
                 Količina
               </span>
               <span className="col-span-1" />
             </div>
           ) : (
-            <div className="grid grid-cols-12 gap-3 px-4 sm:px-6 py-3 border-b border-gray-100 bg-fsiva/40">
-              <span className="col-span-4 text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
+            <div className="grid grid-cols-12 gap-3 px-4 sm:px-6 py-3 border-b border-line bg-fsiva/40">
+              <span className="col-span-4 text-[11px] font-semibold text-ink-muted uppercase tracking-wider">
                 Opis usluge / proizvoda
               </span>
-              <span className="col-span-2 text-[11px] font-semibold text-[#64748B] uppercase tracking-wider text-center">
+              <span className="col-span-2 text-[11px] font-semibold text-ink-muted uppercase tracking-wider text-center">
                 Količina
               </span>
-              <span className="col-span-2 text-[11px] font-semibold text-[#64748B] uppercase tracking-wider text-center">
+              <span className="col-span-2 text-[11px] font-semibold text-ink-muted uppercase tracking-wider text-center">
                 Cijena
               </span>
-              <span className="col-span-1 text-[11px] font-semibold text-[#64748B] uppercase tracking-wider text-center">
+              <span className="col-span-1 text-[11px] font-semibold text-ink-muted uppercase tracking-wider text-center">
                 PDV
               </span>
-              <span className="col-span-2 text-[11px] font-semibold text-[#64748B] uppercase tracking-wider text-right">
+              <span className="col-span-2 text-[11px] font-semibold text-ink-muted uppercase tracking-wider text-right">
                 Ukupno
               </span>
               <span className="col-span-1" />
@@ -112,7 +112,7 @@ export default function StavkeFakture({
           )}
 
           {stavke.length === 0 ? (
-            <div className="px-4 sm:px-6 py-10 text-center text-sm text-[#94A3B8]">
+            <div className="px-4 sm:px-6 py-10 text-center text-sm text-ink-subtle">
               Još nema stavki. Klikni „Dodaj stavku" da bi započeo.
             </div>
           ) : null}
@@ -121,7 +121,7 @@ export default function StavkeFakture({
             jeOtpremnica ? (
               <article
                 key={stavka.id}
-                className="grid grid-cols-12 gap-3 px-4 sm:px-6 py-4 border-b border-gray-100 items-center hover:bg-gray-50/50 transition-colors"
+                className="grid grid-cols-12 gap-3 px-4 sm:px-6 py-4 border-b border-line items-center hover:bg-paper/50 transition-colors"
               >
                 <div className="col-span-7 flex flex-col gap-1">
                   <input
@@ -131,7 +131,7 @@ export default function StavkeFakture({
                       onUpdateStavka(stavka.id, "naziv", e.target.value)
                     }
                     placeholder="Naziv robe"
-                    className="text-fcrna font-medium text-sm bg-transparent border-none outline-none placeholder-gray-300 w-full"
+                    className="text-fcrna font-medium text-sm bg-transparent border-none outline-none placeholder-ink-subtle w-full"
                   />
                   <input
                     type="text"
@@ -140,7 +140,7 @@ export default function StavkeFakture({
                       onUpdateStavka(stavka.id, "opis", e.target.value)
                     }
                     placeholder="Serijski broj / dodatni opis"
-                    className="text-[#64748B] text-xs bg-transparent border-none outline-none placeholder-gray-300 w-full"
+                    className="text-ink-muted text-xs bg-transparent border-none outline-none placeholder-ink-subtle w-full"
                   />
                 </div>
                 <div className="col-span-2">
@@ -149,7 +149,7 @@ export default function StavkeFakture({
                     onChange={(e) =>
                       onUpdateStavka(stavka.id, "jedinica", e.target.value)
                     }
-                    className="w-full appearance-none rounded-md bg-blue-50 text-blue-700 border border-blue-100 text-xs font-semibold px-2 py-1 outline-none cursor-pointer"
+                    className="w-full appearance-none rounded-md bg-brand-soft text-brand-strong border border-brand/30 text-xs font-semibold px-2 py-1 outline-none cursor-pointer"
                   >
                     {JEDINICE.map((j) => (
                       <option key={j} value={j}>
@@ -179,7 +179,7 @@ export default function StavkeFakture({
                       type="button"
                       onClick={() => onRemoveStavka(stavka.id)}
                       aria-label="Ukloni stavku"
-                      className="p-1 text-[#94A3B8] hover:text-red-500 transition-colors"
+                      className="p-1 text-ink-subtle hover:text-red-500 transition-colors"
                     >
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
                         <path
@@ -197,7 +197,7 @@ export default function StavkeFakture({
             ) : (
               <article
                 key={stavka.id}
-                className="grid grid-cols-12 gap-3 px-4 sm:px-6 py-4 border-b border-gray-100 items-start hover:bg-gray-50/50 transition-colors"
+                className="grid grid-cols-12 gap-3 px-4 sm:px-6 py-4 border-b border-line items-start hover:bg-paper/50 transition-colors"
               >
                 <div className="col-span-4 flex flex-col gap-1">
                   <ProizvodBrzaPretraga
@@ -211,7 +211,7 @@ export default function StavkeFakture({
                     }}
                     proizvodi={proizvodi}
                     placeholder="Naziv usluge/proizvoda"
-                    className="text-fcrna font-medium text-sm bg-transparent border-none outline-none placeholder-gray-300 w-full"
+                    className="text-fcrna font-medium text-sm bg-transparent border-none outline-none placeholder-ink-subtle w-full"
                   />
                   <input
                     type="text"
@@ -220,7 +220,7 @@ export default function StavkeFakture({
                       onUpdateStavka(stavka.id, "opis", e.target.value)
                     }
                     placeholder="Detaljniji opis"
-                    className="text-[#64748B] text-xs bg-transparent border-none outline-none placeholder-gray-300 w-full"
+                    className="text-ink-muted text-xs bg-transparent border-none outline-none placeholder-ink-subtle w-full"
                   />
                 </div>
                 <div className="col-span-2 flex items-start justify-center pt-0.5">
@@ -261,7 +261,7 @@ export default function StavkeFakture({
                         Number(e.target.value)
                       )
                     }
-                    className="w-full appearance-none rounded-md bg-blue-50 text-blue-700 border border-blue-100 text-xs font-semibold px-1 py-1 outline-none cursor-pointer text-center"
+                    className="w-full appearance-none rounded-md bg-brand-soft text-brand-strong border border-brand/30 text-xs font-semibold px-1 py-1 outline-none cursor-pointer text-center"
                   >
                     <option value={0}>0%</option>
                     <option value={17}>17%</option>
@@ -278,7 +278,7 @@ export default function StavkeFakture({
                       type="button"
                       onClick={() => onRemoveStavka(stavka.id)}
                       aria-label="Ukloni stavku"
-                      className="p-1 text-[#94A3B8] hover:text-red-500 transition-colors"
+                      className="p-1 text-ink-subtle hover:text-red-500 transition-colors"
                     >
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
                         <path
@@ -299,9 +299,9 @@ export default function StavkeFakture({
           <button
             type="button"
             onClick={onAddStavka}
-            className="w-full px-4 sm:px-6 py-4 text-left text-sm text-fplava hover:bg-blue-50/40 transition-colors flex items-center gap-2 font-medium"
+            className="w-full px-4 sm:px-6 py-4 text-left text-sm text-fplava hover:bg-brand-soft/40 transition-colors flex items-center gap-2 font-medium"
           >
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-blue-100 text-fplava">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand-soft text-fplava">
               +
             </span>
             Dodaj {tipMeta.naziv === "Otpremnica" ? "novu robu" : "novu stavku"}

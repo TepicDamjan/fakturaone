@@ -49,12 +49,12 @@ export default function IzmenaKlijentaForm({ klijent }: Props) {
 
   return (
     <form onSubmit={handleSacuvaj} className="flex flex-col min-h-full">
-      <header className="bg-white border-b border-gray-100 px-4 sm:px-8 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sticky top-0 z-10">
+      <header className="bg-white border-b border-line px-4 sm:px-8 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sticky top-0 z-10">
         <div className="flex items-center gap-4">
           <Link
             href="/dashboard/klijenti"
             aria-label="Nazad na klijente"
-            className="text-[#0F172A] hover:text-fplava transition-colors"
+            className="text-ink hover:text-fplava transition-colors"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
@@ -73,14 +73,14 @@ export default function IzmenaKlijentaForm({ klijent }: Props) {
           <button
             type="button"
             onClick={handlePonisti}
-            className="text-sm font-medium text-[#64748B] hover:text-fcrna px-3 py-2 transition-colors"
+            className="text-sm font-medium text-ink-muted hover:text-fcrna px-3 py-2 transition-colors"
           >
             Poništi
           </button>
           <button
             type="submit"
             disabled={isPending}
-            className="bg-fplava hover:bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-lg flex items-center gap-2 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+            className="bg-fplava hover:bg-brand-strong text-white text-sm font-medium py-2 px-4 rounded-full flex items-center gap-2 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isPending ? "Čuvanje…" : "Sačuvaj izmene"}
           </button>
@@ -102,7 +102,7 @@ export default function IzmenaKlijentaForm({ klijent }: Props) {
           <aside className="space-y-6">
             <div>
               <h2 className="text-base font-bold text-fcrna mb-2">Informacije o klijentu</h2>
-              <p className="text-sm text-[#64748B] leading-relaxed">
+              <p className="text-sm text-ink-muted leading-relaxed">
                 Ažurirajte podatke koji se prikazuju na fakturama za ovog klijenta.
               </p>
             </div>

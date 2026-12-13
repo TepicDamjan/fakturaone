@@ -10,17 +10,17 @@ export default function IzvjestajiKif({
   valuta: string;
 }) {
   return (
-    <section className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-      <header className="px-5 py-4 border-b border-gray-100">
+    <section className="bg-white rounded-3xl border border-line overflow-hidden">
+      <header className="px-5 py-4 border-b border-line">
         <h2 className="font-bold text-fcrna">Knjiga izlaznih faktura (KIF)</h2>
       </header>
       {redovi.length === 0 ? (
-        <p className="p-6 text-sm text-[#64748B]">Nema izlaznih dokumenata u periodu.</p>
+        <p className="p-6 text-sm text-ink-muted">Nema izlaznih dokumenata u periodu.</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm min-w-[800px]">
             <thead>
-              <tr className="bg-fsiva/60 text-left text-xs uppercase text-[#64748B]">
+              <tr className="bg-fsiva/60 text-left text-xs uppercase text-ink-muted">
                 <th className="px-4 py-3">Datum</th>
                 <th className="px-4 py-3">Broj</th>
                 <th className="px-4 py-3">Klijent</th>
@@ -30,10 +30,10 @@ export default function IzvjestajiKif({
                 <th className="px-4 py-3 text-right">Ukupno</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-line">
               {redovi.map((r) => (
                 <tr key={r.id}>
-                  <td className="px-4 py-2.5 text-[#64748B]">
+                  <td className="px-4 py-2.5 text-ink-muted">
                     {formatDatumKratki(r.datum)}
                   </td>
                   <td className="px-4 py-2.5">
@@ -45,7 +45,7 @@ export default function IzvjestajiKif({
                     </Link>
                   </td>
                   <td className="px-4 py-2.5">{r.klijent}</td>
-                  <td className="px-4 py-2.5 text-[#64748B]">{r.jib}</td>
+                  <td className="px-4 py-2.5 text-ink-muted">{r.jib}</td>
                   <td className="px-4 py-2.5 text-right">
                     {formatIznosValuta(r.osnovica, valuta)}
                   </td>

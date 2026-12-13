@@ -48,17 +48,17 @@ export function KlijentPolje({
       <span className="block text-sm font-medium text-fcrna mb-2">{label}</span>
       <div className="relative">
         {prefix ? (
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8]">{prefix}</span>
+          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-subtle">{prefix}</span>
         ) : null}
         <input
           type={type}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className={`w-full bg-fsiva border border-ftsiva rounded-lg text-sm text-fcrna placeholder:text-[#94A3B8] outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 transition-all py-2.5 ${prefix ? "pl-9" : "pl-3"} ${suffix ? "pr-9" : "pr-3"}`}
+          className={`w-full bg-fsiva border border-ftsiva rounded-lg text-sm text-fcrna placeholder:text-ink-subtle outline-none focus:border-fplava focus:ring-2 focus:ring-fplava/15 transition-all py-2.5 ${prefix ? "pl-9" : "pl-3"} ${suffix ? "pr-9" : "pr-3"}`}
         />
         {suffix ? (
-          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8]">{suffix}</span>
+          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-subtle">{suffix}</span>
         ) : null}
       </div>
     </label>
@@ -81,7 +81,7 @@ export function KlijentFormFields({
 }: KlijentFormFieldsProps) {
   return (
     <div className="space-y-6">
-      <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+      <section className="bg-white rounded-3xl border border-line p-6">
         <div className="flex items-center gap-2 mb-5">
           <span className="text-fplava">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -143,7 +143,7 @@ export function KlijentFormFields({
         </div>
       </section>
 
-      <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+      <section className="bg-white rounded-3xl border border-line p-6">
         <div className="flex items-center gap-2 mb-5">
           <span className="text-fplava">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -200,7 +200,7 @@ export function KlijentFormFields({
         </div>
       </section>
 
-      <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+      <section className="bg-white rounded-3xl border border-line p-6">
         <div className="flex items-center gap-2 mb-5">
           <span className="text-fplava">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

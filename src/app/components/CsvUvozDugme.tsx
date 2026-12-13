@@ -50,7 +50,7 @@ export default function CsvUvozDugme({ label = "Uvoz CSV", onImport, hint }: Pro
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="rounded-lg border border-ftsiva bg-white px-3 py-2 text-sm font-medium text-fcrna hover:bg-fsiva"
+        className="rounded-full border border-ftsiva bg-white px-3 py-2 text-sm font-medium text-fcrna hover:bg-fsiva"
       >
         {label}
       </button>
@@ -65,7 +65,7 @@ export default function CsvUvozDugme({ label = "Uvoz CSV", onImport, hint }: Pro
         >
           <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
             <h2 className="text-lg font-bold text-fcrna">Uvoz iz CSV</h2>
-            <p className="mt-2 text-sm text-[#64748B]">{hint}</p>
+            <p className="mt-2 text-sm text-ink-muted">{hint}</p>
             <input
               ref={inputRef}
               type="file"

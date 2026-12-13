@@ -8,32 +8,32 @@ type Props = {
 
 export default function IzvjestajiTopKlijenti({ redovi, valuta }: Props) {
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden h-full">
-      <div className="px-6 py-5 border-b border-gray-100">
+    <div className="bg-white rounded-2xl border border-line overflow-hidden h-full">
+      <div className="px-6 py-5 border-b border-line">
         <h2 className="text-lg font-semibold text-fcrna">Top klijenti</h2>
-        <p className="text-sm text-[#64748B] mt-0.5">
+        <p className="text-sm text-ink-muted mt-0.5">
           Po naplaćenom iznosu u periodu
         </p>
       </div>
 
       {redovi.length === 0 ? (
-        <p className="px-6 py-10 text-sm text-[#64748B]">
+        <p className="px-6 py-10 text-sm text-ink-muted">
           Nema plaćenih faktura sa klijentima u periodu.
         </p>
       ) : (
-        <ul className="divide-y divide-gray-50">
+        <ul className="divide-y divide-line">
           {redovi.map((r, i) => (
             <li
               key={`${r.naziv}-${i}`}
               className="flex items-center justify-between gap-4 px-6 py-4"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] text-sm font-bold text-[#137FEC]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-bold text-brand">
                   {i + 1}
                 </span>
                 <div className="min-w-0">
                   <p className="font-medium text-fcrna truncate">{r.naziv}</p>
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-ink-muted">
                     {r.brojFaktura}{" "}
                     {r.brojFaktura === 1 ? "faktura" : "fakture"}
                   </p>
@@ -47,10 +47,10 @@ export default function IzvjestajiTopKlijenti({ redovi, valuta }: Props) {
         </ul>
       )}
 
-      <div className="px-6 py-3 bg-[#F8FAFC] border-t border-gray-100">
+      <div className="px-6 py-3 bg-paper border-t border-line">
         <Link
           href="/dashboard/klijenti"
-          className="text-sm font-semibold text-fplava hover:text-blue-700"
+          className="text-sm font-semibold text-fplava hover:text-brand-strong"
         >
           Svi klijenti →
         </Link>

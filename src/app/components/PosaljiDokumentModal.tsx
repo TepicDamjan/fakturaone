@@ -66,7 +66,7 @@ export default function PosaljiDokumentModal({
       <form
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-2xl bg-white shadow-xl border border-gray-100 p-6"
+        className="w-full max-w-md rounded-2xl bg-white shadow-xl border border-line p-6"
       >
         <h2
           id="posalji-dokument-title"
@@ -74,11 +74,11 @@ export default function PosaljiDokumentModal({
         >
           Pošalji {nazivDokumenta}
         </h2>
-        <p className="mt-1 text-sm text-[#64748B]">
+        <p className="mt-1 text-sm text-ink-muted">
           #{brojDokumenta} →{" "}
           <span className="font-medium text-fcrna">{primalacEmail}</span>
         </p>
-        <p className="mt-2 text-xs text-[#64748B]">
+        <p className="mt-2 text-xs text-ink-muted">
           PDF dokument se šalje u prilogu putem email servisa.
         </p>
 
@@ -90,7 +90,7 @@ export default function PosaljiDokumentModal({
             rows={4}
             disabled={busy}
             placeholder="Kratak tekst za klijenta…"
-            className="mt-1.5 block w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-fcrna placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-fplava/30 focus:border-fplava disabled:opacity-60"
+            className="mt-1.5 block w-full rounded-lg border border-line px-3 py-2 text-sm text-fcrna placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-fplava/30 focus:border-fplava disabled:opacity-60"
           />
         </label>
 
@@ -105,14 +105,14 @@ export default function PosaljiDokumentModal({
             type="button"
             disabled={busy}
             onClick={onClose}
-            className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-fcrna hover:bg-fsiva transition-colors disabled:opacity-50"
+            className="rounded-lg border border-line px-4 py-2.5 text-sm font-medium text-fcrna hover:bg-fsiva transition-colors disabled:opacity-50"
           >
             Otkaži
           </button>
           <button
             type="submit"
             disabled={busy}
-            className="rounded-lg bg-fplava px-4 py-2.5 text-sm font-semibold text-white hover:opacity-95 transition-opacity disabled:opacity-50"
+            className="rounded-full bg-fplava px-4 py-2.5 text-sm font-semibold text-white hover:opacity-95 transition-opacity disabled:opacity-50"
           >
             {busy ? "Slanje…" : "Pošalji email"}
           </button>

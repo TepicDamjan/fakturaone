@@ -9,11 +9,11 @@ const BADGE_STYLES: Record<
   { className: string; label: string }
 > = {
   starter: {
-    className: "text-[#64748B]",
+    className: "text-ink-muted",
     label: "Starter",
   },
   professional: {
-    className: "text-[#137FEC]",
+    className: "text-brand",
     label: "Professional",
   },
   business: {
@@ -21,7 +21,7 @@ const BADGE_STYLES: Record<
     label: "Business",
   },
   enterprise: {
-    className: "text-[#0F172A]",
+    className: "text-ink",
     label: "Enterprise",
   },
 };
@@ -31,7 +31,7 @@ export default function PlanBadge({ pretplata }: Props) {
 
   if (pretplata.isTrial) {
     return (
-      <span className="text-[#137FEC] text-xs font-semibold">
+      <span className="text-brand text-xs font-semibold">
         Probni period · {pretplata.tierLabel}
       </span>
     );
