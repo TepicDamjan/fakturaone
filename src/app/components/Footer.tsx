@@ -8,6 +8,8 @@ const AUTH_PATHS = ["/login", "/registracija"];
 
 function hideFooter(pathname: string): boolean {
   if (AUTH_PATHS.includes(pathname)) return true;
+  // Početna ima svoj footer (LandingFooter).
+  if (pathname === "/") return true;
   if (pathname.startsWith("/dashboard")) return true;
   if (pathname === "/izbor-firme") return true;
   return false;

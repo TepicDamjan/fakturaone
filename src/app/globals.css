@@ -12,6 +12,24 @@
   --color-fcrna:#0F172A;
   --color-fsiva:#F8FAFC;
   --color-ftsiva:#E2E8F0;
+
+  /* FakturaOne brend (redizajn 2027) — iste vrijednosti kao Figma varijable "FakturaOne Brand" */
+  --font-display: var(--font-bricolage), var(--font-geist-sans), system-ui, sans-serif;
+  --color-ink: #0E1726;
+  --color-ink-muted: #5B6474;
+  --color-ink-subtle: #8A919E;
+  --color-paper: #F6F5F1;
+  --color-line: #E4E2DA;
+  --color-brand: #2F5BFF;
+  --color-brand-strong: #1E40D6;
+  --color-brand-soft: #E7ECFF;
+  --color-paid: #0E9F6E;
+  --color-paid-soft: #DCF5EA;
+  --color-pending: #B7791F;
+  --color-pending-soft: #FDF0D5;
+  --color-late: #D93F45;
+  --color-late-soft: #FCE4E4;
+  --color-accent: #C8F169;
 }
 
 @media (prefers-color-scheme: dark) {
