@@ -5,13 +5,15 @@ export function FakturaLogoZaglavlje({
   izdavac,
   brojFakture,
   datumTekst,
+  naslov = "Faktura",
 }: {
   izdavac: IzdavalacPrikaz;
   brojFakture: string;
   datumTekst: string;
+  naslov?: string;
 }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-8 border-b border-line pb-8">
+    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-5 border-b border-line pb-6 sm:gap-8 sm:pb-8">
       <div className="flex gap-4 items-center">
         {izdavac.logoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -38,8 +40,8 @@ export function FakturaLogoZaglavlje({
         </div>
       </div>
       <div className="text-left sm:text-right">
-        <p className="text-3xl sm:text-4xl font-bold text-line tracking-tight uppercase">
-          Faktura
+        <p className="font-display text-2xl sm:text-4xl font-bold text-line tracking-tight uppercase">
+          {naslov}
         </p>
         <p className="text-fcrna font-semibold mt-1">#{brojFakture}</p>
         <p className="text-sm text-ink-muted mt-1">{datumTekst}</p>

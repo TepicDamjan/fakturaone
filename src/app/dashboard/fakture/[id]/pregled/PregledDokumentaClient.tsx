@@ -67,6 +67,7 @@ export default function PregledDokumentaClient({
 
   const [payload, setPayload] = useState<FakturaSaStavkama>(initial);
   const { izdavac, bankovniRacun, valuta } = usePodesavanjaFirme();
+  const valutaPrikaz = valuta === "BAM" ? "KM" : valuta;
 
   useEffect(() => {
     setPayload(initial);
@@ -178,7 +179,7 @@ export default function PregledDokumentaClient({
 
   return (
     <div className="min-h-screen bg-paper pb-16 print:bg-white print:pb-0">
-      <header className="print:hidden sticky top-0 z-10 border-b border-line bg-white/95 backdrop-blur-sm">
+      <header className="print:hidden sm:sticky sm:top-0 z-10 border-b border-line bg-white/95 backdrop-blur-sm">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           {/* Red 1: navigacija + identitet */}
           <div className="flex items-center gap-3 py-3 border-b border-paper">
@@ -199,17 +200,17 @@ export default function PregledDokumentaClient({
             </Link>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <h1 className="text-lg sm:text-xl font-bold text-fcrna tracking-tight truncate">
+                <h1 className="min-w-0 font-display text-xl sm:text-xl font-semibold leading-tight text-ink tracking-tight">
                   {tipMeta.naziv}{" "}
-                  <span className="text-ink-muted font-semibold">#{brojFakture}</span>
+                  <span className="block break-all text-base font-medium text-ink-muted sm:inline sm:text-xl">#{brojFakture}</span>
                 </h1>
                 <span
-                  className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold ring-1 ring-inset ${statusClass}`}
+                  className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${statusClass}`}
                 >
                   {statusLabel}
                 </span>
               </div>
-              <p className="mt-0.5 text-xs sm:text-sm text-ink-muted truncate">
+              <p className="mt-1 text-xs sm:text-sm text-ink-muted sm:truncate">
                 Izdato {formatDatumKratki(f.datum_izdavanja)}
                 <span className="mx-1.5 text-line">·</span>
                 {tipMeta.rokLabel} {formatDatumKratki(f.datum_placanja)}
@@ -246,12 +247,12 @@ export default function PregledDokumentaClient({
                 <button
                   type="button"
                   onClick={() => setPlacanjeModal(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-paid px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
                 >
                   Evidentiraj uplatu
                   {preostalo > 0 ? (
                     <span className="hidden sm:inline font-normal opacity-90">
-                      · {formatIznosValuta(preostalo, valuta)}
+                      · {formatIznosValuta(preostalo, valutaPrikaz)}
                     </span>
                   ) : null}
                 </button>
@@ -314,16 +315,47 @@ export default function PregledDokumentaClient({
         }}
       />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 mt-6 sm:mt-8 print:mt-0 print:max-w-none print:px-8">
+      <main className="max-w-4xl mx-auto px-3 sm:px-6 mt-4 sm:mt-8 print:mt-0 print:max-w-none print:px-8">
+        {tipDokumenta !== "otpremnica" ? (
+          <section className="mb-4 rounded-3xl bg-ink p-5 text-white sm:hidden print:hidden" aria-label="Sažetak dokumenta">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">{tipMeta.totalLabel}</p>
+            <p className="mt-2 font-display text-[34px] font-semibold leading-none tracking-[-0.5px] tabular-nums">
+              {formatIznosValuta(ukupno, valutaPrikaz)}
+            </p>
+            <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-white/10 pt-4 text-sm">
+              <div className="min-w-0">
+                <dt className="text-xs text-white/50">Klijent</dt>
+                <dd className="mt-0.5 truncate font-medium">{primalac?.naziv ?? "Nije povezan"}</dd>
+              </div>
+              <div className="min-w-0">
+                <dt className="text-xs text-white/50">{tipMeta.rokLabel}</dt>
+                <dd className="mt-0.5 font-medium">{formatDatumKratki(f.datum_placanja)}</dd>
+              </div>
+              {tipDokumenta === "faktura" && placenoIznos > 0 ? (
+                <>
+                  <div>
+                    <dt className="text-xs text-white/50">Plaćeno</dt>
+                    <dd className="mt-0.5 font-medium tabular-nums text-accent">{formatIznosValuta(placenoIznos, valutaPrikaz)}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs text-white/50">Preostalo</dt>
+                    <dd className="mt-0.5 font-medium tabular-nums">{formatIznosValuta(preostalo, valutaPrikaz)}</dd>
+                  </div>
+                </>
+              ) : null}
+            </dl>
+          </section>
+        ) : null}
         <article className="bg-white rounded-3xl border border-line overflow-hidden print:shadow-none print:border-0">
-          <div className="p-8 sm:p-10 print:p-6">
+          <div className="p-5 sm:p-10 print:p-6">
             <FakturaLogoZaglavlje
               izdavac={izdavac}
               brojFakture={brojFakture}
               datumTekst={formatDatumDugi(f.datum_izdavanja)}
+              naslov={tipMeta.naziv}
             />
 
-            <div className="grid sm:grid-cols-2 gap-8 py-8">
+            <div className="grid sm:grid-cols-2 gap-6 py-6 sm:gap-8 sm:py-8">
               <FakturaIzdavalacKolona izdavac={izdavac} />
               <div>
                 <p className="text-xs font-bold text-ink-subtle uppercase tracking-wider mb-2">
@@ -354,15 +386,18 @@ export default function PregledDokumentaClient({
               </p>
             ) : null}
 
-            <div className="border border-line rounded-lg overflow-hidden">
+            <div className="border border-line rounded-2xl overflow-hidden">
+              <div className="bg-fsiva px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-ink-muted sm:hidden">
+                Stavke ({stavke.length})
+              </div>
               {tipDokumenta === "otpremnica" ? (
-                <div className="grid grid-cols-12 gap-2 bg-fsiva px-4 py-3 text-xs font-bold text-ink-muted uppercase tracking-wide">
+                <div className="hidden sm:grid grid-cols-12 gap-2 bg-fsiva px-4 py-3 text-xs font-bold text-ink-muted uppercase tracking-wide">
                   <div className="col-span-8">Opis robe / materijala</div>
                   <div className="col-span-2 text-center">Jedinica</div>
                   <div className="col-span-2 text-right">Količina</div>
                 </div>
               ) : (
-                <div className="grid grid-cols-12 gap-2 bg-fsiva px-4 py-3 text-xs font-bold text-ink-muted uppercase tracking-wide">
+                <div className="hidden sm:grid grid-cols-12 gap-2 bg-fsiva px-4 py-3 text-xs font-bold text-ink-muted uppercase tracking-wide">
                   <div className="col-span-5">Opis</div>
                   <div className="col-span-2 text-center">Količina</div>
                   <div className="col-span-3 text-center">Jedinična cena</div>
@@ -374,9 +409,18 @@ export default function PregledDokumentaClient({
                 const cena = Number(row.cena);
                 if (tipDokumenta === "otpremnica") {
                   return (
+                    <div key={row.id} className="border-t border-line first:border-t-0 sm:first:border-t">
+                    <div className="flex items-start justify-between gap-3 px-4 py-3.5 text-sm sm:hidden">
+                      <div className="min-w-0">
+                        <p className="font-medium text-ink">{row.naziv || "—"}</p>
+                        {row.opis ? <p className="mt-0.5 text-xs text-ink-muted">{row.opis}</p> : null}
+                      </div>
+                      <p className="shrink-0 font-semibold tabular-nums text-ink">
+                        {kolicina} <span className="font-normal text-ink-muted">{row.jedinica || "kom"}</span>
+                      </p>
+                    </div>
                     <div
-                      key={row.id}
-                      className="grid grid-cols-12 gap-2 px-4 py-4 border-t border-line text-sm items-center"
+                      className="hidden sm:grid grid-cols-12 gap-2 px-4 py-4 text-sm items-center"
                     >
                       <div className="col-span-8">
                         <p className="font-medium text-fcrna">
@@ -397,12 +441,25 @@ export default function PregledDokumentaClient({
                         {kolicina}
                       </div>
                     </div>
+                    </div>
                   );
                 }
                 return (
+                  <div key={row.id} className="border-t border-line first:border-t-0 sm:first:border-t">
+                  <div className="flex items-start justify-between gap-3 px-4 py-3.5 text-sm sm:hidden">
+                    <div className="min-w-0">
+                      <p className="font-medium text-ink">{row.naziv || "—"}</p>
+                      {row.opis ? <p className="mt-0.5 text-xs text-ink-muted">{row.opis}</p> : null}
+                      <p className="mt-1.5 text-xs tabular-nums text-ink-subtle">
+                        {kolicina} × {formatIznos(cena)}
+                      </p>
+                    </div>
+                    <p className="shrink-0 whitespace-nowrap font-semibold tabular-nums text-ink">
+                      {formatIznos(kolicina * cena)}
+                    </p>
+                  </div>
                   <div
-                    key={row.id}
-                    className="grid grid-cols-12 gap-2 px-4 py-4 border-t border-line text-sm"
+                    className="hidden sm:grid grid-cols-12 gap-2 px-4 py-4 text-sm"
                   >
                     <div className="col-span-5">
                       <p className="font-medium text-fcrna">{row.naziv || "—"}</p>
@@ -420,37 +477,40 @@ export default function PregledDokumentaClient({
                       {formatIznos(kolicina * cena)}
                     </div>
                   </div>
+                  </div>
                 );
               })}
             </div>
 
             {tipDokumenta !== "otpremnica" ? (
-              <div className="flex justify-end mt-8">
-                <div className="w-full max-w-xs space-y-2 text-sm">
+              <div className="flex justify-end mt-6 sm:mt-8">
+                <div className="w-full sm:max-w-xs space-y-2 text-sm">
                   <div className="flex justify-between gap-4">
                     <span className="text-ink-muted">Međuzbir</span>
                     <span className="tabular-nums font-medium text-fcrna">
-                      {formatIznosValuta(osnovica, valuta)}
+                      {formatIznosValuta(osnovica, valutaPrikaz)}
                     </span>
                   </div>
                   <div className="flex justify-between gap-4">
                     <span className="text-ink-muted">PDV ({pdvProcenat}%)</span>
                     <span className="tabular-nums font-medium text-fcrna">
-                      {formatIznosValuta(pdvIznos, valuta)}
+                      {formatIznosValuta(pdvIznos, valutaPrikaz)}
                     </span>
                   </div>
+                  {popust > 0 ? (
                   <div className="flex justify-between gap-4">
                     <span className="text-ink-muted">Popust</span>
                     <span className="tabular-nums font-medium text-fcrna">
-                      -{formatIznosValuta(popust, valuta)}
+                      -{formatIznosValuta(popust, valutaPrikaz)}
                     </span>
                   </div>
+                  ) : null}
                   <div className="flex justify-between gap-4 items-end pt-3 border-t border-line">
                     <span className="text-fcrna font-semibold">
                       {tipMeta.totalLabel}
                     </span>
-                    <span className="text-2xl font-bold text-fplava tabular-nums">
-                      {formatIznosValuta(ukupno, valuta)}
+                    <span className="whitespace-nowrap font-display text-xl sm:text-2xl font-semibold text-brand tabular-nums">
+                      {formatIznosValuta(ukupno, valutaPrikaz)}
                     </span>
                   </div>
                   {tipDokumenta === "faktura" && placenoIznos > 0 ? (
@@ -458,13 +518,13 @@ export default function PregledDokumentaClient({
                       <div className="flex justify-between gap-4 pt-2">
                         <span className="text-ink-muted">Plaćeno</span>
                         <span className="tabular-nums font-medium text-emerald-700">
-                          {formatIznosValuta(placenoIznos, valuta)}
+                          {formatIznosValuta(placenoIznos, valutaPrikaz)}
                         </span>
                       </div>
                       <div className="flex justify-between gap-4">
                         <span className="text-ink-muted">Preostalo</span>
                         <span className="tabular-nums font-semibold text-fcrna">
-                          {formatIznosValuta(preostalo, valuta)}
+                          {formatIznosValuta(preostalo, valutaPrikaz)}
                         </span>
                       </div>
                     </>
@@ -473,7 +533,7 @@ export default function PregledDokumentaClient({
               </div>
             ) : null}
 
-            <div className="mt-10 pt-8 border-t border-line grid sm:grid-cols-2 gap-8 text-sm">
+            <div className="mt-8 pt-6 sm:mt-10 sm:pt-8 border-t border-line grid sm:grid-cols-2 gap-6 sm:gap-8 text-sm">
               {tipDokumenta === "otpremnica" ? (
                 <div>
                   <p className="text-xs font-bold text-ink-subtle uppercase tracking-wider mb-2">
