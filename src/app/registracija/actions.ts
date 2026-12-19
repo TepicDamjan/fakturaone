@@ -13,8 +13,11 @@ export type SignupState = {
   success?: string;
 };
 
-function mapAuthError(message: string): string {
+function mapAuthError(message: string, status?: number): string {
   const lower = message.toLowerCase();
+  if (status === 429 || lower.includes("rate limit") || lower.includes("security purposes")) {
+    return "Trenutno je poslato previše emailova za potvrdu. Pokušajte ponovo za nekoliko minuta.";
+  }
   if (lower.includes("already registered") || lower.includes("already been registered")) {
     return "Nalog sa ovim emailom već postoji.";
   }
@@ -68,7 +71,7 @@ export async function signup(
   });
 
   if (error) {
-    return { error: mapAuthError(error.message) };
+    return { error: mapAuthError(error.message, error.status) };
   }
 
   if (data.session) {
